@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ChartAtlas — Trading Patterns Encyclopedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   DESIGN SYSTEM — Dark Luxury Atlas
+══════════════════════════════════════════ */
+:root {
+  --bg0:#02040A; --bg1:#070B14; --bg2:#0C1220; --bg3:#111828; --bg4:#18212F; --bg5:#1E2A3A;
+  --border:#1E2A3A; --border-l:#27354A; --border-b:#304060;
+  --t0:#EDF2FF; --t1:#A8BAD8; --t2:#637394; --t3:#3D4F6A;
+  --gold:#F0B90B; --gold2:#C99A08; --goldbg:rgba(240,185,11,.08); --goldbdr:rgba(240,185,11,.25);
+  --bull:#0ECB81; --bull-bg:rgba(14,203,129,.08); --bull-bdr:rgba(14,203,129,.25);
+  --bear:#F6465D; --bear-bg:rgba(246,70,93,.08); --bear-bdr:rgba(246,70,93,.25);
+  --blue:#4A90E2; --blue-bg:rgba(74,144,226,.08);
+  --purple:#9B6FF0; --purple-bg:rgba(155,111,240,.08);
+  --orange:#F0820B; --orange-bg:rgba(240,130,11,.08);
+  --r:8px; --r2:12px; --r3:16px;
+  --shadow:0 4px 32px rgba(0,0,0,.5);
+  --shadowg:0 0 24px rgba(240,185,11,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:14px;-webkit-font-smoothing:antialiased;}
+body{font-family:'Outfit',sans-serif;background:var(--bg0);color:var(--t0);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-l);border-radius:4px;}
+
+/* Typography */
+.font-cinzel{font-family:'Cinzel',serif;}
+.font-mono{font-family:'IBM Plex Mono',monospace;}
+
+/* ══ ANIMATIONS ══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes glow{0%,100%{box-shadow:0 0 16px rgba(240,185,11,.2)}50%{box-shadow:0 0 32px rgba(240,185,11,.5)}}
+@keyframes drawLine{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes borderFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.anim-up{animation:fadeUp .4s ease forwards;}
+.anim-in{animation:fadeIn .3s ease forwards;}
+.anim-pop{animation:popIn .35s ease forwards;}
+.live{animation:shimmer 2s ease-in-out infinite;}
+
+/* ══ GRAIN TEXTURE ══ */
+body::before{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+
+/* ══ HEADER ══ */
+#site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(2,4,10,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border-l);
+  padding:0 24px;height:58px;
+  display:flex;align-items:center;gap:16px;
+}
+.header-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-mark{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,#F0B90B,#C99A08);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:700;font-size:14px;color:#000;
+  box-shadow:0 2px 12px rgba(240,185,11,.4);
+}
+.logo-text{font-family:'Cinzel',serif;font-size:16px;font-weight:600;letter-spacing:.05em;}
+.logo-text span{color:var(--gold);}
+.logo-sub{font-size:10px;color:var(--t2);letter-spacing:.15em;text-transform:uppercase;font-family:'IBM Plex Mono';}
+
+.header-search{
+  flex:1;max-width:360px;
+  background:var(--bg2);border:1px solid var(--border-l);border-radius:8px;
+  display:flex;align-items:center;gap:8px;padding:0 12px;
+  transition:border-color .2s;
+}
+.header-search:focus-within{border-color:var(--goldbdr);}
+.header-search input{
+  flex:1;background:transparent;border:none;outline:none;
+  font-family:'Outfit',sans-serif;font-size:13px;color:var(--t0);
+  padding:9px 0;
+}
+.header-search input::placeholder{color:var(--t3);}
+.search-icon{color:var(--t3);flex-shrink:0;}
+
+.header-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.progress-chip{
+  background:var(--bg2);border:1px solid var(--border-l);border-radius:8px;
+  padding:5px 12px;display:flex;align-items:center;gap:8px;
+}
+.prog-label{font-size:11px;color:var(--t2);font-family:'IBM Plex Mono';}
+.prog-val{font-family:'IBM Plex Mono';font-size:12px;font-weight:600;color:var(--gold);}
+.prog-bar-wrap{width:80px;height:3px;background:var(--bg4);border-radius:9px;overflow:hidden;}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:9px;transition:width .5s ease;}
+
+/* ══ LAYOUT ══ */
+#app{display:flex;min-height:calc(100vh - 58px);}
+
+/* ══ SIDEBAR ══ */
+#sidebar{
+  width:260px;min-width:260px;
+  background:var(--bg1);border-right:1px solid var(--border);
+  height:calc(100vh - 58px);position:sticky;top:58px;
+  overflow-y:auto;flex-shrink:0;
+}
+.sb-section{padding:10px 12px 4px;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);font-family:'IBM Plex Mono';}
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px;margin:1px 8px;border-radius:7px;
+  cursor:pointer;transition:all .15s;position:relative;
+}
+.sb-item:hover{background:var(--bg3);}
+.sb-item.active{background:var(--goldbg);border:1px solid var(--goldbdr);}
+.sb-item.active .sb-name{color:var(--gold);}
+.sb-item.done .sb-dot{background:var(--bull);}
+.sb-dot{width:8px;height:8px;border-radius:50%;background:var(--border-l);flex-shrink:0;transition:background .3s;}
+.sb-name{font-size:12.5px;font-weight:500;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;}
+.sb-badge{font-size:9px;padding:1px 6px;border-radius:9999px;font-family:'IBM Plex Mono';flex-shrink:0;}
+.badge-bull{background:var(--bull-bg);color:var(--bull);border:1px solid var(--bull-bdr);}
+.badge-bear{background:var(--bear-bg);color:var(--bear);border:1px solid var(--bear-bdr);}
+.badge-neu{background:var(--bg3);color:var(--t2);border:1px solid var(--border-l);}
+.badge-gold{background:var(--goldbg);color:var(--gold);border:1px solid var(--goldbdr);}
+.sb-divider{height:1px;background:var(--border);margin:6px 12px;}
+
+/* ══ MAIN CONTENT ══ */
+#main-content{flex:1;overflow-y:auto;min-width:0;}
+#page-container{padding:0 28px 60px;max-width:1100px;margin:0 auto;}
+
+/* ══ HOME PAGE ══ */
+.hero{
+  padding:48px 0 36px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-60px;right:-80px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,185,11,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(28px,4vw,48px);font-weight:700;line-height:1.1;letter-spacing:.02em;margin-bottom:16px;}
+.hero-title .accent{color:var(--gold);}
+.hero-desc{font-size:15px;color:var(--t1);max-width:560px;line-height:1.7;margin-bottom:28px;}
+
+.stats-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:36px;}
+.stat-chip{background:var(--bg2);border:1px solid var(--border-l);border-radius:10px;padding:12px 18px;min-width:120px;}
+.stat-num{font-family:'Cinzel',serif;font-size:24px;font-weight:700;line-height:1;}
+.stat-num.gold{color:var(--gold);}
+.stat-num.bull{color:var(--bull);}
+.stat-num.bear{color:var(--bear);}
+.stat-label{font-size:11px;color:var(--t2);margin-top:4px;font-family:'IBM Plex Mono';}
+
+/* ══ CATEGORY SECTION ══ */
+.cat-header{display:flex;align-items:center;gap:12px;margin:28px 0 16px;}
+.cat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.cat-title{font-family:'Cinzel',serif;font-size:18px;font-weight:600;letter-spacing:.03em;}
+.cat-count{font-family:'IBM Plex Mono';font-size:11px;color:var(--t2);background:var(--bg3);border:1px solid var(--border-l);border-radius:9999px;padding:2px 10px;}
+
+/* ══ PATTERN GRID ══ */
+.pattern-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:8px;}
+
+.pattern-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);
+  cursor:pointer;transition:all .2s;overflow:hidden;position:relative;
+}
+.pattern-card:hover{border-color:var(--border-b);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.4);}
+.pattern-card.bull-card:hover{border-color:var(--bull-bdr);box-shadow:0 8px 32px rgba(14,203,129,.12);}
+.pattern-card.bear-card:hover{border-color:var(--bear-bdr);box-shadow:0 8px 32px rgba(246,70,93,.12);}
+.pattern-card.gold-card:hover{border-color:var(--goldbdr);box-shadow:0 8px 32px rgba(240,185,11,.12);}
+
+.pc-canvas-wrap{height:110px;background:var(--bg0);position:relative;overflow:hidden;}
+.pc-canvas-wrap canvas{width:100%;height:100%;}
+.pc-glow{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);width:80px;height:40px;border-radius:50%;opacity:.4;pointer-events:none;}
+.glow-bull{background:radial-gradient(circle,#0ECB81,transparent);}
+.glow-bear{background:radial-gradient(circle,#F6465D,transparent);}
+.glow-gold{background:radial-gradient(circle,#F0B90B,transparent);}
+
+.pc-body{padding:10px 12px 12px;}
+.pc-name{font-family:'Cinzel',serif;font-size:13px;font-weight:600;margin-bottom:3px;line-height:1.2;}
+.pc-urdu{font-size:11px;color:var(--t2);margin-bottom:8px;line-height:1.4;}
+.pc-meta{display:flex;align-items:center;justify-content:space-between;}
+.pc-type{font-size:10px;font-family:'IBM Plex Mono';}
+.pc-reliability{display:flex;align-items:center;gap:3px;}
+.rel-dot{width:5px;height:5px;border-radius:50%;}
+
+.done-overlay{
+  position:absolute;top:8px;right:8px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--bull);display:flex;align-items:center;justify-content:center;
+  font-size:10px;
+}
+
+/* ══ DETAIL PAGE ══ */
+.detail-nav{display:flex;align-items:center;gap:8px;padding:20px 0 0;color:var(--t2);font-size:13px;}
+.detail-nav a{color:var(--t2);cursor:pointer;transition:color .15s;}
+.detail-nav a:hover{color:var(--t1);}
+.detail-nav .sep{color:var(--t3);}
+.detail-nav .current{color:var(--t0);font-weight:500;}
+
+.detail-header{padding:24px 0 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.detail-title{font-family:'Cinzel',serif;font-size:clamp(22px,3vw,36px);font-weight:700;letter-spacing:.03em;line-height:1.1;margin-bottom:8px;}
+.detail-urdu{font-size:16px;color:var(--t1);margin-bottom:12px;}
+.detail-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.dbadge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:9999px;font-size:11px;font-weight:600;font-family:'IBM Plex Mono';}
+
+.detail-body{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:900px){.detail-body{grid-template-columns:1fr;}}
+
+/* ══ DEMO CANVAS CARD ══ */
+.demo-card{background:var(--bg1);border:1px solid var(--border-l);border-radius:var(--r2);overflow:hidden;}
+.demo-header{padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.demo-title{font-size:12px;font-weight:600;color:var(--t1);}
+.demo-canvas-wrap{padding:12px;background:var(--bg0);}
+.demo-canvas-wrap canvas{width:100%;display:block;border-radius:6px;}
+
+/* ══ INFO CARDS ══ */
+.info-grid{display:grid;gap:12px;}
+.info-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;}
+.info-card-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t2);font-family:'IBM Plex Mono';margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.info-card-title::before{content:'';width:3px;height:12px;border-radius:9px;}
+.ict-bull::before{background:var(--bull);}
+.ict-bear::before{background:var(--bear);}
+.ict-gold::before{background:var(--gold);}
+.ict-blue::before{background:var(--blue);}
+.ict-purple::before{background:var(--purple);}
+
+.setup-row{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);}
+.setup-row:last-child{border:none;}
+.setup-key{font-size:11px;color:var(--t2);width:90px;flex-shrink:0;font-family:'IBM Plex Mono';}
+.setup-val{font-size:13px;color:var(--t0);flex:1;line-height:1.5;}
+.setup-val.bull{color:var(--bull);}
+.setup-val.bear{color:var(--bear);}
+.setup-val.gold{color:var(--gold);}
+
+.point-list{list-style:none;}
+.point-list li{display:flex;gap:8px;padding:5px 0;font-size:13px;color:var(--t1);line-height:1.5;}
+.point-list li::before{content:'▸';color:var(--gold);flex-shrink:0;margin-top:1px;font-size:10px;}
+
+.urdu-desc{font-size:14px;color:var(--t1);line-height:1.9;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;}
+.urdu-highlight{color:var(--t0);font-weight:600;}
+
+/* ══ RELIABILITY METER ══ */
+.reliability-meter{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;}
+.rm-title{font-size:11px;color:var(--t2);font-family:'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.rm-bar-wrap{height:8px;background:var(--bg4);border-radius:9999px;overflow:hidden;margin:4px 0;}
+.rm-bar{height:100%;border-radius:9999px;transition:width 1s ease;}
+.rm-label{display:flex;justify-content:space-between;font-size:11px;color:var(--t2);font-family:'IBM Plex Mono';}
+.rm-score{font-family:'Cinzel',serif;font-size:24px;font-weight:700;}
+
+/* ══ CHART SECTION ══ */
+.chart-section{margin-top:24px;}
+.chart-section-title{font-family:'Cinzel',serif;font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.chart-section-title span{font-family:'IBM Plex Mono';font-size:11px;color:var(--t2);font-weight:400;}
+.live-badge{display:flex;align-items:center;gap:5px;font-size:10px;font-family:'IBM Plex Mono';color:var(--bull);background:var(--bull-bg);border:1px solid var(--bull-bdr);padding:2px 8px;border-radius:9999px;}
+.live-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--bull);animation:shimmer 2s infinite;}
+
+.practice-chart-card{background:var(--bg1);border:1px solid var(--border-l);border-radius:var(--r2);overflow:hidden;}
+.chart-toolbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--bg2);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.tf-btn{background:transparent;border:none;font-family:'IBM Plex Mono';font-size:11px;cursor:pointer;padding:3px 8px;border-radius:4px;color:var(--t2);transition:all .1s;}
+.tf-btn:hover{background:var(--bg4);color:var(--t1);}
+.tf-btn.active{background:var(--gold);color:#000;font-weight:600;}
+.tb-sep{width:1px;height:16px;background:var(--border);}
+.ind-toggle{font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid var(--border);cursor:pointer;transition:all .15s;font-family:'IBM Plex Mono';color:var(--t2);}
+.ind-toggle.active{background:var(--goldbg);border-color:var(--goldbdr);color:var(--gold);}
+.ind-toggle.active-bull{background:var(--bull-bg);border-color:var(--bull-bdr);color:var(--bull);}
+.ind-toggle.active-purple{background:var(--purple-bg);border-color:rgba(155,111,240,.3);color:var(--purple);}
+
+.chart-canvas-area{background:var(--bg0);position:relative;}
+.chart-canvas-area canvas{display:block;width:100%;}
+.subchart-area{border-top:1px solid var(--border);background:var(--bg0);}
+.chart-ohlc{font-family:'IBM Plex Mono';font-size:10px;padding:4px 12px;background:var(--bg2);border-bottom:1px solid var(--border);color:var(--t2);min-height:22px;}
+
+/* ══ QUIZ ══ */
+.quiz-section{margin-top:24px;}
+.quiz-card{background:var(--bg1);border:1px solid var(--border-l);border-radius:var(--r2);padding:20px;}
+.quiz-title{font-family:'Cinzel',serif;font-size:16px;font-weight:600;margin-bottom:4px;}
+.quiz-sub{font-size:12px;color:var(--t2);margin-bottom:18px;}
+.q-block{margin-bottom:18px;}
+.q-text{font-size:14px;font-weight:500;color:var(--t0);margin-bottom:10px;line-height:1.5;}
+.q-opts{display:flex;flex-direction:column;gap:6px;}
+.q-opt{
+  background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:10px 14px;cursor:pointer;font-size:13px;color:var(--t0);text-align:left;
+  width:100%;font-family:'Outfit',sans-serif;transition:all .15s;
+}
+.q-opt:hover:not(:disabled){background:var(--bg3);border-color:var(--border-b);}
+.q-opt.correct{background:var(--bull-bg);border-color:var(--bull-bdr);color:var(--bull);}
+.q-opt.wrong{background:var(--bear-bg);border-color:var(--bear-bdr);color:var(--bear);}
+.q-exp{margin-top:8px;padding:8px 12px;border-radius:6px;font-size:12px;display:none;line-height:1.6;}
+.q-exp.show{display:block;}
+.q-exp.ok{background:var(--bull-bg);color:#6EE7B7;}
+.q-exp.bad{background:var(--bear-bg);color:#FCA5A5;}
+.quiz-result{background:var(--bg2);border:1px solid var(--border-l);border-radius:10px;padding:18px;text-align:center;margin-top:14px;display:none;animation:popIn .3s ease;}
+.quiz-result.show{display:block;}
+.qr-score{font-family:'Cinzel',serif;font-size:32px;font-weight:700;margin-bottom:6px;}
+.qr-msg{font-size:13px;color:var(--t1);}
+
+/* ══ COMPLETE BTN ══ */
+.complete-btn{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bull-bg);border:1px solid var(--bull-bdr);color:var(--bull);
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;
+  padding:10px 20px;border-radius:8px;cursor:pointer;transition:all .2s;
+  margin-top:14px;
+}
+.complete-btn:hover{background:var(--bull);color:#000;}
+
+/* ══ NAV ARROWS ══ */
+.lesson-nav{display:flex;gap:10px;margin-top:24px;justify-content:space-between;}
+.nav-btn{
+  background:var(--bg2);border:1px solid var(--border-l);border-radius:8px;
+  padding:10px 18px;font-size:13px;font-weight:500;cursor:pointer;color:var(--t1);
+  display:flex;align-items:center;gap:6px;transition:all .15s;font-family:'Outfit',sans-serif;
+}
+.nav-btn:hover{background:var(--bg3);border-color:var(--border-b);color:var(--t0);}
+
+/* ══ FILTER BAR ══ */
+.filter-bar{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center;}
+.filter-btn{
+  background:var(--bg2);border:1px solid var(--border);border-radius:20px;
+  padding:5px 14px;font-size:12px;cursor:pointer;color:var(--t2);transition:all .15s;font-family:'IBM Plex Mono';
+}
+.filter-btn:hover{border-color:var(--border-b);color:var(--t1);}
+.filter-btn.active{background:var(--goldbg);border-color:var(--goldbdr);color:var(--gold);}
+.filter-btn.f-bull.active{background:var(--bull-bg);border-color:var(--bull-bdr);color:var(--bull);}
+.filter-btn.f-bear.active{background:var(--bear-bg);border-color:var(--bear-bdr);color:var(--bear);}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:768px){
+  #sidebar{display:none;}
+  #page-container{padding:0 16px 40px;}
+  .pattern-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+  .detail-body{grid-template-columns:1fr;}
+  #site-header{padding:0 16px;}
+  .header-search{display:none;}
+  .hero{padding:24px 0 20px;}
+  .mob-sidebar-btn{display:flex!important;}
+}
+.mob-sidebar-btn{display:none;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:12px;color:var(--t1);cursor:pointer;}
+
+/* ══ MOBILE SIDEBAR OVERLAY ══ */
+#mob-sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;}
+#mob-sidebar-overlay.show{display:block;}
+#sidebar.mob-open{position:fixed;left:0;top:0;bottom:0;z-index:201;display:block!important;}
+
+/* ══ SCROLLSPY INDICATOR ══ */
+.section-marker{display:flex;align-items:center;gap:8px;margin:32px 0 16px;}
+.sm-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border-l),transparent);}
+.sm-text{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--t3);font-family:'IBM Plex Mono';white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div id="mob-sidebar-overlay" onclick="closeMobSidebar()"></div>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="header-logo" onclick="showHome()">
+    <div class="logo-mark">CA</div>
+    <div>
+      <div class="logo-text">Chart<span>Atlas</span></div>
+      <div class="logo-sub">Patterns Encyclopedia</div>
+    </div>
+  </div>
+
+  <button class="mob-sidebar-btn" onclick="openMobSidebar()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    Patterns
+  </button>
+
+  <div class="header-search">
+    <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="search-input" type="text" placeholder="Pattern dhundo... Hammer, Doji, Flag..." oninput="handleSearch(this.value)"/>
+  </div>
+
+  <div class="header-right">
+    <div class="progress-chip">
+      <div>
+        <div class="prog-label">Progress</div>
+        <div class="prog-val"><span id="prog-num">0</span>/33</div>
+      </div>
+      <div>
+        <div class="prog-bar-wrap"><div class="prog-bar-fill" id="prog-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+    <button onclick="showHome()" style="background:transparent;border:1px solid var(--border-l);border-radius:7px;padding:7px 10px;cursor:pointer;color:var(--t1);display:flex;align-items:center;gap:5px;font-size:12px;font-family:'Outfit';">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Home
+    </button>
+  </div>
+</header>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div style="padding:10px 8px 6px;">
+      <div style="background:var(--bg3);border:1px solid var(--goldbdr);border-radius:8px;padding:8px 10px;margin:0 4px 4px;">
+        <div style="font-size:9px;font-family:'IBM Plex Mono';color:var(--gold);letter-spacing:.1em;margin-bottom:3px;">OVERALL PROGRESS</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;height:4px;background:var(--bg4);border-radius:9px;overflow:hidden;"><div id="sb-prog-bar" style="height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0%;transition:width .5s;border-radius:9px;"></div></div>
+          <div style="font-family:'IBM Plex Mono';font-size:11px;color:var(--gold);font-weight:600;" id="sb-prog-txt">0%</div>
+        </div>
+      </div>
+    </div>
+    <div id="sidebar-nav"></div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="main-content">
+    <div id="page-container">
+      <div id="page-content"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// PATTERN DATABASE — 33 Patterns
+// ══════════════════════════════════════════════════════════════════
+const PATTERNS = [
+  // ─── BULLISH CANDLESTICK ───
+  {
+    id:'hammer', cat:'bullish-candle', catLabel:'Bullish Candlestick', name:'Hammer', urduName:'ہتھوڑا',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Hammer pattern downtrend ke end mein banta hai. Choti si body upar hoti hai aur bahut lamba lower wick neeche. Matlab: Sellers ne price bohat neeche girayi lekin <span class="urdu-highlight">buyers ne wapas upar kheench liya</span>. Yeh strong reversal signal hai. Support level ke paas hammer aaye toh buy karo.',
+    reliability:78, timeframe:'1H, 4H, 1D',
+    entry:'Hammer ke aglay hari candle confirm karo phir buy',
+    stopLoss:'Hammer ki low ke 0.5-1% neeche',
+    takeProfit:'Next resistance level tak',
+    rrRatio:'1:2 minimum',
+    conditions:['Downtrend mein aaye','Lower wick body se 2x lamba ho','Very small upper wick','Support level ke paas'],
+    mistakes:['Confirmation candle bina enter karna','Uptrend mein hammer kharidna'],
+    quiz:[
+      {q:'Hammer pattern kahan aata hai?',opts:['Uptrend mein','Downtrend ke end mein','Sideways mein','Kahi bhi'],a:1,e:'Hammer downtrend ke end mein aata hai — reversal signal ke toor par.'},
+      {q:'Hammer ka lower wick kitna hona chahiye?',opts:['Body ke barabar','Body se 2x zyada','Koi bhi size','Upper wick ke barabar'],a:1,e:'Lower wick body se kam az kam 2x lamba hona chahiye — strong rejection signal.'},
+      {q:'Hammer ke baad kya karna chahiye?',opts:['Foran buy karo','Confirmation candle ka intezaar karo','Sell karo','Kuch nahi'],a:1,e:'Agla green candle confirm karo — pehle entry risky hai.'}
+    ],
+    drawFn:'drawHammer'
+  },
+  {
+    id:'inv-hammer', cat:'bullish-candle', catLabel:'Bullish Candlestick', name:'Inverted Hammer', urduName:'الٹا ہتھوڑا',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Inverted Hammer downtrend ke end mein banta hai. Choti body neeche hoti hai aur <span class="urdu-highlight">lamba upper wick</span> upar. Matlab: Buyers ne price upar uthaya lekin sellers wapas neeche le aaye — lekin agle din buyers control lenge. Confirmation zaroori hai.',
+    reliability:65, timeframe:'1H, 4H, 1D',
+    entry:'Agla hari candle close ke baad buy',
+    stopLoss:'Pattern ki low ke neeche',
+    takeProfit:'Resistance tak 1:2 RR',
+    rrRatio:'1:2',
+    conditions:['Downtrend mein aaye','Upper wick body se 2x lamba','Choti body neeche','Confirmation candle zaroori'],
+    mistakes:['Inverted hammer ko shooting star samajhna (context alag hai)'],
+    quiz:[
+      {q:'Inverted Hammer aur Shooting Star mein farq?',opts:['Koi farq nahi','Context: IH downtrend mein, SS uptrend mein','Size ka farq','Color ka farq'],a:1,e:'Dono ki shape ek jaisi hai lekin context alag — Inverted Hammer bearish trend mein bullish signal, Shooting Star bullish trend mein bearish signal.'},
+      {q:'Inverted Hammer mein kaunsi wick lamba hota hai?',opts:['Lower wick','Upper wick','Dono equal','Koi wick nahi'],a:1,e:'Upper wick lamba hota hai — buyers ne upar push kiya tha.'}
+    ],
+    drawFn:'drawInvHammer'
+  },
+  {
+    id:'bull-engulfing', cat:'bullish-candle', catLabel:'Bullish Candlestick', name:'Bullish Engulfing', urduName:'بلش انگلفنگ',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Do candle pattern: Pehle chhoti laal candle, phir bari hari candle jo pehli ko <span class="urdu-highlight">poori tarah dhak le</span>. Strong buyers ka signal! Downtrend ke end mein yeh pattern kaafi reliable hai. Jitna zyada gap aur size farq, utna strong signal.',
+    reliability:83, timeframe:'1H, 4H, 1D',
+    entry:'Engulfing candle ke close par buy',
+    stopLoss:'Engulfing candle ki low ke neeche',
+    takeProfit:'Next resistance tak',
+    rrRatio:'1:2 ya zyada',
+    conditions:['Downtrend mein aaye','Hari candle laal ko poori tarah dhake','High volume better'],
+    mistakes:['Sirf size dekh ke enter karna, context ignore karna'],
+    quiz:[
+      {q:'Bullish Engulfing mein doosri candle kaisi honi chahiye?',opts:['Laal','Chhoti hari','Bari hari jo pehli laal ko poori tarah dhake','Koi bhi rang'],a:2,e:'Bari hari candle pehli laal candle ke open se neeche open ho aur upar close ho — poori engulf kare.'},
+      {q:'Is pattern ki reliability kitni hai?',opts:['40%','60%','83% approximate','100%'],a:2,e:'Bullish Engulfing 83% ke qareeb reliable hai — candlestick patterns mein strongest mein se ek.'},
+      {q:'Best timeframe konsa hai is pattern ke liye?',opts:['1 minute','1H, 4H, 1D','1 second','Weekly only'],a:1,e:'Higher timeframes par signal zyada reliable hota hai.'}
+    ],
+    drawFn:'drawBullEngulfing'
+  },
+  {
+    id:'morning-star', cat:'bullish-candle', catLabel:'Bullish Candlestick', name:'Morning Star', urduName:'صبح کا ستارہ',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Teen candle pattern: Bari laal candle, phir choti sa doji/spinning top, phir bari hari candle. Yeh <span class="urdu-highlight">trend ka purana end aur naye buyers ka aana</span> dikhata hai. Sab se powerful reversal patterns mein se ek. RSI 30 ke paas aaye toh aur bhi strong.',
+    reliability:88, timeframe:'4H, 1D',
+    entry:'Teesri candle ke close ke baad',
+    stopLoss:'Pattern ki low ke neeche',
+    takeProfit:'1:3 RR possible',
+    rrRatio:'1:3',
+    conditions:['Strong downtrend ke baad','Middle candle gap down ho','Teesri candle pehli se zyada ho','RSI oversold zone mein acha'],
+    mistakes:['Middle candle bari ho toh pattern weak'],
+    quiz:[
+      {q:'Morning Star mein kitni candles hoti hain?',opts:['1','2','3','4'],a:2,e:'3 candles: laal, choti (doji/spinning), aur bari hari.'},
+      {q:'Morning Star ki middle candle kaisi honi chahiye?',opts:['Bari laal','Chhoti ya Doji','Bari hari','Koi bhi'],a:1,e:'Middle candle choti honi chahiye ya doji — hesitation dikhata hai sellers ka.'}
+    ],
+    drawFn:'drawMorningStar'
+  },
+  {
+    id:'three-white', cat:'bullish-candle', catLabel:'Bullish Candlestick', name:'Three White Soldiers', urduName:'تین سفید سپاہی',
+    type:'bull', signal:'bullish-continuation',
+    urduDesc:'Teen lagaataar badi hari candles, har ek pehli se upar close. <span class="urdu-highlight">Strong buying momentum</span> ka sign. Har candle naya high banaye. Downtrend ke baad ya consolidation ke baad powerful signal. Volume increase hona chahiye.',
+    reliability:80, timeframe:'4H, 1D',
+    entry:'Teesri candle close ke baad ya pullback par',
+    stopLoss:'Pattern ki low ke neeche',
+    takeProfit:'Previous high ya measured move',
+    rrRatio:'1:2',
+    conditions:['Teen consecutive hari candles','Har ek pehli ke body mein open ho','Volume increase ho'],
+    mistakes:['Small wicks honi chahiye — lambi wicks kamzori dikhati hain'],
+    quiz:[
+      {q:'Three White Soldiers mein kya hota hai?',opts:['3 laal candles','3 hari candles lagaataar','1 hari 2 laal','Koi bhi rang'],a:1,e:'3 lagaataar bari hari candles, har ek pehli se upar close.'}
+    ],
+    drawFn:'drawThreeWhite'
+  },
+  {
+    id:'dragonfly-doji', cat:'bullish-candle', catLabel:'Bullish Candlestick', name:'Dragonfly Doji', urduName:'ڈریگن فلائی دوجی',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'T shape wali candle — open, high, aur close almost ek hi jagah, lekin bahut lamba lower wick. <span class="urdu-highlight">Price bohat neeche gayi lekin wapas poori tarah aa gayi</span>. Buyers ki extreme strength dikhata hai. Support level par aaye toh strong buy signal.',
+    reliability:72, timeframe:'4H, 1D',
+    entry:'Agla confirmation candle ke baad',
+    stopLoss:'Doji ki low ke neeche',
+    takeProfit:'Next resistance level',
+    rrRatio:'1:2',
+    conditions:['Support level par aaye','Downtrend ke end mein','Lamba lower wick, koi upper wick nahi','High volume'],
+    mistakes:['Resistance par dragonfly doji ko bullish samajhna galat'],
+    quiz:[
+      {q:'Dragonfly Doji ki shape kaisi hoti hai?',opts:['Plus sign','T shape — upper body, neeche wick','I shape','X shape'],a:1,e:'T shape — body bahut upar, sirf lamba lower wick.'}
+    ],
+    drawFn:'drawDragonflyDoji'
+  },
+  {
+    id:'piercing-line', cat:'bullish-candle', catLabel:'Bullish Candlestick', name:'Piercing Line', urduName:'چھیدنے والی لائن',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Do candle: Bari laal candle, phir hari candle jo gap down open kare lekin pehli laal candle ki <span class="urdu-highlight">body ke 50% se upar close kare</span>. Yeh darshata hai ke sellers ki taaqat kat gayi aur buyers kafi strong hain.',
+    reliability:73, timeframe:'1D',
+    entry:'Piercing candle close ke baad',
+    stopLoss:'Pattern ki low ke neeche',
+    takeProfit:'Previous resistance tak',
+    rrRatio:'1:2',
+    conditions:['Downtrend mein aaye','50% se zyada pierce kare — zyada better','Volume increase'],
+    mistakes:['50% se kam pierce kare toh signal weak'],
+    quiz:[
+      {q:'Piercing Line mein hari candle kitna pierce karni chahiye?',opts:['20% se zyada','50% se zyada','100%','Koi bhi'],a:1,e:'Minimum 50% — zyada ho toh signal strong. Less than 50% = On Neck pattern (weak).'}
+    ],
+    drawFn:'drawPiercingLine'
+  },
+
+  // ─── BEARISH CANDLESTICK ───
+  {
+    id:'shooting-star', cat:'bearish-candle', catLabel:'Bearish Candlestick', name:'Shooting Star', urduName:'شوٹنگ اسٹار',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Uptrend ke end mein banta hai. Choti body neeche, bahut lamba upper wick upar. <span class="urdu-highlight">Buyers ne price bohat upar uthaya lekin sellers ne wapas gira diya</span>. Resistance level ke paas shooting star aaye toh sell signal. Bearish Engulfing ke saath aaye toh aur strong.',
+    reliability:76, timeframe:'1H, 4H, 1D',
+    entry:'Agla laal candle confirm karo phir short/sell',
+    stopLoss:'Shooting star ki high ke upar',
+    takeProfit:'Next support level tak',
+    rrRatio:'1:2',
+    conditions:['Uptrend mein aaye','Upper wick body se 2x lamba','Choti body neeche','Resistance ke paas'],
+    mistakes:['Downtrend mein shooting star ko bearish samajhna — wahan Inverted Hammer hai'],
+    quiz:[
+      {q:'Shooting Star kahan aata hai?',opts:['Downtrend mein','Sideways mein','Uptrend ke top par','Kahi bhi'],a:2,e:'Uptrend ke end mein aata hai — bearish reversal signal.'},
+      {q:'Stop loss kahan lagao?',opts:['Pattern ki low ke neeche','Pattern ki high ke upar','Koi zaroorat nahi','50% par'],a:1,e:'SL pattern ki high ke upar — wahan buyers control mein hain.'}
+    ],
+    drawFn:'drawShootingStar'
+  },
+  {
+    id:'bear-engulfing', cat:'bearish-candle', catLabel:'Bearish Candlestick', name:'Bearish Engulfing', urduName:'بیئرش انگلفنگ',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Do candle: Pehle chhoti hari candle, phir bari laal candle jo pehli ko <span class="urdu-highlight">poori tarah dhak le</span>. Sellers ka takeover dikhata hai. Uptrend ke end mein ya resistance par aaye toh strong sell signal. Volume zyada hona chahiye.',
+    reliability:82, timeframe:'1H, 4H, 1D',
+    entry:'Engulfing candle ke close par sell/short',
+    stopLoss:'Engulfing candle ki high ke upar',
+    takeProfit:'Next support tak',
+    rrRatio:'1:2',
+    conditions:['Uptrend mein aaye','Laal candle hari ko poori dhake','High volume preferred'],
+    mistakes:['Consolidation mein engulfing pattern weak hota hai'],
+    quiz:[
+      {q:'Bearish Engulfing mein kaunsi candle doosri ko engulf karti hai?',opts:['Hari','Laal — jo hari ko poori dhake','Doji','Koi bhi'],a:1,e:'Bari laal candle chhoti hari candle ko completely engulf karti hai.'}
+    ],
+    drawFn:'drawBearEngulfing'
+  },
+  {
+    id:'evening-star', cat:'bearish-candle', catLabel:'Bearish Candlestick', name:'Evening Star', urduName:'شام کا ستارہ',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Teen candle: Bari hari candle, phir choti doji/spinning top (hesitation), phir bari laal candle. <span class="urdu-highlight">Buyers ki taaqat khatam hone</span> ka signal. Morning Star ka opposite. Resistance ya top par aaye toh sell opportunity. RSI 70 ke paas ho toh aur acha.',
+    reliability:85, timeframe:'4H, 1D',
+    entry:'Teesri laal candle ke close ke baad',
+    stopLoss:'Pattern ki high ke upar',
+    takeProfit:'Previous support tak, 1:3 possible',
+    rrRatio:'1:3',
+    conditions:['Uptrend ya resistance ke baad','Middle candle gap up','Teesri laal pehli hari ke 50%+ overlap kare'],
+    mistakes:['Teesri candle zyada weak ho toh signal kamzor'],
+    quiz:[
+      {q:'Evening Star kis trend mein aata hai?',opts:['Downtrend mein','Sideways mein','Uptrend ke end mein','Kahi bhi'],a:2,e:'Uptrend ke end ya top par — bearish reversal signal.'}
+    ],
+    drawFn:'drawEveningStar'
+  },
+  {
+    id:'three-black', cat:'bearish-candle', catLabel:'Bearish Candlestick', name:'Three Black Crows', urduName:'تین سیاہ کوے',
+    type:'bear', signal:'bearish-continuation',
+    urduDesc:'Teen lagaataar badi laal candles, har ek pehli se neeche close. <span class="urdu-highlight">Strong selling momentum</span>. Three White Soldiers ka opposite. Uptrend ke baad ya top par powerful bearish signal. Har candle new low banaye.',
+    reliability:78, timeframe:'4H, 1D',
+    entry:'Teesri candle close ke baad',
+    stopLoss:'Pattern ki high ke upar',
+    takeProfit:'Next strong support',
+    rrRatio:'1:2',
+    conditions:['Uptrend ke baad aaye','Teen consecutive laal candles','Volume increase'],
+    mistakes:['Choti bodies ho toh signal weak'],
+    quiz:[
+      {q:'Three Black Crows ka opposite pattern kya hai?',opts:['Doji','Three White Soldiers','Hammer','Engulfing'],a:1,e:'Three White Soldiers — opposite direction mein same structure.'}
+    ],
+    drawFn:'drawThreeBlack'
+  },
+  {
+    id:'gravestone-doji', cat:'bearish-candle', catLabel:'Bearish Candlestick', name:'Gravestone Doji', urduName:'قبر کا دوجی',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Inverted T shape — open, low, aur close almost ek hi jagah, bahut lamba upper wick. <span class="urdu-highlight">Buyers ne price upar uthaya lekin sellers ne wapas neeche gira diya</span> — Dragonfly Doji ka opposite. Resistance ya top par aaye toh strong sell signal.',
+    reliability:70, timeframe:'4H, 1D',
+    entry:'Agla confirmation candle ke baad',
+    stopLoss:'Doji ki high ke upar',
+    takeProfit:'Next support level',
+    rrRatio:'1:2',
+    conditions:['Resistance par aaye','Uptrend ke end mein','Lamba upper wick, koi lower wick nahi','High volume'],
+    mistakes:['Support par gravestone doji ko bearish mat samjho — wahan reversal possible'],
+    quiz:[
+      {q:'Gravestone Doji ki shape kaisi hoti hai?',opts:['T shape','Inverted T — body neeche, upar wick','Cross','Diamond'],a:1,e:'Inverted T — body/close neeche, lamba upper wick.'}
+    ],
+    drawFn:'drawGravestoneDoji'
+  },
+  {
+    id:'hanging-man', cat:'bearish-candle', catLabel:'Bearish Candlestick', name:'Hanging Man', urduName:'پھانسی کا آدمی',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Uptrend ke end mein banta hai — Hammer jaisi shape lekin context alag. Lamba lower wick, choti body upar. <span class="urdu-highlight">Sellers ne price neeche girayi thi</span> lekin wapas aa gayi — warning signal ke sellers enter ho rahe hain. Confirmation zaroori.',
+    reliability:68, timeframe:'1D',
+    entry:'Agla laal candle confirmation ke baad',
+    stopLoss:'Pattern ki high ke upar',
+    takeProfit:'Support tak',
+    rrRatio:'1:1.5',
+    conditions:['Uptrend mein aaye — yeh key farq Hammer se hai','Lower wick 2x se lamba','Confirmation candle zaroori'],
+    mistakes:['Hanging Man aur Hammer ko confuse karna — context dekho'],
+    quiz:[
+      {q:'Hanging Man aur Hammer mein kya farq hai?',opts:['Shape alag','Context: Hanging Man uptrend mein bearish, Hammer downtrend mein bullish','Size alag','Color alag'],a:1,e:'Shape bilkul same hai — sirf trend alag: Hammer downtrend mein bullish, Hanging Man uptrend mein bearish.'}
+    ],
+    drawFn:'drawHangingMan'
+  },
+  {
+    id:'dark-cloud', cat:'bearish-candle', catLabel:'Bearish Candlestick', name:'Dark Cloud Cover', urduName:'کالے بادل',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Do candle: Bari hari candle, phir laal candle jo gap up open kare lekin pehli hari candle ki <span class="urdu-highlight">body ke 50% se neeche close kare</span>. Piercing Line ka opposite. Bearish pressure strong hai.',
+    reliability:74, timeframe:'1D',
+    entry:'Dark cloud candle ke close ke baad',
+    stopLoss:'Dark cloud ki high ke upar',
+    takeProfit:'Previous support',
+    rrRatio:'1:2',
+    conditions:['Uptrend ke baad','50% se zyada overlap','Gap up open ho','Volume zyada ho'],
+    mistakes:['50% se kam cover kare toh weak signal'],
+    quiz:[
+      {q:'Dark Cloud Cover mein laal candle kitna cover karni chahiye?',opts:['20%','50% se zyada','100%','Koi bhi'],a:1,e:'Minimum 50% cover — zyada ho toh signal stronger. Piercing Line ka opposite hai.'}
+    ],
+    drawFn:'drawDarkCloud'
+  },
+
+  // ─── DOJI/NEUTRAL ───
+  {
+    id:'doji', cat:'neutral', catLabel:'Neutral / Doji', name:'Doji', urduName:'دوجی',
+    type:'neu', signal:'indecision',
+    urduDesc:'Open aur close almost equal — bahut choti ya koi body nahi, dono taraf wicks. <span class="urdu-highlight">Market mein uncertainty aur hesitation</span> dikhata hai. Akela doji weak hai lekin trend ke end mein aaye aur doosre signals ke saath ho toh reversal signal hota hai.',
+    reliability:60, timeframe:'1H, 4H, 1D',
+    entry:'Confirmation candle aur context ke saath',
+    stopLoss:'Doji ki low/high ke bahar',
+    takeProfit:'Context par depend',
+    rrRatio:'1:2',
+    conditions:['Context zaroori hai — trend ke end mein zyada effective','Volume spike ke saath strong','Support/Resistance par aaye'],
+    mistakes:['Doji ko akele zyada importance dena'],
+    quiz:[
+      {q:'Doji kya represent karta hai?',opts:['Strong bullish','Strong bearish','Indecision — buyers sellers barabar','No volume'],a:2,e:'Doji = indecision. Open = Close ya bahut close. Market decide nahi kar rahi.'}
+    ],
+    drawFn:'drawDoji'
+  },
+  {
+    id:'spinning-top', cat:'neutral', catLabel:'Neutral / Doji', name:'Spinning Top', urduName:'گھومتی چوٹی',
+    type:'neu', signal:'indecision',
+    urduDesc:'Choti si body, dono taraf fairly equal wicks. Doji se thoda alag — body thodi bari hoti hai. <span class="urdu-highlight">Na buyers, na sellers — equal fight</span>. Trend change ka warning. Akela nahi, context mein dekho.',
+    reliability:55, timeframe:'1H, 4H',
+    entry:'Next candle direction ke saath',
+    stopLoss:'Pattern ke bahar',
+    takeProfit:'Trend direction par',
+    rrRatio:'1:1.5',
+    conditions:['Equal sized wicks dono taraf','Choti body beech mein','Volume low usually'],
+    mistakes:['Akele spinning top par trade karna'],
+    quiz:[
+      {q:'Spinning Top aur Doji mein kya farq hai?',opts:['Koi farq nahi','Spinning top ki body thodi bari','Doji ka body bada','Color alag'],a:1,e:'Spinning Top ki body thodi bari hoti hai, Doji mein almost koi body nahi.'}
+    ],
+    drawFn:'drawSpinningTop'
+  },
+
+  // ─── CHART PATTERNS — REVERSAL ───
+  {
+    id:'head-shoulders', cat:'chart-reversal', catLabel:'Chart Patterns — Reversal', name:'Head & Shoulders', urduName:'سر اور کندھے',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Sabse reliable chart pattern! Teen peaks: do chhote "kande" aur beech mein bada "sar". <span class="urdu-highlight">Neckline break hone par sell signal</span>. Target measured move se nikalo: sar se neckline ki distance neeche apply karo. RSI bhi sar par overbought ho toh strong.',
+    reliability:90, timeframe:'4H, 1D',
+    entry:'Neckline break + retest par sell',
+    stopLoss:'Right shoulder ki high ke upar',
+    takeProfit:'Neckline se sar ki height jitna neeche',
+    rrRatio:'1:3 often possible',
+    conditions:['Left shoulder, head, right shoulder clearly dikhein','Right shoulder left se zyada upar na ho','Volume: left > head > right shoulder'],
+    mistakes:['Neckline retest ka intezaar na karna','Target measured move se nahi nikalna'],
+    quiz:[
+      {q:'H&S pattern mein entry kab leni chahiye?',opts:['Sar bante waqt','Left shoulder par','Neckline break ke baad','Immediately'],a:2,e:'Neckline break + retest confirmation ke baad entry lo — false breakout se bachne ke liye.'},
+      {q:'Target kaise nikala jaata hai?',opts:['Random 10%','Sar se neckline ki distance neeche apply karo','Support level','RSI se'],a:1,e:'Measured move: sar ki high se neckline tak ki distance nikalo, neckline breakpoint se neeche apply karo.'},
+      {q:'Volume H&S mein kaise hona chahiye?',opts:['Throughout ek jesa','Left shoulder > Head > Right shoulder','Right shoulder sabse zyada','Volume matter nahi karta'],a:1,e:'Classic pattern: Left shoulder mein volume highest, phir head mein thoda kam, right shoulder mein sabse kam — bearish divergence.'}
+    ],
+    drawFn:'drawHeadShoulders'
+  },
+  {
+    id:'inv-head-shoulders', cat:'chart-reversal', catLabel:'Chart Patterns — Reversal', name:'Inverse H&S', urduName:'الٹا سر اور کندھے',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Head & Shoulders ka ulta! Teen troughs (neeche ke points): do zyada chhote aur beech mein gehrا sar. <span class="urdu-highlight">Neckline toot ne par strong buy signal</span>. Downtrend ke end mein banta hai. Target neckline se sar ki gehraayi jitna upar.',
+    reliability:88, timeframe:'4H, 1D',
+    entry:'Neckline break + retest par buy',
+    stopLoss:'Right shoulder ki low ke neeche',
+    takeProfit:'Neckline se sar ki gehraayi jitna upar',
+    rrRatio:'1:3',
+    conditions:['Downtrend ke baad','Three clear troughs','Volume increasing on breakout'],
+    mistakes:['False breakout — volume confirm karo'],
+    quiz:[
+      {q:'Inverse H&S kahan banta hai?',opts:['Uptrend mein','Sideways mein','Downtrend ke end mein','Anytime'],a:2,e:'Downtrend ke end mein — bullish reversal pattern.'}
+    ],
+    drawFn:'drawInvHeadShoulders'
+  },
+  {
+    id:'double-top', cat:'chart-reversal', catLabel:'Chart Patterns — Reversal', name:'Double Top', urduName:'ڈبل ٹاپ',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Same level par do peaks — "M" shape. Doosri peak pehli se upar jaane ki koshish karti hai lekin <span class="urdu-highlight">fail ho jaati hai</span>. Neckline break hone par strong sell. Bahut common pattern — chart par bar bar milta hai. 3-6% gap dono peaks mein hona chahiye.',
+    reliability:82, timeframe:'1H, 4H, 1D',
+    entry:'Neckline break ke baad',
+    stopLoss:'Second top ki high ke upar',
+    takeProfit:'Top to neckline distance neeche apply karo',
+    rrRatio:'1:2',
+    conditions:['Dono peaks same level par','Beech mein decent retracement','Volume second peak mein kam'],
+    mistakes:['Neckline break se pehle entry'],
+    quiz:[
+      {q:'Double Top ki shape kaisi dikhti hai?',opts:['W shape','M shape','Cup shape','Triangle'],a:1,e:'M shape — do peaks aur beech mein neckline.'},
+      {q:'Confirmation kab milta hai?',opts:['Doosri peak par','Pehli peak par','Neckline break hone par','Koi confirmation nahi'],a:2,e:'Neckline break + volume increase = confirmed signal.'}
+    ],
+    drawFn:'drawDoubleTop'
+  },
+  {
+    id:'double-bottom', cat:'chart-reversal', catLabel:'Chart Patterns — Reversal', name:'Double Bottom', urduName:'ڈبل باٹم',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Same level par do troughs — "W" shape. Double Top ka ulta. <span class="urdu-highlight">Support level strong hai</span> — price do baar neeche aayi lekin wapas upar aa gayi. Neckline break par strong buy. Crypto mein common aur reliable.',
+    reliability:81, timeframe:'1H, 4H, 1D',
+    entry:'Neckline breakout par buy',
+    stopLoss:'Second bottom ke neeche',
+    takeProfit:'Bottom to neckline distance upar apply',
+    rrRatio:'1:2',
+    conditions:['Dono bottoms same level','Volume second bottom mein kam','Neckline clearly defined'],
+    mistakes:['Neckline break se pehle enter karna'],
+    quiz:[
+      {q:'Double Bottom ki shape?',opts:['M','W','V','U'],a:1,e:'W shape — do troughs (neeche ke points) aur neckline upar.'}
+    ],
+    drawFn:'drawDoubleBottom'
+  },
+  {
+    id:'triple-top', cat:'chart-reversal', catLabel:'Chart Patterns — Reversal', name:'Triple Top', urduName:'ٹرپل ٹاپ',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Teen peaks same level par — Double Top se zyada powerful. Har baar resistance test hoti hai aur <span class="urdu-highlight">har baar fail hoti hai</span>. Jitna zyada test, utna strong resistance. Neckline break par bahut strong sell signal. RSI bhi har peak par lower highs banana chahiye.',
+    reliability:85, timeframe:'4H, 1D',
+    entry:'Neckline break + retest',
+    stopLoss:'Kisi bhi peak ki high ke upar',
+    takeProfit:'Top to neckline distance neeche',
+    rrRatio:'1:2.5',
+    conditions:['Teen same level peaks','RSI divergence ideal','Volume decreasing peaks mein'],
+    mistakes:['Triple top se pehle enter karna (could be breakout up)'],
+    quiz:[
+      {q:'Triple Top mein kitni peaks hoti hain?',opts:['2','3','4','5'],a:1,e:'3 peaks — har ek same resistance level par.'}
+    ],
+    drawFn:'drawTripleTop'
+  },
+  {
+    id:'triple-bottom', cat:'chart-reversal', catLabel:'Chart Patterns — Reversal', name:'Triple Bottom', urduName:'ٹرپل باٹم',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Teen troughs same level par — Triple Top ka ulta. <span class="urdu-highlight">Support bohat strong hai</span> — teen baar test kiya lekin toot nahi. Neckline break par very strong buy. RSI har bottom par higher lows banaye toh aur strong.',
+    reliability:84, timeframe:'4H, 1D',
+    entry:'Neckline break + volume confirm',
+    stopLoss:'Any trough ke neeche',
+    takeProfit:'Bottom to neckline distance upar',
+    rrRatio:'1:2.5',
+    conditions:['Teen same level bottoms','Support clearly defined','Volume increasing at breakout'],
+    mistakes:['Pattern complete hone se pehle entry'],
+    quiz:[
+      {q:'Triple Bottom mein entry kab?',opts:['First trough par','Second trough par','Neckline break ke baad','Koi bhi waqt'],a:2,e:'Neckline break ke baad — pattern complete hone ka wait karo.'}
+    ],
+    drawFn:'drawTripleBottom'
+  },
+
+  // ─── CHART PATTERNS — CONTINUATION ───
+  {
+    id:'bull-flag', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Bull Flag', urduName:'بل فلیگ',
+    type:'bull', signal:'bullish-continuation',
+    urduDesc:'Strong upward move (flagpole) ke baad short downward consolidation (flag). <span class="urdu-highlight">Buyers sirf saans le rahe hain</span> — phir aur upar jayenge! Sabse common continuation pattern. Flag ke baad breakout = flagpole jitna aur move expected. Volume flagpole mein high, flag mein low.',
+    reliability:85, timeframe:'1H, 4H',
+    entry:'Flag ke upper trendline break par buy',
+    stopLoss:'Flag ki low ke neeche',
+    takeProfit:'Flagpole ki height add karo breakout point se',
+    rrRatio:'1:3 possible',
+    conditions:['Strong flagpole pehle','Parallel downward channel (flag)','Volume: high flagpole, low flag','Breakout volume spike ke saath'],
+    mistakes:['Flag too deep ho toh invalidate (50%+ retracement weak)','Volume confirm karo breakout mein'],
+    quiz:[
+      {q:'Bull Flag mein "flagpole" kya hai?',opts:['Neeche ka move','Strong upar ka move','Sideways move','Doji candle'],a:1,e:'Flagpole = strong, fast upward move jo flag se pehle aata hai.'},
+      {q:'Bull Flag target kaise nikalen?',opts:['Random 10%','Flagpole ki height breakout se add karo','Support level','RSI se'],a:1,e:'Measured move: flagpole ki height breakout point se upar add karo.'},
+      {q:'Flag mein volume kaisa hona chahiye?',opts:['Flagpole se zyada','Flagpole se kam — decreasing','Equal','Volume matter nahi'],a:1,e:'Flag mein volume decrease hona chahiye — consolidation, sellers khatam ho rahe hain.'}
+    ],
+    drawFn:'drawBullFlag'
+  },
+  {
+    id:'bear-flag', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Bear Flag', urduName:'بیئر فلیگ',
+    type:'bear', signal:'bearish-continuation',
+    urduDesc:'Strong downward move (flagpole) ke baad short upward consolidation (flag). <span class="urdu-highlight">Sellers saans le rahe hain</span> — phir aur neeche jayenge! Bull Flag ka opposite. Flag ke lower trendline break = sell signal. Target: flagpole jitna aur neeche.',
+    reliability:83, timeframe:'1H, 4H',
+    entry:'Flag ki lower trendline break par sell',
+    stopLoss:'Flag ki high ke upar',
+    takeProfit:'Flagpole ki height breakout se neeche',
+    rrRatio:'1:3 possible',
+    conditions:['Strong down flagpole pehle','Parallel upward channel (flag)','Volume: high flagpole, low flag'],
+    mistakes:['Bear flag too shallow — not enough consolidation'],
+    quiz:[
+      {q:'Bear Flag mein flag kaisa hota hai?',opts:['Downward channel','Upward channel (parallel)','Sideways','No pattern'],a:1,e:'Upward parallel channel — price thodi upar ja rahi hai (trap!), phir giri.'}
+    ],
+    drawFn:'drawBearFlag'
+  },
+  {
+    id:'asc-triangle', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Ascending Triangle', urduName:'اوپر جاتا مثلث',
+    type:'bull', signal:'bullish-continuation',
+    urduDesc:'Flat resistance upar + rising support neeche. Higher lows ban rahe hain — <span class="urdu-highlight">buyers zyada agressive hote ja rahe hain</span>. Flat resistance baar baar test hoti hai — ek din toot jaayegi. Breakout resistance ke upar = strong buy. Volume decreasing in triangle, spike on breakout.',
+    reliability:82, timeframe:'1H, 4H, 1D',
+    entry:'Resistance breakout + volume confirm',
+    stopLoss:'Last higher low ke neeche',
+    takeProfit:'Triangle ki height breakout se add karo',
+    rrRatio:'1:2',
+    conditions:['Flat upper resistance','Rising lower trendline','Multiple touches both sides','Volume contraction in pattern'],
+    mistakes:['Price too far right — energy lost, weaker breakout'],
+    quiz:[
+      {q:'Ascending Triangle mein resistance kaisi hoti hai?',opts:['Declining','Rising','Flat/Horizontal','Curved'],a:2,e:'Flat resistance — buyers baar baar same level test karte hain jaane ki koshish mein.'},
+      {q:'Breakout kahan hoga expected?',opts:['Neeche se','Upar se — resistance break','Side se','Random'],a:1,e:'Upward breakout — buyers pressure barhata ja raha hai higher lows ke zariye.'}
+    ],
+    drawFn:'drawAscTriangle'
+  },
+  {
+    id:'desc-triangle', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Descending Triangle', urduName:'نیچے جاتا مثلث',
+    type:'bear', signal:'bearish-continuation',
+    urduDesc:'Flat support neeche + declining resistance upar. <span class="urdu-highlight">Sellers zyada pressure de rahe hain</span> — lower highs ban rahe hain. Support baar baar test hoti hai — ek din toot jaayegi. Breakout support ke neeche = strong sell. Ascending Triangle ka opposite.',
+    reliability:80, timeframe:'1H, 4H, 1D',
+    entry:'Support breakdown + volume confirm',
+    stopLoss:'Last lower high ke upar',
+    takeProfit:'Triangle height breakdown se neeche apply',
+    rrRatio:'1:2',
+    conditions:['Flat lower support','Declining upper trendline','Volume contraction'],
+    mistakes:['False breakdown — volume confirm karo'],
+    quiz:[
+      {q:'Descending Triangle mein kaunsi trendline flat hoti hai?',opts:['Upper','Lower/Support','Dono','Koi bhi'],a:1,e:'Lower/Support flat hoti hai — sellers baar baar yahan pressure dete hain.'}
+    ],
+    drawFn:'drawDescTriangle'
+  },
+  {
+    id:'sym-triangle', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Symmetrical Triangle', urduName:'برابر مثلث',
+    type:'neu', signal:'continuation',
+    urduDesc:'Lower highs + higher lows — dono trendlines converge. <span class="urdu-highlight">Market energy ek jagah compress ho rahi hai</span>. Breakout jis taraf bhi ho — wahi side ka strong move expected. Trend ke direction mein breakout zyada likely. Volume decrease hota hai triangle mein.',
+    reliability:75, timeframe:'1H, 4H, 1D',
+    entry:'Breakout direction confirm hone par',
+    stopLoss:'Other side of triangle',
+    takeProfit:'Triangle height add/subtract from breakout',
+    rrRatio:'1:2',
+    conditions:['Converging trendlines','Volume contraction','Prior trend context important'],
+    mistakes:['Dono sides trade karna — ek taraf wait karo'],
+    quiz:[
+      {q:'Symmetrical Triangle mein breakout kis taraf hoga?',opts:['Hamesha upar','Hamesha neeche','Trend ke direction mein zyada likely','Random'],a:2,e:'Prior trend ke continuation direction mein zyada likely — lekin confirm hone ka wait karo.'}
+    ],
+    drawFn:'drawSymTriangle'
+  },
+  {
+    id:'cup-handle', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Cup & Handle', urduName:'پیالہ اور دستہ',
+    type:'bull', signal:'bullish-continuation',
+    urduDesc:'U-shaped recovery (cup) ke baad chota sa consolidation (handle). <span class="urdu-highlight">Strong long-term bullish pattern</span>. Cup rounded bottom hona chahiye — V shape nahi. Handle shallow hona chahiye (cup ke 30-50%). Breakout par very strong move expected. Bitcoin mein often milta hai.',
+    reliability:83, timeframe:'1D, Weekly',
+    entry:'Handle ke upper trendline break par',
+    stopLoss:'Handle ki low ke neeche',
+    takeProfit:'Cup ki depth breakout se add karo',
+    rrRatio:'1:3 to 1:5',
+    conditions:['Rounded cup bottom','Handle: 30-50% cup depth','Volume: cup right side > left side','Handle mein volume kam'],
+    mistakes:['V-shaped cup weak pattern hai'],
+    quiz:[
+      {q:'Cup & Handle mein cup ki shape kaisi honi chahiye?',opts:['V-shape','U-shape (rounded)','W-shape','M-shape'],a:1,e:'U-shape ya rounded — gradual recovery. V-shape too sharp, pattern weak.'}
+    ],
+    drawFn:'drawCupHandle'
+  },
+  {
+    id:'bull-pennant', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Bull Pennant', urduName:'بل پینٹ',
+    type:'bull', signal:'bullish-continuation',
+    urduDesc:'Bull Flag jaisa lekin flag ki bajaye converging lines (pennant shape). Strong flagpole ke baad <span class="urdu-highlight">symmetrical triangle consolidation</span>. Volume bullish confirmation flag se zyada reliable ho sakta hai. Breakout = flagpole jitna move expected.',
+    reliability:80, timeframe:'1H, 4H',
+    entry:'Upper pennant trendline break',
+    stopLoss:'Pennant ki low ke neeche',
+    takeProfit:'Flagpole height add karo',
+    rrRatio:'1:2.5',
+    conditions:['Strong flagpole','Converging trendlines (pennant)','Volume decrease in pennant','Breakout volume spike'],
+    mistakes:['Pennant too long — energy dissipates'],
+    quiz:[
+      {q:'Bull Pennant aur Bull Flag mein farq?',opts:['Koi farq nahi','Flag mein parallel lines, Pennant mein converging lines','Size alag','Volume alag'],a:1,e:'Flag = parallel channel, Pennant = converging lines (triangle shape).'}
+    ],
+    drawFn:'drawBullPennant'
+  },
+  {
+    id:'rising-wedge', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Rising Wedge', urduName:'اوپر جاتا سکہ',
+    type:'bear', signal:'bearish-reversal',
+    urduDesc:'Dono trendlines upar ja rahi hain lekin <span class="urdu-highlight">upper trendline slower</span> — gap compress ho raha hai. Uptrend mein hoga toh reversal, lekin downtrend mein hoga toh continuation. Lower trendline break = sell signal. Deceiving pattern — upar ja raha lagta hai lekin bearish hai!',
+    reliability:76, timeframe:'1H, 4H, 1D',
+    entry:'Lower trendline break ke baad',
+    stopLoss:'Pattern ki high ke upar',
+    takeProfit:'Wedge start tak',
+    rrRatio:'1:2',
+    conditions:['Both lines rising but converging','Upper line less steep than lower','Volume decreasing'],
+    mistakes:['Rising wedge ko bullish samajhna — trap!'],
+    quiz:[
+      {q:'Rising Wedge kaisa signal deta hai?',opts:['Bullish — price upar ja rahi','Bearish — trap! Upper trendline break unlikely','Neutral','Depends on volume'],a:1,e:'Rising Wedge BEARISH hai! Upar ja raha lagta hai lekin lower trendline break pe neeche.'}
+    ],
+    drawFn:'drawRisingWedge'
+  },
+  {
+    id:'falling-wedge', cat:'chart-continuation', catLabel:'Chart Patterns — Continuation', name:'Falling Wedge', urduName:'نیچے جاتا سکہ',
+    type:'bull', signal:'bullish-reversal',
+    urduDesc:'Dono trendlines neeche ja rahi hain lekin <span class="urdu-highlight">lower trendline slower</span>. Neeche ja raha lagta hai lekin bullish hai! Upper trendline break = buy signal. Downtrend ke end mein ya correction ke baad aaye toh strong buy opportunity. Rising Wedge ka opposite.',
+    reliability:74, timeframe:'1H, 4H, 1D',
+    entry:'Upper trendline break ke baad',
+    stopLoss:'Pattern ki low ke neeche',
+    takeProfit:'Wedge start tak',
+    rrRatio:'1:2',
+    conditions:['Both lines falling but converging','Lower line less steep','Volume decreasing in wedge','Breakout volume spike'],
+    mistakes:['Falling wedge ko bearish samajhna — trap opposite!'],
+    quiz:[
+      {q:'Falling Wedge kaisa signal deta hai?',opts:['Bearish — price neeche ja rahi','Bullish — upper trendline break par buy','Neutral','Continuation down'],a:1,e:'Falling Wedge BULLISH hai! Neeche ja raha lagta hai lekin upper break pe upar.'}
+    ],
+    drawFn:'drawFallingWedge'
+  },
+];
+
+// Category grouping
+const CATS = [
+  { id:'bullish-candle', label:'🕯️ Bullish Candlestick', icon:'🟢' },
+  { id:'bearish-candle', label:'🕯️ Bearish Candlestick', icon:'🔴' },
+  { id:'neutral', label:'⚪ Doji / Neutral', icon:'⚪' },
+  { id:'chart-reversal', label:'📊 Chart — Reversal', icon:'🔄' },
+  { id:'chart-continuation', label:'📈 Chart — Continuation', icon:'➡️' },
+];
+
+// ══════════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════════
+const APP = {
+  completed: JSON.parse(localStorage.getItem('ca_done')||'[]'),
+  quizScores: JSON.parse(localStorage.getItem('ca_scores')||'{}'),
+  currentPattern: null,
+  chartZoom: {s:0.6,e:1.0},
+  chartTF: '1h',
+  chartInds: {ma:true,bb:false,vol:true},
+  chartSub: 'rsi',
+  chartData: [],
+  mouseX:-1, mouseY:-1,
+  isDrag:false, dragStart:0, dragZoom:null,
+  tickInt: null,
+};
+function saveState() {
+  localStorage.setItem('ca_done', JSON.stringify(APP.completed));
+  localStorage.setItem('ca_scores', JSON.stringify(APP.quizScores));
+}
+
+// ══════════════════════════════════════════════════════════════════
+// SIDEBAR BUILD
+// ══════════════════════════════════════════════════════════════════
+function buildSidebar() {
+  const el = document.getElementById('sidebar-nav');
+  let html = '';
+  CATS.forEach(cat => {
+    const pats = PATTERNS.filter(p => p.cat === cat.id);
+    html += `<div class="sb-section">${cat.icon} ${cat.label}</div>`;
+    pats.forEach(p => {
+      const done = APP.completed.includes(p.id);
+      const active = APP.currentPattern === p.id;
+      html += `<div class="sb-item ${active?'active':''} ${done?'done':''}" id="sbi-${p.id}" onclick="openPattern('${p.id}')">
+        <div class="sb-dot"></div>
+        <div class="sb-name">${p.name}</div>
+        <span class="sb-badge ${p.type==='bull'?'badge-bull':p.type==='bear'?'badge-bear':'badge-neu'}">${p.type==='bull'?'Bull':p.type==='bear'?'Bear':'Neu'}</span>
+      </div>`;
+    });
+    html += `<div class="sb-divider"></div>`;
+  });
+  el.innerHTML = html;
+}
+function updateProgress() {
+  const done = APP.completed.length, total = PATTERNS.length;
+  const pct = Math.round(done/total*100);
+  const set = (id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('prog-num', done); set('sb-prog-txt', pct+'%');
+  const pb=document.getElementById('prog-bar');if(pb)pb.style.width=pct+'%';
+  const spb=document.getElementById('sb-prog-bar');if(spb)spb.style.width=pct+'%';
+}
+
+// ══════════════════════════════════════════════════════════════════
+// HOME PAGE
+// ══════════════════════════════════════════════════════════════════
+function showHome() {
+  APP.currentPattern = null;
+  stopChartTick();
+  buildSidebar();
+  const done = APP.completed.length;
+  const bullDone = APP.completed.filter(id=>PATTERNS.find(p=>p.id===id&&p.type==='bull')).length;
+  const bearDone = APP.completed.filter(id=>PATTERNS.find(p=>p.id===id&&p.type==='bear')).length;
+
+  let html = `
+  <div class="hero anim-up">
+    <div class="hero-eyebrow">Complete Trading Reference</div>
+    <h1 class="hero-title">Chart<span class="accent">Atlas</span><br>Trading Patterns</h1>
+    <p class="hero-desc">33 candlestick aur chart patterns — animated demos, Urdu explanations, live practice charts, aur quizzes ke saath. Har pattern learn karo, trade setup samjho, aur practice karo.</p>
+    <div class="stats-row">
+      <div class="stat-chip"><div class="stat-num gold">${PATTERNS.length}</div><div class="stat-label">Total Patterns</div></div>
+      <div class="stat-chip"><div class="stat-num bull">${done}</div><div class="stat-label">Completed</div></div>
+      <div class="stat-chip"><div class="stat-num" style="color:var(--purple)">${Math.round(done/PATTERNS.length*100)}%</div><div class="stat-label">Progress</div></div>
+      <div class="stat-chip"><div class="stat-num bear">${Object.values(APP.quizScores).filter(s=>s>=80).length}</div><div class="stat-label">Quizzes Passed</div></div>
+    </div>
+  </div>`;
+
+  CATS.forEach(cat => {
+    const pats = PATTERNS.filter(p => p.cat === cat.id);
+    const catDone = pats.filter(p => APP.completed.includes(p.id)).length;
+    html += `
+    <div class="cat-header">
+      <div class="cat-icon" style="background:var(--bg3)">${cat.icon}</div>
+      <div class="cat-title">${cat.label.replace(/^[^ ]+ /,'')}</div>
+      <div class="cat-count">${catDone}/${pats.length} done</div>
+    </div>
+    <div class="pattern-grid">`;
+    pats.forEach(p => {
+      const done2 = APP.completed.includes(p.id);
+      const score = APP.quizScores[p.id];
+      html += `<div class="pattern-card ${p.type==='bull'?'bull-card':p.type==='bear'?'bear-card':'gold-card'} anim-pop" onclick="openPattern('${p.id}')">
+        <div class="pc-canvas-wrap">
+          <canvas id="thc-${p.id}" width="200" height="110"></canvas>
+          <div class="pc-glow ${p.type==='bull'?'glow-bull':p.type==='bear'?'glow-bear':'glow-gold'}"></div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">${p.name}</div>
+          <div class="pc-urdu">${p.urduName}</div>
+          <div class="pc-meta">
+            <span class="pc-type ${p.type==='bull'?'':''}">
+              <span class="sb-badge ${p.type==='bull'?'badge-bull':p.type==='bear'?'badge-bear':'badge-neu'}" style="font-size:9px">${p.signal.replace(/-/g,' ')}</span>
+            </span>
+            <div class="pc-reliability">
+              ${[1,2,3,4,5].map(i=>`<div class="rel-dot" style="background:${i<=Math.round(p.reliability/20)?(p.type==='bull'?'var(--bull)':p.type==='bear'?'var(--bear)':'var(--gold)'):'var(--bg4)'}"></div>`).join('')}
+            </div>
+          </div>
+          ${score!=null?`<div style="margin-top:6px;font-size:10px;font-family:'IBM Plex Mono';color:var(--t2)">Quiz: <span style="color:${score>=80?'var(--bull)':'var(--bear)'}">${score}%</span></div>`:''}
+        </div>
+        ${done2?`<div class="done-overlay">✓</div>`:''}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('page-content').innerHTML = html;
+  // Draw thumbnail candles
+  setTimeout(()=>{
+    PATTERNS.forEach(p => {
+      const cv = document.getElementById('thc-'+p.id);
+      if(cv) drawThumbnail(cv, p);
+    });
+  }, 50);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PATTERN DETAIL PAGE
+// ══════════════════════════════════════════════════════════════════
+function openPattern(id) {
+  const p = PATTERNS.find(x=>x.id===id);
+  if(!p) return;
+  APP.currentPattern = id;
+  stopChartTick();
+  buildSidebar();
+
+  const prevIdx = PATTERNS.findIndex(x=>x.id===id) - 1;
+  const nextIdx = PATTERNS.findIndex(x=>x.id===id) + 1;
+  const prev = PATTERNS[prevIdx], next = PATTERNS[nextIdx];
+  const typeColor = p.type==='bull'?'var(--bull)':p.type==='bear'?'var(--bear)':'var(--gold)';
+  const typeBg = p.type==='bull'?'var(--bull-bg)':p.type==='bear'?'var(--bear-bg)':'var(--goldbg)';
+  const typeBdr = p.type==='bull'?'var(--bull-bdr)':p.type==='bear'?'var(--bear-bdr)':'var(--goldbdr)';
+
+  // Reliability bar color
+  const relColor = p.reliability>=80?'var(--bull)':p.reliability>=65?'var(--gold)':'var(--bear)';
+  const relText = p.reliability>=80?'High Reliability':p.reliability>=65?'Moderate':'Lower — Use with caution';
+
+  // Quiz
+  const quizHTML = p.quiz && p.quiz.length ? `
+  <div class="quiz-section">
+    <div class="section-marker"><div class="sm-line"></div><div class="sm-text">Mini Quiz</div><div class="sm-line"></div></div>
+    <div class="quiz-card">
+      <div class="quiz-title">Test Your Knowledge</div>
+      <div class="quiz-sub">${p.name} ke baare mein ${p.quiz.length} sawaal — answer do!</div>
+      <div id="quiz-qs-${id}">
+        ${p.quiz.map((q,qi)=>`
+        <div class="q-block" id="qblock-${id}-${qi}">
+          <div class="q-text">${qi+1}. ${q.q}</div>
+          <div class="q-opts">${q.opts.map((opt,oi)=>`
+            <button class="q-opt" id="qopt-${id}-${qi}-${oi}" onclick="answerQ('${id}',${qi},${oi})">${opt}</button>
+          `).join('')}</div>
+          <div class="q-exp" id="qexp-${id}-${qi}"></div>
+        </div>`).join('')}
+      </div>
+      <div class="quiz-result" id="qresult-${id}"></div>
+      ${APP.quizScores[id]!=null?`<div style="margin-top:10px;font-size:12px;font-family:'IBM Plex Mono';color:var(--t2)">Previous score: <span style="color:${APP.quizScores[id]>=80?'var(--bull)':'var(--gold)'}">${APP.quizScores[id]}%</span></div>`:''}
+    </div>
+  </div>` : '';
+
+  const html = `
+  <div class="anim-up">
+    <div class="detail-nav">
+      <a onclick="showHome()">Home</a>
+      <span class="sep">›</span>
+      <a onclick="showHome()">${CATS.find(c=>c.id===p.cat)?.label.replace(/^[^ ]+ /,'')}</a>
+      <span class="sep">›</span>
+      <span class="current">${p.name}</span>
+    </div>
+
+    <div class="detail-header">
+      <div>
+        <div class="detail-title">${p.name}</div>
+        <div class="detail-urdu" style="font-family:'IBM Plex Mono'">${p.urduName}</div>
+        <div class="detail-badges">
+          <span class="dbadge" style="background:${typeBg};border:1px solid ${typeBdr};color:${typeColor}">${p.type==='bull'?'↑ Bullish':p.type==='bear'?'↓ Bearish':'⟺ Neutral'}</span>
+          <span class="dbadge" style="background:var(--bg3);border:1px solid var(--border-l);color:var(--t1)">${p.signal.replace(/-/g,' ').replace(/\b\w/g,l=>l.toUpperCase())}</span>
+          <span class="dbadge" style="background:var(--bg3);border:1px solid var(--border-l);color:var(--t2)">${p.catLabel}</span>
+        </div>
+      </div>
+      <div class="reliability-meter" style="min-width:180px;">
+        <div class="rm-title">Reliability Score</div>
+        <div class="rm-score" style="color:${relColor}">${p.reliability}<span style="font-size:16px;font-family:'IBM Plex Mono'">%</span></div>
+        <div class="rm-bar-wrap"><div class="rm-bar" style="width:${p.reliability}%;background:${relColor}"></div></div>
+        <div class="rm-label"><span>${relText}</span><span>Timeframe: ${p.timeframe}</span></div>
+      </div>
+    </div>
+
+    <!-- URDU DESC -->
+    <div class="urdu-desc">${p.urduDesc}</div>
+
+    <div class="detail-body" style="margin-top:20px;">
+      <!-- LEFT: Demo Canvas -->
+      <div class="info-grid">
+        <div class="demo-card">
+          <div class="demo-header">
+            <span class="demo-title">Pattern Demo — Animated</span>
+            <button onclick="replayDemo('${id}')" style="background:transparent;border:1px solid var(--border-l);color:var(--t2);font-size:11px;padding:3px 10px;border-radius:5px;cursor:pointer;font-family:'IBM Plex Mono';">↺ Replay</button>
+          </div>
+          <div class="demo-canvas-wrap" style="background:var(--bg0);">
+            <canvas id="demo-cv-${id}" height="220" style="width:100%;max-width:100%;display:block;"></canvas>
+          </div>
+        </div>
+
+        <!-- Conditions -->
+        <div class="info-card">
+          <div class="info-card-title ict-gold">Recognition Criteria</div>
+          <ul class="point-list">${p.conditions.map(c=>`<li>${c}</li>`).join('')}</ul>
+        </div>
+
+        <!-- Mistakes -->
+        <div class="info-card">
+          <div class="info-card-title ict-bear">Common Mistakes</div>
+          <ul class="point-list">${p.mistakes.map(m=>`<li>${m}</li>`).join('')}</ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: Trade Setup -->
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-title ${p.type==='bull'?'ict-bull':p.type==='bear'?'ict-bear':'ict-gold'}">Trade Setup</div>
+          ${[
+            ['Entry','setup-val',p.entry],
+            ['Stop-Loss','setup-val bear',p.stopLoss],
+            ['Take-Profit','setup-val bull',p.takeProfit],
+            ['RR Ratio','setup-val gold',p.rrRatio],
+            ['Timeframe','setup-val',p.timeframe],
+          ].map(([k,cls,v])=>`<div class="setup-row"><div class="setup-key">${k}</div><div class="${cls}">${v}</div></div>`).join('')}
+        </div>
+
+        <!-- Signal context -->
+        <div class="info-card">
+          <div class="info-card-title ict-blue">Signal Context</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            ${[
+              {l:'Signal',v:p.signal.replace(/-/g,' ').replace(/\b\w/g,l=>l.toUpperCase()),c:typeColor},
+              {l:'Reliability',v:p.reliability+'%',c:relColor},
+              {l:'Pattern Type',v:p.type==='bull'?'Bullish':p.type==='bear'?'Bearish':'Neutral',c:typeColor},
+              {l:'Best On',v:p.timeframe,c:'var(--t1)'},
+            ].map(item=>`<div style="background:var(--bg0);border:1px solid var(--border);border-radius:6px;padding:8px;">
+              <div style="font-size:9px;font-family:'IBM Plex Mono';color:var(--t3);margin-bottom:3px">${item.l.toUpperCase()}</div>
+              <div style="font-size:13px;font-weight:600;color:${item.c};font-family:'IBM Plex Mono'">${item.v}</div>
+            </div>`).join('')}
+          </div>
+        </div>
+
+        <!-- RSI Context -->
+        <div class="info-card">
+          <div class="info-card-title ict-purple">RSI + Indicator Tips</div>
+          <ul class="point-list">
+            ${p.type==='bull'?`<li>RSI 20-40 zone mein pattern aaye — strongest signal</li><li>MA20 ke paas ho toh aur acha</li><li>Volume spike ke saath confirm karo</li>`:
+            p.type==='bear'?`<li>RSI 60-80 zone mein pattern aaye — strongest signal</li><li>Resistance level ke paas aaye</li><li>MACD bearish crossover ke saath powerful</li>`:
+            `<li>RSI 45-55 (neutral zone) confirm karta hai indecision</li><li>Volume low — market wait kar rahi hai</li><li>Next candle ki direction dekho</li>`}
+          </ul>
+        </div>
+
+        ${!APP.completed.includes(id)?`
+        <div style="text-align:center">
+          <button class="complete-btn" onclick="completePattern('${id}')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Mark as Complete (+50 XP)
+          </button>
+        </div>`:`<div style="background:var(--bull-bg);border:1px solid var(--bull-bdr);border-radius:8px;padding:10px;text-align:center;font-size:13px;color:var(--bull);font-weight:600">✅ Completed!</div>`}
+      </div>
+    </div>
+
+    <!-- LIVE PRACTICE CHART -->
+    <div class="chart-section">
+      <div class="chart-section-title">
+        Live Practice Chart
+        <div class="live-badge"><div class="live-badge-dot"></div>LIVE</div>
+        <span>Scroll to zoom · Drag to pan</span>
+      </div>
+      <div class="practice-chart-card">
+        <div class="chart-toolbar">
+          <span style="font-size:10px;color:var(--t3);font-family:'IBM Plex Mono'">TF:</span>
+          ${['1m','5m','15m','1h','4h','1d'].map(tf=>`<button onclick="setDetailTF('${tf}',this)" class="tf-btn ${tf==='1h'?'active':''}" id="dtf-${tf}">${tf}</button>`).join('')}
+          <div class="tb-sep"></div>
+          <button onclick="toggleDetailInd('ma',this)" id="dind-ma" class="ind-toggle active">MA</button>
+          <button onclick="toggleDetailInd('bb',this)" id="dind-bb" class="ind-toggle">BB</button>
+          <button onclick="toggleDetailInd('vol',this)" id="dind-vol" class="ind-toggle active">VOL</button>
+          <div class="tb-sep"></div>
+          <button onclick="toggleDetailSub('rsi',this)" id="dsub-rsi" class="ind-toggle active-purple" style="background:var(--purple-bg);border:1px solid rgba(155,111,240,.3);color:var(--purple)">RSI</button>
+          <button onclick="toggleDetailSub('macd',this)" id="dsub-macd" class="ind-toggle">MACD</button>
+          <button onclick="resetDetailZoom()" class="tf-btn" style="margin-left:4px" title="Reset">⟳</button>
+          <div style="margin-left:auto;font-family:'IBM Plex Mono';font-size:10px;color:var(--t2)" id="detail-ohlc-bar"></div>
+        </div>
+        <div class="chart-ohlc" id="detail-ohlc"></div>
+        <div class="chart-canvas-area" id="detail-chart-area">
+          <canvas id="detail-main-cv" style="width:100%;display:block;cursor:crosshair;" height="300"></canvas>
+          <div class="subchart-area" id="detail-sub-area" style="height:100px">
+            <canvas id="detail-sub-cv" style="width:100%;display:block;" height="100"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    ${quizHTML}
+
+    <!-- NAVIGATION -->
+    <div class="lesson-nav">
+      ${prev?`<button class="nav-btn" onclick="openPattern('${prev.id}')">← ${prev.name}</button>`:`<div></div>`}
+      <button class="nav-btn" onclick="showHome()" style="background:var(--goldbg);border-color:var(--goldbdr);color:var(--gold)">📚 All Patterns</button>
+      ${next?`<button class="nav-btn" onclick="openPattern('${next.id}')">${next.name} →</button>`:`<div></div>`}
+    </div>
+  </div>`;
+
+  document.getElementById('page-content').innerHTML = html;
+  document.getElementById('main-content').scrollTop = 0;
+
+  // Draw demo
+  setTimeout(()=>{
+    const cv = document.getElementById('demo-cv-'+id);
+    if(cv){
+      cv.width = cv.offsetWidth || 380;
+      cv.height = 220;
+      animatePatternDemo(cv, p);
+    }
+    initDetailChart();
+  }, 80);
+}
+
+function completePattern(id) {
+  if(!APP.completed.includes(id)) {
+    APP.completed.push(id);
+    saveState();
+    updateProgress();
+    buildSidebar();
+    openPattern(id); // refresh
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// QUIZ ENGINE
+// ══════════════════════════════════════════════════════════════════
+const QA_STATE = {};
+function answerQ(patId, qi, ai) {
+  if(!QA_STATE[patId]) QA_STATE[patId]={};
+  if(QA_STATE[patId][qi]!=null) return;
+  QA_STATE[patId][qi]=ai;
+  const p=PATTERNS.find(x=>x.id===patId);
+  const q=p.quiz[qi];
+  p.quiz[qi].opts.forEach((_,oi)=>{
+    const btn=document.getElementById(`qopt-${patId}-${qi}-${oi}`);
+    if(!btn)return;
+    btn.disabled=true;
+    if(oi===q.a)btn.classList.add('correct');
+    else if(oi===ai)btn.classList.add('wrong');
+  });
+  const exp=document.getElementById(`qexp-${patId}-${qi}`);
+  if(exp){exp.className='q-exp show '+(ai===q.a?'ok':'bad');exp.textContent=(ai===q.a?'✅ Sahi! ':'❌ Galat. ')+q.e;}
+  if(Object.keys(QA_STATE[patId]).length===p.quiz.length) setTimeout(()=>finishQuiz(patId),600);
+}
+function finishQuiz(patId) {
+  const p=PATTERNS.find(x=>x.id===patId);
+  const correct=Object.keys(QA_STATE[patId]).filter(qi=>QA_STATE[patId][qi]===p.quiz[qi].a).length;
+  const pct=Math.round(correct/p.quiz.length*100);
+  APP.quizScores[patId]=pct;
+  saveState();
+  const rb=document.getElementById('qresult-'+patId);
+  if(!rb)return;
+  const col=pct>=80?'var(--bull)':pct>=60?'var(--gold)':'var(--bear)';
+  rb.innerHTML=`<div class="qr-score" style="color:${col}">${correct}/${p.quiz.length} — ${pct}%</div>
+    <div class="qr-msg">${pct>=80?'Shabaash! Pattern clear hai! 🎉':pct>=60?'Acha attempt! Review karo phir dubara.':'Pattern dobara parho. Koi baat nahi!'}</div>
+    ${pct>=60&&!APP.completed.includes(patId)?`<button class="complete-btn" style="margin:10px auto 0;display:inline-flex" onclick="completePattern('${patId}')">✓ Mark Complete</button>`:''}`;
+  rb.classList.add('show');
+  rb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ══════════════════════════════════════════════════════════════════
+// THUMBNAIL CANVAS DRAWS (Mini pattern icons on cards)
+// ══════════════════════════════════════════════════════════════════
+function drawThumbnail(cv, p) {
+  cv.width = cv.offsetWidth || 200;
+  cv.height = 110;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#02040A';
+  ctx.fillRect(0,0,cv.width,cv.height);
+  drawPatternFn(ctx, cv.width, cv.height, p, true);
+}
+
+function drawPatternFn(ctx, W, H, p, mini=false) {
+  // Call the appropriate draw function
+  const fn = DRAW_FNS[p.drawFn];
+  if(fn) fn(ctx, W, H, p.type, mini);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PATTERN DRAW FUNCTIONS
+// ══════════════════════════════════════════════════════════════════
+const BULL = '#0ECB81', BEAR = '#F6465D', GOLD = '#F0B90B', NEU = '#A8BAD8';
+const GRID = '#0C1828', AXIS = '#1E2A3A';
+
+function clearChart(ctx, W, H) {
+  ctx.fillStyle='#02040A'; ctx.fillRect(0,0,W,H);
+  // Grid lines
+  ctx.strokeStyle=GRID; ctx.lineWidth=0.6;
+  for(let i=0;i<=5;i++){const y=H*.15+i*(H*.7/5);ctx.beginPath();ctx.moveTo(W*.1,y);ctx.lineTo(W*.95,y);ctx.stroke();}
+}
+
+function candle(ctx, x, o, c, h, l, col, bw) {
+  ctx.strokeStyle=col; ctx.lineWidth=Math.max(0.8,bw*.12);
+  ctx.beginPath(); ctx.moveTo(x,h); ctx.lineTo(x,l); ctx.stroke();
+  const top=Math.min(o,c), ht=Math.max(1,Math.abs(o-c));
+  ctx.fillStyle=col; ctx.fillRect(x-bw/2, top, bw, ht);
+}
+
+const DRAW_FNS = {
+
+drawHammer(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const bw=mini?14:22, mid=W*.5, base=H*.75;
+  // Context: downtrend
+  if(!mini){
+    let px=W*.1, py=H*.25;
+    for(let i=0;i<5;i++){
+      const nc=py+(Math.random()*20+5);
+      candle(ctx,px,py,nc,py-8,nc+15,BEAR,16);
+      px+=W*.1; py=nc;
+    }
+  }
+  // Hammer
+  const o=base, c=base-bw*.7;
+  candle(ctx,mini?mid:W*.72,o,c,c-5,base+H*.32,BULL,bw);
+  // Label
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Hammer',W*.72-28,H*.9);}
+},
+
+drawInvHammer(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const bw=mini?14:22, mid=W*.5;
+  if(!mini){let px=W*.1,py=H*.25;for(let i=0;i<5;i++){const nc=py+(Math.random()*18+4);candle(ctx,px,py,nc,py-8,nc+12,BEAR,16);px+=W*.1;py=nc;}}
+  const base=H*.72, o=base, c=base-bw*.6;
+  candle(ctx,mini?mid:W*.72,o,c,c-H*.3,base+4,BULL,bw);
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Inv. Hammer',W*.6,H*.9);}
+},
+
+drawBullEngulfing(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const cx=mini?W*.5:W*.65;
+  // Small red
+  const sr_o=H*.5, sr_c=H*.62;
+  candle(ctx,cx-(mini?10:18),sr_o,sr_c,sr_o-5,sr_c+8,BEAR,mini?10:16);
+  // Big green engulfing
+  const bg_o=H*.66, bg_c=H*.38;
+  candle(ctx,cx+(mini?10:18),bg_o,bg_c,bg_c-8,bg_o+12,BULL,mini?14:22);
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Bullish Engulfing',cx-52,H*.9);}
+},
+
+drawMorningStar(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const bw=mini?11:18, sp=mini?14:22;
+  const cx=mini?W*.5:W*.55;
+  candle(ctx,cx-sp,H*.3,H*.58,H*.25,H*.63,BEAR,bw*1.2); // big red
+  const dy=H*.72; candle(ctx,cx,dy,dy+4,dy-5,dy+12,NEU,bw*.7); // doji
+  candle(ctx,cx+sp,H*.6,H*.35,H*.3,H*.65,BULL,bw*1.2); // big green
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Morning Star',cx-38,H*.9);}
+},
+
+drawThreeWhite(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const bw=mini?12:18, sp=mini?16:24;
+  const cx=mini?W*.5:W*.55;
+  const bases=[H*.72,H*.58,H*.44];
+  const heights=[H*.22,H*.22,H*.22];
+  [-1,0,1].forEach((i,idx)=>{
+    const o=bases[idx], c=o-heights[idx];
+    candle(ctx,cx+i*sp,o,c,c-5,o+5,BULL,bw);
+  });
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('3 White Soldiers',W*.32,H*.9);}
+},
+
+drawDragonflyDoji(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const mid=mini?W*.5:W*.55, y=H*.38;
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?1.5:2;
+  ctx.beginPath(); ctx.moveTo(mid,y); ctx.lineTo(mid,H*.8); ctx.stroke();
+  ctx.fillStyle=BULL; ctx.fillRect(mid-(mini?6:10),y,mini?12:20,mini?3:4);
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Dragonfly Doji',mid-40,H*.93);}
+},
+
+drawPiercingLine(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const sp=mini?12:18, cx=mini?W*.5:W*.55, bw=mini?11:17;
+  candle(ctx,cx-sp,H*.3,H*.65,H*.25,H*.7,BEAR,bw*1.2);
+  const mid_red=(H*.3+H*.65)/2;
+  candle(ctx,cx+sp,H*.75,mid_red-5,H*.7,H*.8,BULL,bw*1.2);
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Piercing Line',cx-36,H*.93);}
+},
+
+drawShootingStar(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const bw=mini?14:22, mid=mini?W*.5:W*.65;
+  if(!mini){let px=W*.1,py=H*.65;for(let i=0;i<5;i++){const nc=py-(Math.random()*18+4);candle(ctx,px,py,nc,py+8,nc-10,BULL,16);px+=W*.1;py=nc;}}
+  const base=H*.35, o=base+bw*.6, c=base+bw*.7;
+  candle(ctx,mid,o,c,base-H*.3,c+5,BEAR,bw);
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Shooting Star',mid-38,H*.93);}
+},
+
+drawBearEngulfing(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const cx=mini?W*.5:W*.65, bw=mini?11:17, sp=mini?12:18;
+  candle(ctx,cx-sp,H*.55,H*.43,H*.4,H*.6,BULL,bw);
+  candle(ctx,cx+sp,H*.38,H*.68,H*.32,H*.74,BEAR,bw*1.3);
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Bear Engulfing',cx-42,H*.93);}
+},
+
+drawEveningStar(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const bw=mini?11:17, sp=mini?14:22, cx=mini?W*.5:W*.55;
+  candle(ctx,cx-sp,H*.65,H*.38,H*.33,H*.68,BULL,bw*1.2);
+  candle(ctx,cx,H*.32,H*.28,H*.22,H*.38,NEU,bw*.7);
+  candle(ctx,cx+sp,H*.34,H*.6,H*.28,H*.65,BEAR,bw*1.2);
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Evening Star',cx-32,H*.93);}
+},
+
+drawThreeBlack(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const bw=mini?12:18, sp=mini?16:24, cx=mini?W*.5:W*.55;
+  const bases=[H*.35,H*.48,H*.62], heights=[H*.2,H*.2,H*.2];
+  [-1,0,1].forEach((i,idx)=>{
+    const c=bases[idx], o=c-heights[idx];
+    candle(ctx,cx+i*sp,o,c,o-5,c+5,BEAR,bw);
+  });
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('3 Black Crows',W*.33,H*.93);}
+},
+
+drawGravestoneDoji(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const mid=mini?W*.5:W*.55, y=H*.7;
+  ctx.strokeStyle=BEAR; ctx.lineWidth=mini?1.5:2;
+  ctx.beginPath(); ctx.moveTo(mid,y); ctx.lineTo(mid,H*.2); ctx.stroke();
+  ctx.fillStyle=BEAR; ctx.fillRect(mid-(mini?6:10),y-(mini?2:3),mini?12:20,mini?3:5);
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Gravestone Doji',mid-44,H*.93);}
+},
+
+drawHangingMan(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const bw=mini?14:22, mid=mini?W*.5:W*.65;
+  if(!mini){let px=W*.1,py=H*.6;for(let i=0;i<5;i++){const nc=py-(Math.random()*15+3);candle(ctx,px,py,nc,py+8,nc-8,BULL,16);px+=W*.1;py=nc;}}
+  const base=H*.3, o=base, c=base-bw*.7;
+  candle(ctx,mid,o,c,c-5,base+H*.3,BEAR,bw);
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Hanging Man',mid-34,H*.93);}
+},
+
+drawDarkCloud(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const sp=mini?12:18, cx=mini?W*.5:W*.55, bw=mini?11:17;
+  candle(ctx,cx-sp,H*.65,H*.35,H*.3,H*.7,BULL,bw*1.2);
+  const midGreen=(H*.65+H*.35)/2;
+  candle(ctx,cx+sp,H*.28,midGreen+5,H*.22,H*.72,BEAR,bw*1.2);
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Dark Cloud Cover',cx-46,H*.93);}
+},
+
+drawDoji(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const mid=mini?W*.5:W*.55, y=H*.5;
+  ctx.strokeStyle=NEU; ctx.lineWidth=mini?1.5:2;
+  ctx.beginPath(); ctx.moveTo(mid,H*.25); ctx.lineTo(mid,H*.78); ctx.stroke();
+  ctx.fillStyle=NEU; ctx.fillRect(mid-(mini?8:14),y-(mini?1:2),mini?16:28,mini?2:3);
+  if(!mini){ctx.fillStyle=NEU;ctx.font='bold 11px Outfit';ctx.fillText('Doji',mid-14,H*.93);}
+},
+
+drawSpinningTop(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const mid=mini?W*.5:W*.55, bw=mini?14:22;
+  candle(ctx,mid,H*.38,H*.62,H*.25,H*.78,NEU,bw);
+  if(!mini){ctx.fillStyle=NEU;ctx.font='bold 11px Outfit';ctx.fillText('Spinning Top',mid-34,H*.93);}
+},
+
+drawHeadShoulders(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const W2=W*.9, ox=W*.05;
+  ctx.strokeStyle=BEAR; ctx.lineWidth=mini?1.5:2;
+  // Neckline
+  const ny=H*.7;
+  ctx.strokeStyle='rgba(240,185,11,0.5)'; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(ox,ny); ctx.lineTo(W2,ny); ctx.stroke();
+  ctx.setLineDash([]);
+  // Shape
+  const pts=[[.1,H*.7],[.2,H*.45],[.35,H*.7],[.5,H*.2],[.65,H*.7],[.8,H*.45],[.95,H*.7]];
+  ctx.strokeStyle=BEAR; ctx.lineWidth=mini?1.5:2.5;
+  ctx.beginPath(); pts.forEach(([xr,y],i)=>i===0?ctx.moveTo(xr*W,y):ctx.lineTo(xr*W,y)); ctx.stroke();
+  if(!mini){
+    ctx.fillStyle=BEAR;ctx.font='10px IBM Plex Mono';
+    ctx.fillText('L',W*.15,H*.38);ctx.fillText('Head',W*.45,H*.13);ctx.fillText('R',W*.75,H*.38);
+    ctx.fillStyle=GOLD;ctx.font='9px IBM Plex Mono';ctx.fillText('Neckline',W*.05,ny-5);
+  }
+},
+
+drawInvHeadShoulders(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const W2=W*.9, ox=W*.05, ny=H*.38;
+  ctx.strokeStyle='rgba(240,185,11,0.5)'; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(ox,ny); ctx.lineTo(W2,ny); ctx.stroke(); ctx.setLineDash([]);
+  const pts=[[.1,H*.38],[.2,H*.65],[.35,H*.38],[.5,H*.82],[.65,H*.38],[.8,H*.65],[.95,H*.38]];
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?1.5:2.5;
+  ctx.beginPath(); pts.forEach(([xr,y],i)=>i===0?ctx.moveTo(xr*W,y):ctx.lineTo(xr*W,y)); ctx.stroke();
+  if(!mini){ctx.fillStyle=GOLD;ctx.font='9px IBM Plex Mono';ctx.fillText('Neckline',W*.05,ny-5);}
+},
+
+drawDoubleTop(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const ny=H*.65;
+  ctx.strokeStyle='rgba(240,185,11,0.5)'; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(W*.05,ny); ctx.lineTo(W*.95,ny); ctx.stroke(); ctx.setLineDash([]);
+  const pts=[[.05,ny],[.25,H*.28],[.45,ny],[.65,H*.3],[.9,ny]];
+  ctx.strokeStyle=BEAR; ctx.lineWidth=mini?1.5:2.5;
+  ctx.beginPath(); pts.forEach(([xr,y],i)=>i===0?ctx.moveTo(xr*W,y):ctx.lineTo(xr*W,y)); ctx.stroke();
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Double Top — M',W*.28,H*.93);}
+},
+
+drawDoubleBottom(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const ny=H*.38;
+  ctx.strokeStyle='rgba(240,185,11,0.5)'; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(W*.05,ny); ctx.lineTo(W*.95,ny); ctx.stroke(); ctx.setLineDash([]);
+  const pts=[[.05,ny],[.25,H*.75],[.45,ny],[.65,H*.73],[.9,ny]];
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?1.5:2.5;
+  ctx.beginPath(); pts.forEach(([xr,y],i)=>i===0?ctx.moveTo(xr*W,y):ctx.lineTo(xr*W,y)); ctx.stroke();
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Double Bottom — W',W*.24,H*.93);}
+},
+
+drawTripleTop(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const ny=H*.65;
+  ctx.strokeStyle='rgba(240,185,11,0.5)'; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(W*.05,ny); ctx.lineTo(W*.95,ny); ctx.stroke(); ctx.setLineDash([]);
+  const pts=[[.05,ny],[.2,H*.28],[.35,ny],[.5,H*.3],[.65,ny],[.8,H*.29],[.95,ny]];
+  ctx.strokeStyle=BEAR; ctx.lineWidth=mini?1.5:2.5;
+  ctx.beginPath(); pts.forEach(([xr,y],i)=>i===0?ctx.moveTo(xr*W,y):ctx.lineTo(xr*W,y)); ctx.stroke();
+},
+
+drawTripleBottom(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const ny=H*.35;
+  ctx.strokeStyle='rgba(240,185,11,0.5)'; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(W*.05,ny); ctx.lineTo(W*.95,ny); ctx.stroke(); ctx.setLineDash([]);
+  const pts=[[.05,ny],[.2,H*.75],[.35,ny],[.5,H*.73],[.65,ny],[.8,H*.74],[.95,ny]];
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?1.5:2.5;
+  ctx.beginPath(); pts.forEach(([xr,y],i)=>i===0?ctx.moveTo(xr*W,y):ctx.lineTo(xr*W,y)); ctx.stroke();
+},
+
+drawBullFlag(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  // Flagpole
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?2:3;
+  ctx.beginPath(); ctx.moveTo(W*.25,H*.8); ctx.lineTo(W*.25,H*.2); ctx.stroke();
+  // Flag (downward channel)
+  ctx.lineWidth=mini?1.2:2;
+  ctx.beginPath(); ctx.moveTo(W*.25,H*.2); ctx.lineTo(W*.75,H*.38); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W*.25,H*.3); ctx.lineTo(W*.75,H*.48); ctx.stroke();
+  // Breakout
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?2:2.5; ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.75,H*.38); ctx.lineTo(W*.95,H*.15); ctx.stroke();
+  ctx.setLineDash([]);
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Bull Flag',W*.3,H*.93);}
+},
+
+drawBearFlag(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  ctx.strokeStyle=BEAR; ctx.lineWidth=mini?2:3;
+  ctx.beginPath(); ctx.moveTo(W*.25,H*.2); ctx.lineTo(W*.25,H*.78); ctx.stroke();
+  ctx.lineWidth=mini?1.2:2;
+  ctx.beginPath(); ctx.moveTo(W*.25,H*.78); ctx.lineTo(W*.75,H*.6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W*.25,H*.68); ctx.lineTo(W*.75,H*.5); ctx.stroke();
+  ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.75,H*.6); ctx.lineTo(W*.95,H*.85); ctx.stroke();
+  ctx.setLineDash([]);
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Bear Flag',W*.3,H*.93);}
+},
+
+drawAscTriangle(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const ry=H*.28;
+  ctx.strokeStyle=BEAR; ctx.lineWidth=mini?1.2:2;
+  ctx.beginPath(); ctx.moveTo(W*.05,ry); ctx.lineTo(W*.9,ry); ctx.stroke(); // flat resistance
+  ctx.strokeStyle=BULL;
+  ctx.beginPath(); ctx.moveTo(W*.05,H*.78); ctx.lineTo(W*.9,ry+5); ctx.stroke(); // rising support
+  ctx.strokeStyle=BULL; ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.9,ry); ctx.lineTo(W*.97,H*.1); ctx.stroke();
+  ctx.setLineDash([]);
+  if(!mini){
+    ctx.fillStyle=BEAR;ctx.font='9px IBM Plex Mono';ctx.fillText('Resistance',W*.05,ry-5);
+    ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('↑ Breakout',W*.78,H*.93);
+  }
+},
+
+drawDescTriangle(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const sy=H*.75;
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?1.2:2;
+  ctx.beginPath(); ctx.moveTo(W*.05,sy); ctx.lineTo(W*.9,sy); ctx.stroke(); // flat support
+  ctx.strokeStyle=BEAR;
+  ctx.beginPath(); ctx.moveTo(W*.05,H*.22); ctx.lineTo(W*.9,sy-5); ctx.stroke(); // falling resistance
+  ctx.strokeStyle=BEAR; ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.9,sy); ctx.lineTo(W*.97,H*.9); ctx.stroke();
+  ctx.setLineDash([]);
+  if(!mini){ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('↓ Breakdown',W*.75,H*.93);}
+},
+
+drawSymTriangle(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  const midY=H*.5;
+  ctx.strokeStyle=NEU; ctx.lineWidth=mini?1.2:2;
+  ctx.beginPath(); ctx.moveTo(W*.05,H*.25); ctx.lineTo(W*.85,midY-5); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W*.05,H*.75); ctx.lineTo(W*.85,midY+5); ctx.stroke();
+  ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.85,midY-5); ctx.lineTo(W*.97,H*.2); ctx.stroke();
+  ctx.setLineDash([]);
+  if(!mini){ctx.fillStyle=GOLD;ctx.font='bold 11px Outfit';ctx.fillText('Sym. Triangle',W*.22,H*.93);}
+},
+
+drawCupHandle(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?1.5:2.5;
+  // Cup (U shape)
+  ctx.beginPath(); ctx.moveTo(W*.08,H*.25); ctx.bezierCurveTo(W*.2,H*.9,W*.6,H*.9,W*.72,H*.28); ctx.stroke();
+  // Handle (small dip)
+  ctx.beginPath(); ctx.moveTo(W*.72,H*.28); ctx.bezierCurveTo(W*.76,H*.45,W*.82,H*.42,W*.88,H*.28); ctx.stroke();
+  // Breakout
+  ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.88,H*.28); ctx.lineTo(W*.97,H*.1); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(240,185,11,.4)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(W*.08,H*.25); ctx.lineTo(W*.97,H*.25); ctx.stroke();
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Cup & Handle',W*.25,H*.93);}
+},
+
+drawBullPennant(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?2:3;
+  ctx.beginPath(); ctx.moveTo(W*.2,H*.75); ctx.lineTo(W*.2,H*.2); ctx.stroke();
+  ctx.lineWidth=mini?1.2:2;
+  ctx.beginPath(); ctx.moveTo(W*.2,H*.2); ctx.lineTo(W*.72,H*.38); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W*.2,H*.3); ctx.lineTo(W*.72,H*.38); ctx.stroke();
+  ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.72,H*.38); ctx.lineTo(W*.95,H*.15); ctx.stroke();
+  ctx.setLineDash([]);
+  if(!mini){ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Bull Pennant',W*.25,H*.93);}
+},
+
+drawRisingWedge(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  ctx.strokeStyle=BEAR; ctx.lineWidth=mini?1.5:2.5;
+  ctx.beginPath(); ctx.moveTo(W*.08,H*.75); ctx.lineTo(W*.82,H*.22); ctx.stroke(); // upper (less steep)
+  ctx.beginPath(); ctx.moveTo(W*.08,H*.85); ctx.lineTo(W*.82,H*.35); ctx.stroke(); // lower (more steep)
+  ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.82,H*.35); ctx.lineTo(W*.97,H*.75); ctx.stroke();
+  ctx.setLineDash([]);
+  if(!mini){
+    ctx.fillStyle=BEAR;ctx.font='bold 11px Outfit';ctx.fillText('Rising Wedge ⚠️',W*.18,H*.93);
+    ctx.fillStyle='rgba(246,70,93,.4)';
+    ctx.beginPath();ctx.moveTo(W*.08,H*.75);ctx.lineTo(W*.82,H*.22);ctx.lineTo(W*.82,H*.35);ctx.lineTo(W*.08,H*.85);ctx.closePath();ctx.fill();
+  }
+},
+
+drawFallingWedge(ctx,W,H,type,mini){
+  clearChart(ctx,W,H);
+  ctx.strokeStyle=BULL; ctx.lineWidth=mini?1.5:2.5;
+  ctx.beginPath(); ctx.moveTo(W*.08,H*.22); ctx.lineTo(W*.82,H*.62); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W*.08,H*.35); ctx.lineTo(W*.82,H*.72); ctx.stroke();
+  ctx.setLineDash([3,2]);
+  ctx.beginPath(); ctx.moveTo(W*.82,H*.62); ctx.lineTo(W*.97,H*.25); ctx.stroke();
+  ctx.setLineDash([]);
+  if(!mini){
+    ctx.fillStyle=BULL;ctx.font='bold 11px Outfit';ctx.fillText('Falling Wedge ✓',W*.2,H*.93);
+    ctx.fillStyle='rgba(14,203,129,.1)';
+    ctx.beginPath();ctx.moveTo(W*.08,H*.22);ctx.lineTo(W*.82,H*.62);ctx.lineTo(W*.82,H*.72);ctx.lineTo(W*.08,H*.35);ctx.closePath();ctx.fill();
+  }
+},
+
+}; // end DRAW_FNS
+
+// ══════════════════════════════════════════════════════════════════
+// ANIMATED PATTERN DEMO
+// ══════════════════════════════════════════════════════════════════
+function animatePatternDemo(cv, p) {
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle='#02040A'; ctx.fillRect(0,0,cv.width,cv.height);
+
+  // Draw a context chart first (background candles)
+  drawContextCandles(ctx, cv.width, cv.height, p);
+
+  // Then animate the pattern itself
+  const fn = DRAW_FNS[p.drawFn];
+  if(fn) {
+    ctx.save();
+    fn(ctx, cv.width, cv.height, p.type, false);
+    ctx.restore();
+  }
+
+  // Add annotations
+  addDemoAnnotations(ctx, cv.width, cv.height, p);
+}
+
+function drawContextCandles(ctx, W, H, p) {
+  // Draw background trend context
+  const isBull = p.type==='bull';
+  const isNeu  = p.type==='neu';
+  clearChart(ctx, W, H);
+
+  // Grid
+  ctx.strokeStyle='#0C1828'; ctx.lineWidth=0.5;
+  for(let i=0;i<=6;i++){const y=H*.1+i*(H*.8/6);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+}
+
+function addDemoAnnotations(ctx, W, H, p) {
+  // Add signal badge
+  const col = p.type==='bull'?BULL:p.type==='bear'?BEAR:GOLD;
+  const label = p.type==='bull'?'↑ BULLISH':p.type==='bear'?'↓ BEARISH':'⟺ NEUTRAL';
+  ctx.fillStyle=col+'22'; ctx.strokeStyle=col+'55'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.roundRect(W-100,6,92,22,4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=col; ctx.font='bold 10px IBM Plex Mono';
+  ctx.fillText(label, W-95, 20);
+
+  // Reliability
+  ctx.fillStyle='#1E2A3A'; ctx.beginPath(); ctx.roundRect(6,6,70,22,4); ctx.fill();
+  ctx.fillStyle='#F0B90B'; ctx.font='bold 10px IBM Plex Mono';
+  ctx.fillText(`★ ${p.reliability}%`, 12, 20);
+}
+
+function replayDemo(id) {
+  const p=PATTERNS.find(x=>x.id===id);
+  if(!p)return;
+  const cv=document.getElementById('demo-cv-'+id);
+  if(!cv)return;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#02040A'; ctx.fillRect(0,0,cv.width,cv.height);
+  setTimeout(()=>animatePatternDemo(cv,p),50);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// DETAIL CHART — Full Practice Chart with RSI/MACD
+// ══════════════════════════════════════════════════════════════════
+const TF_MS={'1m':60e3,'5m':300e3,'15m':900e3,'1h':3600e3,'4h':14400e3,'1d':86400e3};
+let mainDCV, subDCV, mainDCTX, subDCTX;
+const DPAD={l:62,r:8,t:14,b:22,vol:44};
+
+function genDetailData(n=250,start=83000,vol=0.007) {
+  let p=start;
+  return Array.from({length:n},(_,i)=>{
+    const d=(Math.random()-.485)*vol;
+    const c=+Math.max(p*(1+d),p*.85).toFixed(2);
+    const h=+Math.max(p,c)*(1+Math.random()*vol*.3).toFixed(2);
+    const l=+Math.min(p,c)*(1-Math.random()*vol*.3).toFixed(2);
+    const v=+(Math.random()*.8+.2)*5;
+    const t=Date.now()-(n-1-i)*(TF_MS[APP.chartTF]||TF_MS['1h']);
+    p=c;
+    return {o:+p.toFixed(2),h:+h.toFixed(2),l:+l.toFixed(2),c,v,t};
+  });
+}
+
+function sma(data,n){return data.map((_,i)=>i<n-1?null:data.slice(i-n+1,i+1).reduce((a,b)=>a+b)/n);}
+function ema(data,n){const k=2/(n+1),e=[data[0]];for(let i=1;i<data.length;i++)e.push(data[i]*k+e[i-1]*(1-k));return e;}
+function rsi(closes,n=14){
+  const out=new Array(n).fill(null);let ag=0,al=0;
+  for(let i=1;i<=n;i++){const d=closes[i]-closes[i-1];ag+=d>0?d:0;al+=d<0?-d:0;}
+  ag/=n;al/=n;out.push(al===0?100:100-(100/(1+ag/al)));
+  for(let i=n+1;i<closes.length;i++){const d=closes[i]-closes[i-1];ag=(ag*(n-1)+(d>0?d:0))/n;al=(al*(n-1)+(d<0?-d:0))/n;out.push(al===0?100:100-(100/(1+ag/al)));}
+  return out;
+}
+function macd(closes){
+  const e12=ema(closes,12),e26=ema(closes,26),m=e12.map((v,i)=>v-e26[i]),s=ema(m,9);
+  return{m,s,h:m.map((v,i)=>v-s[i])};
+}
+function bb(closes,n=20,mult=2){
+  const ma2=sma(closes,n);
+  return ma2.map((avg,i)=>{
+    if(!avg)return null;
+    const sl=closes.slice(i-n+1,i+1),std=Math.sqrt(sl.reduce((s,v)=>s+(v-avg)**2,0)/n);
+    return{u:avg+mult*std,m:avg,l:avg-mult*std};
+  });
+}
+
+function initDetailChart() {
+  mainDCV=document.getElementById('detail-main-cv');
+  subDCV=document.getElementById('detail-sub-cv');
+  if(!mainDCV||!subDCV)return;
+
+  APP.chartData=genDetailData(250,83000);
+  APP.chartZoom={s:.65,e:1.0};
+
+  const area=document.getElementById('detail-chart-area');
+  if(!area)return;
+
+  function resize(){
+    if(!mainDCV)return;
+    mainDCV.width=area.clientWidth||700;
+    mainDCV.height=300;
+    mainDCTX=mainDCV.getContext('2d');
+    subDCV.width=area.clientWidth||700;
+    subDCV.height=100;
+    subDCTX=subDCV.getContext('2d');
+    drawDetailChart();
+  }
+  new ResizeObserver(resize).observe(area);
+  resize();
+
+  mainDCV.addEventListener('mousemove',e=>{
+    const r=mainDCV.getBoundingClientRect();
+    APP.mouseX=e.clientX-r.left; APP.mouseY=e.clientY-r.top;
+    if(APP.isDrag){
+      const dx=(APP.mouseX-APP.dragStart)/mainDCV.width;
+      const rng=APP.dragZoom.e-APP.dragZoom.s;
+      const ns=Math.max(0,Math.min(1-rng,APP.dragZoom.s-dx));
+      APP.chartZoom.s=ns; APP.chartZoom.e=ns+rng;
+    }
+    drawDetailChart();
+  });
+  mainDCV.addEventListener('mouseleave',()=>{APP.mouseX=-1;APP.mouseY=-1;drawDetailChart();});
+  mainDCV.addEventListener('mousedown',e=>{APP.isDrag=true;const r=mainDCV.getBoundingClientRect();APP.dragStart=e.clientX-r.left;APP.dragZoom={...APP.chartZoom};});
+  mainDCV.addEventListener('mouseup',()=>{APP.isDrag=false;});
+  mainDCV.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const f=e.deltaY>0?.05:-.05,c=(APP.chartZoom.s+APP.chartZoom.e)/2;
+    const rng=Math.max(.08,Math.min(1,APP.chartZoom.e-APP.chartZoom.s+f));
+    APP.chartZoom.s=Math.max(0,c-rng/2); APP.chartZoom.e=Math.min(1,APP.chartZoom.s+rng);
+    drawDetailChart();
+  },{passive:false});
+
+  // Touch
+  let lx=-1;
+  mainDCV.addEventListener('touchstart',e=>{lx=e.touches[0].clientX;},{passive:true});
+  mainDCV.addEventListener('touchmove',e=>{
+    if(lx<0)return;
+    const dx=(e.touches[0].clientX-lx)/mainDCV.width;
+    const rng=APP.chartZoom.e-APP.chartZoom.s;
+    const ns=Math.max(0,Math.min(1-rng,APP.chartZoom.s-dx));
+    APP.chartZoom.s=ns; APP.chartZoom.e=ns+rng;
+    lx=e.touches[0].clientX; drawDetailChart();
+  },{passive:true});
+
+  stopChartTick();
+  APP.tickInt=setInterval(()=>{
+    if(!APP.chartData.length)return;
+    const last=APP.chartData[APP.chartData.length-1];
+    const d=(Math.random()-.489)*.006*last.c;
+    last.c=+Math.max(last.c+d,last.c*.92).toFixed(2);
+    last.h=+Math.max(last.h,last.c).toFixed(2);
+    last.l=+Math.min(last.l,last.c).toFixed(2);
+    if(Math.random()<.03){APP.chartData.push({o:last.c,h:last.c,l:last.c,c:last.c,v:.1,t:Date.now()});if(APP.chartData.length>300)APP.chartData.shift();}
+    drawDetailChart();
+  },900);
+}
+
+function stopChartTick(){if(APP.tickInt){clearInterval(APP.tickInt);APP.tickInt=null;}}
+
+function drawDetailChart(){
+  if(!mainDCTX||!mainDCV)return;
+  const W=mainDCV.width, H=mainDCV.height;
+  const data=APP.chartData;
+  if(!data.length)return;
+  const closes=data.map(c=>c.c);
+  const total=data.length;
+  const si=Math.floor(APP.chartZoom.s*total), ei=Math.min(total,Math.floor(APP.chartZoom.e*total));
+  const vis=data.slice(si,ei);
+  if(!vis.length)return;
+
+  const ma20=sma(closes,20).slice(si,ei);
+  const ma50=sma(closes,50).slice(si,ei);
+  const bbands=bb(closes,20).slice(si,ei);
+  const showVol=APP.chartInds.vol;
+  const chartH=H-DPAD.b-(showVol?DPAD.vol:0);
+
+  let yMin=Infinity,yMax=-Infinity;
+  vis.forEach(c=>{yMin=Math.min(yMin,c.l);yMax=Math.max(yMax,c.h);});
+  if(APP.chartInds.bb)bbands.forEach(b=>b&&(yMin=Math.min(yMin,b.l),yMax=Math.max(yMax,b.u)));
+  const yR=yMax-yMin||1; yMin-=yR*.04; yMax+=yR*.04;
+
+  const py=p=>DPAD.t+(1-(p-yMin)/(yMax-yMin))*(chartH-DPAD.t);
+  const px=i=>DPAD.l+(i/(vis.length-1||1))*(W-DPAD.l-DPAD.r);
+  const cw=Math.max(1,(W-DPAD.l-DPAD.r)/vis.length-.6);
+
+  mainDCTX.fillStyle='#02040A'; mainDCTX.fillRect(0,0,W,H);
+  for(let i=0;i<=6;i++){
+    const y=DPAD.t+i*(chartH-DPAD.t)/6;
+    mainDCTX.strokeStyle='#0C1828'; mainDCTX.lineWidth=.6;
+    mainDCTX.beginPath(); mainDCTX.moveTo(DPAD.l,y); mainDCTX.lineTo(W-DPAD.r,y); mainDCTX.stroke();
+    const v=yMax-i*(yMax-yMin)/6;
+    mainDCTX.fillStyle='#3D4F6A'; mainDCTX.font='8px IBM Plex Mono';
+    mainDCTX.fillText('$'+fp(v),2,y+3.5);
+  }
+  for(let i=0;i<5;i++){
+    const idx=Math.floor(i*vis.length/5);
+    const x=px(idx);
+    mainDCTX.strokeStyle='#0A1120'; mainDCTX.lineWidth=.4;
+    mainDCTX.beginPath(); mainDCTX.moveTo(x,DPAD.t); mainDCTX.lineTo(x,chartH); mainDCTX.stroke();
+    if(vis[idx]){mainDCTX.fillStyle='#3D4F6A'; mainDCTX.font='8px IBM Plex Mono'; mainDCTX.fillText(ftl(vis[idx].t),x-12,chartH+13);}
+  }
+
+  // BB
+  if(APP.chartInds.bb){
+    const bu=bbands.map(b=>b?.u??null),bl=bbands.map(b=>b?.l??null);
+    mainDCTX.beginPath();
+    bu.forEach((v,i)=>{if(v===null)return;const x=px(i),y=py(v);i===0?mainDCTX.moveTo(x,y):mainDCTX.lineTo(x,y);});
+    for(let i=bl.length-1;i>=0;i--)if(bl[i]!==null)mainDCTX.lineTo(px(i),py(bl[i]));
+    mainDCTX.closePath(); mainDCTX.fillStyle='rgba(74,144,226,.05)'; mainDCTX.fill();
+    [[bu,'rgba(74,144,226,.4)'],[bl,'rgba(74,144,226,.4)']].forEach(([arr,col])=>{
+      mainDCTX.strokeStyle=col; mainDCTX.lineWidth=1; mainDCTX.setLineDash([3,3]);
+      mainDCTX.beginPath();let s=false;arr.forEach((v,i)=>{if(!v)return;const x=px(i),y=py(v);s?mainDCTX.lineTo(x,y):mainDCTX.moveTo(x,y);s=true;});
+      mainDCTX.stroke(); mainDCTX.setLineDash([]);
+    });
+  }
+
+  // MA
+  if(APP.chartInds.ma){
+    [[ma20,'rgba(240,185,11,.8)','M20'],[ma50,'rgba(74,144,226,.8)','M50']].forEach(([arr,col,lbl])=>{
+      mainDCTX.strokeStyle=col; mainDCTX.lineWidth=1.3;
+      mainDCTX.beginPath();let s=false;
+      arr.forEach((v,i)=>{if(!v)return;const x=px(i),y=py(v);s?mainDCTX.lineTo(x,y):mainDCTX.moveTo(x,y);s=true;});
+      mainDCTX.stroke();
+      const lv=arr.filter(v=>v!==null).pop();
+      if(lv){mainDCTX.fillStyle=col;mainDCTX.font='8px IBM Plex Mono';mainDCTX.fillText(lbl,W-DPAD.r-28,py(lv)+(lbl==='M20'?-4:10));}
+    });
+  }
+
+  // Candles
+  vis.forEach((c,i)=>{
+    const x=px(i), bull=c.c>=c.o, col=bull?'#0ECB81':'#F6465D';
+    mainDCTX.strokeStyle=col; mainDCTX.lineWidth=Math.max(.7,cw*.12);
+    mainDCTX.beginPath(); mainDCTX.moveTo(x,py(c.h)); mainDCTX.lineTo(x,py(c.l)); mainDCTX.stroke();
+    const top=py(Math.max(c.o,c.c)), bh=Math.max(1,Math.abs(py(c.o)-py(c.c)));
+    mainDCTX.fillStyle=col; mainDCTX.fillRect(x-cw/2,top,cw,bh);
+  });
+
+  // Volume
+  if(showVol){
+    const vols=vis.map(c=>c.v),vMax=Math.max(...vols)||1;
+    vis.forEach((c,i)=>{
+      const bull=c.c>=c.o,bh=(c.v/vMax)*(DPAD.vol-6);
+      mainDCTX.fillStyle=bull?'rgba(14,203,129,.35)':'rgba(246,70,93,.35)';
+      mainDCTX.fillRect(px(i)-cw/2,H-DPAD.vol+DPAD.vol-bh,cw,bh);
+    });
+  }
+
+  // Crosshair
+  const limitY=showVol?H-DPAD.vol:H-DPAD.b;
+  if(APP.mouseX>=DPAD.l&&APP.mouseX<=W-DPAD.r&&APP.mouseY>=DPAD.t&&APP.mouseY<=limitY){
+    mainDCTX.strokeStyle='rgba(255,255,255,.12)'; mainDCTX.lineWidth=.7; mainDCTX.setLineDash([4,4]);
+    mainDCTX.beginPath(); mainDCTX.moveTo(APP.mouseX,DPAD.t); mainDCTX.lineTo(APP.mouseX,limitY); mainDCTX.stroke();
+    mainDCTX.beginPath(); mainDCTX.moveTo(DPAD.l,APP.mouseY); mainDCTX.lineTo(W-DPAD.r,APP.mouseY); mainDCTX.stroke();
+    mainDCTX.setLineDash([]);
+    const hp=yMax-((APP.mouseY-DPAD.t)/(chartH-DPAD.t))*(yMax-yMin);
+    mainDCTX.fillStyle='#F0B90B'; mainDCTX.fillRect(0,APP.mouseY-8,DPAD.l-2,16);
+    mainDCTX.fillStyle='#000'; mainDCTX.font='bold 8px IBM Plex Mono'; mainDCTX.fillText('$'+fp(hp),2,APP.mouseY+3);
+    const ci=Math.round((APP.mouseX-DPAD.l)/(W-DPAD.l-DPAD.r)*(vis.length-1));
+    const hC=vis[Math.max(0,Math.min(vis.length-1,ci))];
+    if(hC){
+      const bc=hC.c>=hC.o?'#0ECB81':'#F6465D';
+      const ohlcEl=document.getElementById('detail-ohlc');
+      if(ohlcEl)ohlcEl.innerHTML=`<span style="color:#637394">O:</span><span style="color:${bc}">$${fp(hC.o)}</span> <span style="color:#637394">H:</span><span style="color:#0ECB81">$${fp(hC.h)}</span> <span style="color:#637394">L:</span><span style="color:#F6465D">$${fp(hC.l)}</span> <span style="color:#637394">C:</span><span style="color:${bc};font-weight:600">$${fp(hC.c)}</span> <span style="color:#637394">V:</span><span style="color:#637394">${hC.v.toFixed(3)}</span>`;
+    }
+  } else {
+    const last=vis[vis.length-1];
+    if(last){
+      const bc=last.c>=last.o?'#0ECB81':'#F6465D';
+      const ohlcEl=document.getElementById('detail-ohlc');
+      if(ohlcEl)ohlcEl.innerHTML=`<span style="color:#637394">O:</span><span style="color:${bc}">$${fp(last.o)}</span> <span style="color:#637394">H:</span><span style="color:#0ECB81">$${fp(last.h)}</span> <span style="color:#637394">L:</span><span style="color:#F6465D">$${fp(last.l)}</span> <span style="color:#637394">C:</span><span style="color:${bc};font-weight:600">$${fp(last.c)}</span>`;
+    }
+  }
+
+  // Current price line
+  const lastPrice=vis[vis.length-1]?.c;
+  if(lastPrice){
+    const ly=py(lastPrice);
+    const bull=vis[vis.length-1]?.c>=vis[vis.length-1]?.o;
+    const col=bull?'#0ECB8166':'#F6465D66';
+    mainDCTX.strokeStyle=col; mainDCTX.lineWidth=1; mainDCTX.setLineDash([3,3]);
+    mainDCTX.beginPath(); mainDCTX.moveTo(DPAD.l,ly); mainDCTX.lineTo(W-DPAD.r,ly); mainDCTX.stroke();
+    mainDCTX.setLineDash([]);
+    mainDCTX.fillStyle=bull?'#0ECB81':'#F6465D'; mainDCTX.fillRect(W-DPAD.r-40,ly-8,38,16);
+    mainDCTX.fillStyle='#000'; mainDCTX.font='bold 9px IBM Plex Mono';
+    mainDCTX.fillText('$'+fp(lastPrice),W-DPAD.r-38,ly+4);
+  }
+
+  // Sub chart
+  drawDetailSubChart(data,si,ei,vis);
+}
+
+function drawDetailSubChart(data,si,ei,vis){
+  if(!subDCTX||!subDCV||!APP.chartSub)return;
+  const W=subDCV.width,H=subDCV.height;
+  const closes=data.map(c=>c.c);
+  subDCTX.fillStyle='#02040A'; subDCTX.fillRect(0,0,W,H);
+  subDCTX.fillStyle='#08101A'; subDCTX.fillRect(DPAD.l,0,W-DPAD.l-DPAD.r,H);
+  const px=i=>DPAD.l+(i/(vis.length-1||1))*(W-DPAD.l-DPAD.r);
+
+  if(APP.chartSub==='rsi'){
+    const rv=rsi(closes).slice(si,ei);
+    subDCTX.fillStyle='#637394'; subDCTX.font='8px IBM Plex Mono'; subDCTX.fillText('RSI(14)',2,10);
+    [[30,'rgba(246,70,93,.3)'],[70,'rgba(14,203,129,.3)']].forEach(([lvl,col])=>{
+      const y=H-(lvl/100)*H;
+      subDCTX.strokeStyle=lvl===70?'rgba(14,203,129,.35)':'rgba(246,70,93,.35)'; subDCTX.lineWidth=.8; subDCTX.setLineDash([3,3]);
+      subDCTX.beginPath(); subDCTX.moveTo(DPAD.l,y); subDCTX.lineTo(W-DPAD.r,y); subDCTX.stroke(); subDCTX.setLineDash([]);
+      subDCTX.fillStyle=lvl===70?'#0ECB8188':'#F6465D88'; subDCTX.font='8px IBM Plex Mono'; subDCTX.fillText(lvl,2,y+3);
+    });
+    subDCTX.strokeStyle='#9B6FF0'; subDCTX.lineWidth=1.4;
+    subDCTX.beginPath();let s=false;
+    rv.forEach((v,i)=>{if(!v)return;const x=px(i),y=H-(v/100)*H;s?subDCTX.lineTo(x,y):subDCTX.moveTo(x,y);s=true;});
+    subDCTX.stroke();
+    const lr=rv.filter(v=>v!==null).pop();
+    if(lr){const col=lr>70?'#0ECB81':lr<30?'#F6465D':'#9B6FF0';subDCTX.fillStyle=col;subDCTX.font='bold 9px IBM Plex Mono';subDCTX.fillText(lr.toFixed(1),W-DPAD.r-26,10);}
+    if(APP.mouseX>=DPAD.l&&APP.mouseX<=W-DPAD.r){subDCTX.strokeStyle='rgba(255,255,255,.1)';subDCTX.setLineDash([3,3]);subDCTX.beginPath();subDCTX.moveTo(APP.mouseX,0);subDCTX.lineTo(APP.mouseX,H);subDCTX.stroke();subDCTX.setLineDash([]);}
+  } else if(APP.chartSub==='macd'){
+    const md=macd(closes),mv=md.m.slice(si,ei),sv=md.s.slice(si,ei),hv=md.h.slice(si,ei);
+    const all=[...mv,...sv,...hv].filter(v=>!isNaN(v));if(!all.length)return;
+    const mn2=Math.min(...all),mx2=Math.max(...all),rng=mx2-mn2||1;
+    const vy=v=>4+(1-(v-mn2)/rng)*(H-8);
+    subDCTX.fillStyle='#637394'; subDCTX.font='8px IBM Plex Mono'; subDCTX.fillText('MACD(12,26,9)',2,10);
+    const zy=vy(0);
+    subDCTX.strokeStyle='#1E2A3A'; subDCTX.lineWidth=.8;
+    subDCTX.beginPath(); subDCTX.moveTo(DPAD.l,zy); subDCTX.lineTo(W-DPAD.r,zy); subDCTX.stroke();
+    const cw2=Math.max(1,(W-DPAD.l-DPAD.r)/vis.length-.5);
+    hv.forEach((v,i)=>{if(isNaN(v))return;const x=px(i),y=vy(v);const top=Math.min(zy,y);subDCTX.fillStyle=v>=0?'rgba(14,203,129,.6)':'rgba(246,70,93,.6)';subDCTX.fillRect(x-cw2/2,top,cw2,Math.max(1,Math.abs(zy-y)));});
+    [[mv,'#F0B90B'],[sv,'#4A90E2']].forEach(([arr,col])=>{subDCTX.strokeStyle=col;subDCTX.lineWidth=1.2;subDCTX.beginPath();let s=false;arr.forEach((v,i)=>{if(isNaN(v))return;const x=px(i),y=vy(v);s?subDCTX.lineTo(x,y):subDCTX.moveTo(x,y);s=true;});subDCTX.stroke();});
+  }
+}
+
+function setDetailTF(tf,el){
+  APP.chartTF=tf;
+  document.querySelectorAll('.tf-btn').forEach(b=>{b.classList.remove('active');});
+  if(el)el.classList.add('active');
+  APP.chartData=genDetailData(250,APP.chartData[APP.chartData.length-1]?.c||83000);
+  APP.chartZoom={s:.65,e:1.0};
+  drawDetailChart();
+}
+function toggleDetailInd(ind,el){
+  APP.chartInds[ind]=!APP.chartInds[ind];
+  if(el){if(APP.chartInds[ind])el.classList.add('active');else el.classList.remove('active');}
+  drawDetailChart();
+}
+function toggleDetailSub(sub,el){
+  APP.chartSub=APP.chartSub===sub?null:sub;
+  document.querySelectorAll('.ind-toggle').forEach(b=>{b.classList.remove('active-purple','active-bull');});
+  const sa=document.getElementById('detail-sub-area');
+  if(sa) sa.style.display=APP.chartSub?'block':'none';
+  if(APP.chartSub&&el){el.classList.add(sub==='rsi'?'active-purple':'active-bull');}
+  drawDetailChart();
+}
+function resetDetailZoom(){APP.chartZoom={s:.65,e:1.0};drawDetailChart();}
+
+// ══════════════════════════════════════════════════════════════════
+// SEARCH
+// ══════════════════════════════════════════════════════════════════
+function handleSearch(q) {
+  if(!q.trim()){showHome();return;}
+  const results=PATTERNS.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.urduName.includes(q)||p.signal.includes(q.toLowerCase())||p.cat.includes(q.toLowerCase()));
+  if(results.length===0){
+    document.getElementById('page-content').innerHTML=`<div style="text-align:center;padding:60px 0;color:var(--t2)"><div style="font-size:40px;margin-bottom:12px">🔍</div><div>Koi pattern nahi mila: "${q}"</div></div>`;
+    return;
+  }
+  let html=`<div style="padding:20px 0 10px"><div style="font-family:'IBM Plex Mono';font-size:12px;color:var(--t2);margin-bottom:16px">${results.length} results for "${q}"</div><div class="pattern-grid">`;
+  results.forEach(p=>{
+    html+=`<div class="pattern-card ${p.type==='bull'?'bull-card':p.type==='bear'?'bear-card':'gold-card'}" onclick="openPattern('${p.id}')">
+      <div class="pc-canvas-wrap"><canvas id="src-${p.id}" width="200" height="110"></canvas></div>
+      <div class="pc-body"><div class="pc-name">${p.name}</div><div class="pc-urdu">${p.urduName}</div>
+        <span class="sb-badge ${p.type==='bull'?'badge-bull':p.type==='bear'?'badge-bear':'badge-neu'}">${p.signal.replace(/-/g,' ')}</span>
+      </div></div>`;
+  });
+  html+=`</div></div>`;
+  document.getElementById('page-content').innerHTML=html;
+  setTimeout(()=>results.forEach(p=>{const cv=document.getElementById('src-'+p.id);if(cv)drawThumbnail(cv,p);}),50);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════════════
+function fp(n){if(!n&&n!==0)return'—';if(n>=10000)return n.toLocaleString('en-US',{maximumFractionDigits:0});if(n>=100)return n.toFixed(2);return n.toFixed(4);}
+function ftl(ts){const d=new Date(ts);return['1d','4h'].includes(APP.chartTF)?`${d.getDate()}/${d.getMonth()+1}`:`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;}
+
+function openMobSidebar(){document.getElementById('sidebar').classList.add('mob-open');document.getElementById('mob-sidebar-overlay').classList.add('show');}
+function closeMobSidebar(){document.getElementById('sidebar').classList.remove('mob-open');document.getElementById('mob-sidebar-overlay').classList.remove('show');}
+
+// ══════════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════════
+buildSidebar();
+updateProgress();
+showHome();
+</script>
+</body>
+</html>

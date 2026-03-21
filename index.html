@@ -1,1290 +1,890 @@
+html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>TradeSeekho — 30 Din Mein Binance Master</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TradeSeekho — Free Trading Education for Pakistani Students</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 <style>
-/* ── shadcn/ui light design tokens ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --background:#ffffff;
-  --foreground:#09090b;
-  --card:#ffffff;
-  --card-foreground:#09090b;
-  --popover:#ffffff;
-  --popover-foreground:#09090b;
-  --primary:#18181b;
-  --primary-foreground:#fafafa;
-  --secondary:#f4f4f5;
-  --secondary-foreground:#18181b;
-  --muted:#f4f4f5;
-  --muted-foreground:#71717a;
-  --accent:#f4f4f5;
-  --accent-foreground:#18181b;
-  --destructive:#ef4444;
-  --destructive-foreground:#fafafa;
-  --border:#e4e4e7;
-  --input:#e4e4e7;
-  --ring:#18181b;
-  --radius:0.5rem;
-  /* semantic */
-  --success:#16a34a;
-  --success-bg:#f0fdf4;
-  --success-border:#bbf7d0;
-  --warning:#d97706;
-  --warning-bg:#fffbeb;
-  --warning-border:#fde68a;
-  --danger:#dc2626;
-  --danger-bg:#fef2f2;
-  --danger-border:#fecaca;
-  --info:#2563eb;
-  --info-bg:#eff6ff;
-  --info-border:#bfdbfe;
-  /* chart colours */
-  --bull:#16a34a;
-  --bear:#dc2626;
-  --bull-light:#dcfce7;
-  --bear-light:#fee2e2;
-  /* layout */
-  --sidebar-w:268px;
-  --header-h:56px;
+  --green:#16a34a;--green-h:#15803d;
+  --blue:#0071e3;
+  --gold:#f59e0b;
+  --red:#ef4444;
+  --border:rgba(0,0,0,0.08);
+  --page-bg:#f5f5f7;
+  --ts:#6e6e73;--tt:#86868b;--ob:#1d1d1f;
 }
-*{box-sizing:border-box;margin:0;padding:0;}
-html{font-size:15px;-webkit-font-smoothing:antialiased;}
-body{font-family:'Geist',sans-serif;background:var(--background);color:var(--foreground);min-height:100vh;line-height:1.6;}
-::-webkit-scrollbar{width:5px;height:5px;}
-::-webkit-scrollbar-track{background:transparent;}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:9px;}
+html{scroll-behavior:smooth;}
+body{background:#fff;color:var(--ob);font-family:'Figtree',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#f0f0f0;}::-webkit-scrollbar-thumb{background:#c7c7c7;border-radius:4px;}
+i[data-lucide]{display:inline-flex;width:18px;height:18px;vertical-align:middle;flex-shrink:0;}
+i[data-lucide] svg{width:100%;height:100%;}
 
-/* ── typography ── */
-h1{font-size:1.75rem;font-weight:700;letter-spacing:-.03em;line-height:1.2;}
-h2{font-size:1.2rem;font-weight:600;letter-spacing:-.02em;margin:1.5rem 0 .6rem;}
-h3{font-size:.95rem;font-weight:600;color:var(--foreground);margin:.9rem 0 .4rem;}
-p{color:var(--muted-foreground);font-size:.9rem;margin-bottom:.75rem;}
-code{font-family:'Geist Mono',monospace;font-size:.8rem;background:var(--muted);padding:2px 6px;border-radius:4px;}
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .5s,visibility .5s;}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.ld-logo{font-size:22px;font-weight:800;letter-spacing:-.03em;color:#fff;display:flex;align-items:center;gap:10px;opacity:0;animation:fin .4s .2s forwards;}
+.ld-logo i[data-lucide]{width:24px;height:24px;color:#22c55e;}
+.ld-bw{width:200px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;opacity:0;animation:fin .4s .3s forwards;}
+.ld-b{height:100%;width:0%;background:var(--green);border-radius:2px;transition:width .05s linear;}
+.ld-p{font-size:12px;color:rgba(255,255,255,.3);font-weight:500;opacity:0;animation:fin .4s .4s forwards;}
 
-/* ── shadcn button ── */
-.btn{display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;font-family:'Geist',sans-serif;font-weight:500;font-size:.85rem;border-radius:var(--radius);transition:all .15s ease;white-space:nowrap;}
-.btn-default{background:var(--primary);color:var(--primary-foreground);padding:8px 16px;}
-.btn-default:hover{opacity:.88;}
-.btn-outline{background:transparent;color:var(--foreground);border:1px solid var(--border);padding:7px 15px;}
-.btn-outline:hover{background:var(--accent);}
-.btn-ghost{background:transparent;color:var(--muted-foreground);padding:7px 12px;}
-.btn-ghost:hover{background:var(--accent);color:var(--foreground);}
-.btn-success{background:var(--success);color:#fff;padding:10px 20px;font-size:.9rem;}
-.btn-success:hover{opacity:.9;}
-.btn-sm{padding:5px 10px;font-size:.8rem;}
-.btn:disabled{opacity:.4;cursor:not-allowed;}
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:9999;height:52px;display:flex;align-items:center;background:rgba(22,22,23,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .3s,border-color .3s;}
+#nav.light{background:rgba(255,255,255,.88);border-bottom-color:rgba(0,0,0,.1);}
+.ni{max-width:1100px;margin:0 auto;width:100%;padding:0 22px;display:flex;align-items:center;justify-content:space-between;}
+.nl{font-size:17px;font-weight:800;letter-spacing:-.03em;color:rgba(255,255,255,.95);display:flex;align-items:center;gap:8px;}
+.nl i[data-lucide]{width:20px;height:20px;color:#22c55e;}
+#nav.light .nl{color:var(--ob);}
+.nlinks{display:flex;gap:24px;list-style:none;}
+.nlinks a{font-size:13px;color:rgba(255,255,255,.72);transition:color .15s;}
+#nav.light .nlinks a{color:var(--ts);}
+.nlinks a:hover{color:#fff;}
+#nav.light .nlinks a:hover{color:var(--ob);}
+.nr{display:flex;align-items:center;gap:12px;}
+.dmt{display:flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:980px;padding:6px 8px;cursor:pointer;color:rgba(255,255,255,.7);}
+.dmt i[data-lucide]{width:16px;height:16px;}
+#nav.light .dmt{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.1);color:var(--ts);}
+.nbtn{font-size:13px;font-weight:600;padding:7px 18px;border-radius:980px;cursor:pointer;border:none;font-family:inherit;transition:all .2s;display:inline-flex;align-items:center;gap:6px;}
+.nbtn i[data-lucide]{width:14px;height:14px;}
+.nbtn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);}
+.nbtn-ghost:hover{background:rgba(255,255,255,.18);}
+#nav.light .nbtn-ghost{background:rgba(0,0,0,.05);color:var(--ob);border-color:rgba(0,0,0,.12);}
+.nbtn-green{background:var(--green);color:#fff;}
+.nbtn-green:hover{background:var(--green-h);}
 
-/* ── shadcn card ── */
-.card{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius) + 2px);padding:1.25rem;}
-.card-header{padding:.1rem 0 .8rem;}
-.card-title{font-size:1rem;font-weight:600;letter-spacing:-.01em;}
-.card-description{font-size:.8rem;color:var(--muted-foreground);margin-top:2px;}
+/* ── LIVE TICKER ── */
+.live-ticker{background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06);padding:8px 0;overflow:hidden;position:relative;z-index:5;}
+.ticker-track{display:flex;gap:40px;white-space:nowrap;animation:tickani 30s linear infinite;}
+.tick-item{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;font-family:'Figtree',sans-serif;}
+.tick-sym{color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.04em;}
+.tick-price{color:#fff;}
+.tick-up{color:#4ade80;}
+.tick-dn{color:#f87171;}
+.tick-neu{color:#fbbf24;}
 
-/* ── badge ── */
-.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9999px;font-size:.72rem;font-weight:500;border:1px solid transparent;}
-.badge-default{background:var(--primary);color:var(--primary-foreground);}
-.badge-secondary{background:var(--secondary);color:var(--secondary-foreground);}
-.badge-success{background:var(--success-bg);color:var(--success);border-color:var(--success-border);}
-.badge-warning{background:var(--warning-bg);color:var(--warning);border-color:var(--warning-border);}
-.badge-danger{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-border);}
-.badge-info{background:var(--info-bg);color:var(--info);border-color:var(--info-border);}
-.badge-outline{background:transparent;color:var(--foreground);border-color:var(--border);}
+/* ── HERO ── */
+#hero{background:#000;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 22px 90px;position:relative;overflow:hidden;}
+.hglow{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(22,163,74,.2) 0%,transparent 65%);pointer-events:none;}
+.hglow2{position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse at center,rgba(22,163,74,.06) 0%,transparent 70%);pointer-events:none;}
+/* subtle grid lines in bg */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(22,163,74,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,163,74,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.28);border-radius:980px;padding:7px 16px;font-size:13px;font-weight:600;color:#4ade80;margin-bottom:22px;opacity:0;animation:fup .7s .1s forwards;}
+.h-badge i[data-lucide]{width:14px;height:14px;}
+.hh1{font-size:clamp(48px,8vw,92px);font-weight:700;line-height:1.02;letter-spacing:-.035em;color:#fff;max-width:900px;margin:0 auto 22px;opacity:0;animation:fup .8s .2s forwards;}
+.hh1 em{color:#4ade80;font-style:normal;}
+.hsub{font-size:clamp(17px,2.2vw,21px);color:rgba(255,255,255,.55);line-height:1.6;max-width:560px;margin:0 auto 44px;opacity:0;animation:fup .8s .35s forwards;}
+.hbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fup .8s .5s forwards;}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:980px;font-size:17px;font-weight:500;padding:14px 28px;cursor:pointer;border:none;transition:all .2s;letter-spacing:-.01em;font-family:inherit;}
+.btn i[data-lucide]{width:18px;height:18px;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{background:var(--green-h);transform:scale(1.02);}
+.btn-ow{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);}
+.btn-ow:hover{background:rgba(255,255,255,.08);}
+.btn-orange{background:rgba(245,158,11,.9);color:#fff;}
+.btn-orange:hover{background:var(--gold);}
 
-/* ── alert ── */
-.alert{border-radius:var(--radius);padding:.85rem 1rem;display:flex;gap:.6rem;font-size:.85rem;margin:.75rem 0;}
-.alert-success{background:var(--success-bg);border:1px solid var(--success-border);color:#166534;}
-.alert-warning{background:var(--warning-bg);border:1px solid var(--warning-border);color:#92400e;}
-.alert-danger{background:var(--danger-bg);border:1px solid var(--danger-border);color:#991b1b;}
-.alert-info{background:var(--info-bg);border:1px solid var(--info-border);color:#1e40af;}
-.alert-icon{flex-shrink:0;margin-top:1px;}
-.alert-body strong{display:block;font-weight:600;margin-bottom:2px;}
-.alert-body span{opacity:.85;}
+/* hero stats */
+.hstats{display:flex;gap:52px;justify-content:center;margin-top:60px;opacity:0;animation:fup .9s .6s forwards;}
+.hstat{text-align:center;}
+.hstat-n{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;color:#fff;}
+.hstat-n span{color:#4ade80;}
+.hstat-l{font-size:13px;color:rgba(255,255,255,.38);margin-top:4px;}
 
-/* ── separator ── */
-.sep{height:1px;background:var(--border);margin:1.2rem 0;}
+/* hero tools grid */
+.hfeats{max-width:860px;width:100%;margin:64px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;opacity:0;animation:fup .9s .7s forwards;}
+.hfc{background:rgba(255,255,255,.03);padding:30px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:background .2s;}
+.hfc:not(:last-child){border-right:1px solid rgba(255,255,255,.08);}
+.hfc:hover{background:rgba(255,255,255,.06);}
+.hfc-ico{width:48px;height:48px;border-radius:14px;background:rgba(22,163,74,.12);display:flex;align-items:center;justify-content:center;}
+.hfc-ico i[data-lucide]{width:24px;height:24px;color:#4ade80;}
+.hfc-t{font-size:14px;font-weight:600;color:#fff;}
+.hfc-s{font-size:11px;color:rgba(255,255,255,.4);}
 
-/* ── progress ── */
-.progress{height:6px;background:var(--muted);border-radius:9999px;overflow:hidden;}
-.progress-fill{height:100%;background:var(--primary);border-radius:9999px;transition:width .5s ease;}
-.progress-fill-success{background:var(--success);}
+/* ── MARQUEE ── */
+.mq{background:var(--green);padding:13px 0;overflow:hidden;}
+.mqt{display:flex;gap:48px;white-space:nowrap;animation:mqani 24s linear infinite;}
+.mqt span{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.85);display:inline-flex;align-items:center;gap:10px;}
+.mqt i[data-lucide]{width:14px;height:14px;opacity:.7;}
+.mdot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.4);display:inline-block;}
 
-/* ── header ── */
-#app-header{position:sticky;top:0;z-index:100;height:var(--header-h);background:var(--background);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1rem;gap:1rem;}
-.header-logo{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1rem;letter-spacing:-.02em;color:var(--foreground);}
-.header-logo .logo-dot{width:8px;height:8px;background:var(--success);border-radius:50%;}
-.header-right{margin-left:auto;display:flex;align-items:center;gap:.75rem;}
-.xp-chip{display:flex;align-items:center;gap:.4rem;background:var(--warning-bg);border:1px solid var(--warning-border);border-radius:9999px;padding:3px 10px;font-size:.78rem;font-weight:600;color:var(--warning);}
-.streak-chip{display:flex;align-items:center;gap:.3rem;background:var(--danger-bg);border:1px solid var(--danger-border);border-radius:9999px;padding:3px 10px;font-size:.78rem;font-weight:600;color:var(--danger);}
-.header-prog{display:flex;flex-direction:column;gap:3px;min-width:80px;}
-.header-prog-label{font-size:.7rem;color:var(--muted-foreground);text-align:right;}
+/* ── SECTIONS ── */
+.sec{padding:100px 22px;}
+.sec-inner{max-width:1100px;margin:0 auto;}
+.sec--light{background:var(--page-bg);}
+.sec--white{background:#fff;}
+.div-line{height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.1),transparent);}
+.sec-hdr{text-align:center;margin-bottom:64px;}
+.eyebrow{font-size:17px;font-weight:600;color:var(--green);display:block;margin-bottom:10px;}
+.sec-h2{font-size:clamp(30px,4.5vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.06;}
+.sec-p{font-size:clamp(15px,1.6vw,18px);color:var(--ts);line-height:1.6;max-width:520px;margin:14px auto 0;}
 
-/* ── layout ── */
-#app-body{display:flex;height:calc(100vh - var(--header-h));}
+/* ── TOOLS SHOWCASE ── */
+.tools-showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.tool-card{border-radius:22px;overflow:hidden;border:1.5px solid var(--border);background:#fff;cursor:pointer;transition:all .3s;position:relative;}
+.tool-card:hover{transform:translateY(-6px);box-shadow:0 24px 64px rgba(0,0,0,.1);}
+.tool-card-top{padding:40px 36px 32px;position:relative;}
+.tc-badge{display:inline-flex;align-items:center;gap:6px;border-radius:980px;font-size:12px;font-weight:700;padding:5px 14px;margin-bottom:18px;}
+.tc-icon{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.tc-icon i[data-lucide]{width:30px;height:30px;}
+.tool-card h3{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-bottom:8px;}
+.tool-card p{font-size:15px;color:var(--ts);line-height:1.7;margin-bottom:20px;}
+.tc-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px;}
+.tc-pill{font-size:11px;font-weight:600;background:var(--page-bg);color:var(--ts);padding:5px 12px;border-radius:8px;}
+.tc-cta{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;padding:11px 22px;border-radius:980px;transition:all .2s;}
+.tc-cta i[data-lucide]{width:15px;height:15px;}
+.tool-card-preview{height:180px;border-top:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
 
-/* ── sidebar ── */
-#sidebar{width:var(--sidebar-w);min-width:var(--sidebar-w);height:100%;overflow-y:auto;border-right:1px solid var(--border);background:var(--background);flex-shrink:0;}
-.sidebar-section-label{padding:.6rem 1rem .3rem;font-size:.7rem;font-weight:600;color:var(--muted-foreground);letter-spacing:.08em;text-transform:uppercase;}
-.day-row{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;cursor:pointer;border-radius:var(--radius);margin:.05rem .5rem;transition:background .1s;}
-.day-row:hover{background:var(--accent);}
-.day-row.active{background:var(--primary);color:var(--primary-foreground);}
-.day-row.active .day-num-box{background:#ffffff22;color:#fff;}
-.day-row.active .day-row-title,.day-row.active .day-row-sub{color:#fff;}
-.day-row.done .day-num-box{background:var(--success-bg);color:var(--success);border-color:var(--success-border);}
-.day-num-box{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;font-family:'Geist Mono',monospace;background:var(--muted);color:var(--muted-foreground);border:1px solid var(--border);flex-shrink:0;}
-.day-row-info{flex:1;min-width:0;}
-.day-row-title{font-size:.82rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--foreground);}
-.day-row-sub{font-size:.72rem;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.day-row-check{flex-shrink:0;color:var(--success);}
-.week-divider{margin:.4rem .5rem;height:1px;background:var(--border);}
+/* tool card 1 — ChartAtlas */
+.tc1 .tool-card-top{background:linear-gradient(135deg,#000 0%,#0a1628 100%);}
+.tc1 .tc-badge{background:rgba(245,158,11,.12);color:#f59e0b;border:1px solid rgba(245,158,11,.25);}
+.tc1 .tc-icon{background:rgba(245,158,11,.1);}
+.tc1 .tc-icon i[data-lucide]{color:#f59e0b;}
+.tc1 h3{color:#fff;}
+.tc1 p{color:rgba(255,255,255,.55);}
+.tc1 .tc-pill{background:rgba(255,255,255,.07);color:rgba(255,255,255,.55);}
+.tc1 .tc-cta{background:var(--gold);color:#000;}
+.tc1 .tc-cta:hover{background:#e68a00;}
+.tc1 .tool-card-preview{background:#000;border-top-color:rgba(255,255,255,.08);}
 
-/* ── main content ── */
-#main-area{flex:1;overflow-y:auto;}
-#content-area{max-width:820px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+/* tool card 2 — TradeSeekho */
+.tc2 .tool-card-top{background:linear-gradient(135deg,#fff 0%,#f0fdf4 100%);}
+.tc2 .tc-badge{background:rgba(22,163,74,.1);color:var(--green);border:1px solid rgba(22,163,74,.2);}
+.tc2 .tc-icon{background:rgba(22,163,74,.1);}
+.tc2 .tc-icon i[data-lucide]{color:var(--green);}
+.tc2 h3{color:var(--ob);}
+.tc2 p{color:var(--ts);}
+.tc2 .tc-cta{background:var(--green);color:#fff;}
+.tc2 .tc-cta:hover{background:var(--green-h);}
+.tc2 .tool-card-preview{background:var(--page-bg);}
 
-/* ── lesson header ── */
-.lesson-tag{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem;}
-.lesson-title{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:.5rem;}
-.lesson-meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.3rem;}
-.lesson-sub{font-size:.88rem;color:var(--muted-foreground);}
+/* mini chart preview */
+.mini-chart-svg{width:100%;height:100%;}
 
-/* ── content body ── */
-.lesson-body ul{list-style:none;padding:0;margin:.5rem 0;}
-.lesson-body ul li{padding:.3rem 0 .3rem 1.2rem;position:relative;font-size:.88rem;color:var(--muted-foreground);}
-.lesson-body ul li::before{content:'▸';position:absolute;left:0;color:var(--primary);font-size:.75rem;top:.45rem;}
+/* ── FEATURES GRID ── */
+.feat-big-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-radius:22px;overflow:hidden;}
+.fbc{background:#fff;padding:40px 32px;transition:background .2s;}
+.fbc:hover{background:#fafafa;}
+.fbc-ico{width:56px;height:56px;border-radius:16px;background:rgba(22,163,74,.08);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.fbc-ico i[data-lucide]{width:26px;height:26px;color:var(--green);}
+.fbc h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px;}
+.fbc p{font-size:14px;color:var(--ts);line-height:1.7;}
+.fbc-tag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;font-weight:600;background:rgba(22,163,74,.08);color:var(--green);padding:5px 12px;border-radius:980px;}
+.fbc-tag i[data-lucide]{width:12px;height:12px;}
 
-/* ── stat grid ── */
-.stat-grid{display:grid;gap:.75rem;margin:.75rem 0;}
-.stat-grid-2{grid-template-columns:1fr 1fr;}
-.stat-grid-3{grid-template-columns:repeat(3,1fr);}
-.stat-grid-4{grid-template-columns:repeat(4,1fr);}
-.stat-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem;text-align:center;}
-.stat-box .sv{font-family:'Geist Mono',monospace;font-size:1.1rem;font-weight:700;line-height:1;}
-.stat-box .sl{font-size:.75rem;color:var(--muted-foreground);margin-top:.3rem;}
+/* ── HOW IT WORKS ── */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:980px;margin:0 auto;}
+.how-step{text-align:center;padding:0 24px;position:relative;}
+.how-step:not(:last-child)::after{content:'';position:absolute;right:-12px;top:29px;width:24px;height:2px;background:var(--border);}
+.how-num{width:58px;height:58px;border-radius:18px;background:rgba(22,163,74,.08);border:1.5px solid rgba(22,163,74,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+.how-num i[data-lucide]{width:26px;height:26px;color:var(--green);}
+.how-step h4{font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:7px;}
+.how-step p{font-size:13px;color:var(--ts);line-height:1.65;}
 
-/* ── table ── */
-.tbl{width:100%;border-collapse:collapse;font-size:.82rem;margin:.75rem 0;}
-.tbl th{background:var(--muted);color:var(--muted-foreground);font-weight:600;padding:.55rem .75rem;text-align:left;border-bottom:1px solid var(--border);}
-.tbl td{padding:.55rem .75rem;border-bottom:1px solid var(--border);color:var(--muted-foreground);}
-.tbl tr:last-child td{border:none;}
-.tbl tr:hover td{background:var(--muted);}
+/* ── RISK WARNING ── */
+.risk-banner{background:rgba(245,158,11,.06);border:1.5px solid rgba(245,158,11,.18);border-radius:16px;padding:20px 28px;display:flex;align-items:flex-start;gap:16px;max-width:820px;margin:0 auto 64px;}
+.risk-ico{width:40px;height:40px;border-radius:12px;background:rgba(245,158,11,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.risk-ico i[data-lucide]{width:20px;height:20px;color:#d97706;}
+.risk-text h4{font-size:14px;font-weight:700;color:var(--ob);margin-bottom:4px;}
+.risk-text p{font-size:13px;color:var(--ts);line-height:1.6;margin:0;}
 
-/* ── chart box ── */
-.chart-box{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius)+2px);overflow:hidden;margin:.75rem 0;}
-.chart-box-hdr{padding:.6rem 1rem;background:var(--muted);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
-.chart-box-hdr .ch-title{font-size:.82rem;font-weight:600;color:var(--foreground);}
-.live-dot{width:7px;height:7px;background:var(--success);border-radius:50%;animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-canvas{display:block;width:100%;background:var(--card);}
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.tc-t{background:#f5f5f7;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;border:1px solid transparent;transition:border-color .2s,transform .25s;}
+.tc-t:hover{border-color:var(--border);transform:translateY(-3px);}
+.tc-stars{display:flex;gap:3px;}
+.tc-stars i[data-lucide]{width:15px;height:15px;color:#f59e0b;fill:#f59e0b;}
+.tc-text{font-size:14.5px;color:var(--ob);line-height:1.7;font-style:italic;}
+.tc-auth{display:flex;align-items:center;gap:12px;margin-top:auto;}
+.tc-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0;}
+.tc-name{font-size:14px;font-weight:700;}
+.tc-role{font-size:12px;color:var(--tt);}
 
-/* ── quiz ── */
-.quiz-wrap{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius)+2px);padding:1.25rem;margin:1.5rem 0;}
-.quiz-wrap .qw-title{font-size:1rem;font-weight:600;margin-bottom:.25rem;}
-.quiz-wrap .qw-sub{font-size:.8rem;color:var(--muted-foreground);margin-bottom:1.2rem;}
-.q-block{margin-bottom:1.25rem;}
-.q-text{font-size:.9rem;font-weight:500;color:var(--foreground);margin-bottom:.6rem;}
-.q-opts{display:grid;gap:.4rem;}
-.q-opt{background:var(--background);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem .9rem;cursor:pointer;font-size:.85rem;color:var(--foreground);text-align:left;width:100%;font-family:'Geist',sans-serif;transition:all .15s;}
-.q-opt:hover:not(:disabled){background:var(--accent);border-color:var(--ring);}
-.q-opt.correct{background:var(--success-bg);border-color:var(--success-border);color:#166534;}
-.q-opt.wrong{background:var(--danger-bg);border-color:var(--danger-border);color:#991b1b;}
-.q-opt:disabled{cursor:default;}
-.q-exp{margin-top:.5rem;padding:.6rem .8rem;border-radius:var(--radius);font-size:.8rem;display:none;}
-.q-exp.show{display:block;}
-.q-exp.ok{background:var(--success-bg);color:#166534;}
-.q-exp.bad{background:var(--danger-bg);color:#991b1b;}
-.quiz-result-box{background:var(--muted);border-radius:var(--radius);padding:1.25rem;text-align:center;margin-top:1rem;display:none;animation:fadeUp .3s ease;}
-.quiz-result-box.show{display:block;}
+/* trust chips */
+.trust-row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;}
+.trust-chip{display:flex;align-items:center;gap:8px;padding:11px 22px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-weight:600;color:var(--ts);transition:all .2s;}
+.trust-chip i[data-lucide]{width:16px;height:16px;color:var(--green);}
+.trust-chip:hover{border-color:var(--green);color:var(--ob);}
 
-/* ── task checklist ── */
-.task-wrap{border:1px solid var(--border);border-radius:calc(var(--radius)+2px);overflow:hidden;margin:1rem 0;}
-.task-hdr{padding:.65rem 1rem;background:var(--muted);border-bottom:1px solid var(--border);font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:.5rem;}
-.task-item{display:flex;align-items:flex-start;gap:.75rem;padding:.65rem 1rem;border-bottom:1px solid var(--border);}
-.task-item:last-child{border:none;}
-.task-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--success);cursor:pointer;flex-shrink:0;margin-top:2px;}
-.task-item label{font-size:.85rem;color:var(--muted-foreground);cursor:pointer;}
-.task-item input:checked+label{text-decoration:line-through;color:var(--muted-foreground);opacity:.7;}
+/* ── DONATE ── */
+.donate-sec{background:linear-gradient(135deg,#000 0%,#061409 50%,#000 100%);padding:100px 22px;position:relative;overflow:hidden;}
+.donate-glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse at center,rgba(22,163,74,.18) 0%,transparent 70%);pointer-events:none;}
+.donate-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:2;}
+.donate-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.3);border-radius:980px;padding:7px 16px;font-size:13px;font-weight:600;color:#4ade80;margin-bottom:24px;}
+.donate-badge i[data-lucide]{width:15px;height:15px;}
+.donate-h{font-size:clamp(32px,5vw,56px);font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1.05;margin-bottom:18px;}
+.donate-sub{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.5);line-height:1.65;max-width:560px;margin:0 auto 44px;}
+.donate-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:44px;}
+.dc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px 22px;text-align:center;transition:all .3s;cursor:pointer;}
+.dc:hover,.dc.active{background:rgba(22,163,74,.1);border-color:rgba(22,163,74,.5);transform:translateY(-3px);}
+.dc-ico{display:flex;justify-content:center;margin-bottom:10px;}
+.dc-ico i[data-lucide]{width:32px;height:32px;color:#4ade80;}
+.dc-amt{font-size:26px;font-weight:800;letter-spacing:-.025em;color:#fff;margin-bottom:4px;}
+.dc-label{font-size:13px;color:rgba(255,255,255,.45);}
+.dc-uses{display:flex;flex-direction:column;gap:6px;margin-top:14px;text-align:left;}
+.dc-use{font-size:12px;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:7px;}
+.dc-use i[data-lucide]{width:13px;height:13px;color:#4ade80;flex-shrink:0;}
+.donate-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+.donate-note{font-size:13px;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:6px;justify-content:center;}
+.donate-note i[data-lucide]{width:14px;height:14px;}
+.dp-label{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.45);margin-bottom:8px;}
+.dp-bar-w{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+.dp-bar{height:100%;width:38%;background:linear-gradient(90deg,var(--green),#22c55e);border-radius:4px;}
+.dp-raised{font-size:12px;color:rgba(255,255,255,.3);text-align:center;margin-top:7px;}
+.donate-progress{max-width:480px;margin:0 auto 36px;}
+.tools-coming{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0;}
+.tg-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;}
+.tg-ico{margin-bottom:8px;}
+.tg-ico i[data-lucide]{width:22px;height:22px;color:#4ade80;}
+.tg-name{font-size:13px;font-weight:700;color:#fff;}
+.tg-desc{font-size:12px;color:rgba(255,255,255,.4);margin-top:3px;line-height:1.5;}
 
-/* ── nav buttons ── */
-.lesson-nav{display:flex;gap:.6rem;margin-top:1.5rem;}
+/* ── CTA ── */
+.cta-sec{background:#000;padding:110px 22px;text-align:center;}
+.cta-sec h2{font-size:clamp(30px,5.5vw,60px);font-weight:700;letter-spacing:-.03em;color:#fff;margin-bottom:18px;line-height:1.05;}
+.cta-sec p{font-size:clamp(16px,1.8vw,20px);color:rgba(255,255,255,.48);max-width:480px;margin:0 auto 44px;line-height:1.6;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
 
-/* ── welcome ── */
-.welcome{padding:2.5rem 0;}
-.welcome-title{font-size:2rem;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:.6rem;}
-.welcome-sub{font-size:.95rem;color:var(--muted-foreground);max-width:480px;margin-bottom:2rem;}
-.week-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin:1.5rem 0;}
-.week-card{background:var(--card);border:1px solid var(--border);border-radius:calc(var(--radius)+2px);padding:1.1rem;cursor:pointer;transition:all .15s;}
-.week-card:hover{border-color:var(--ring);box-shadow:0 2px 8px rgba(0,0,0,.08);}
-.week-card .wc-num{font-family:'Geist Mono',monospace;font-size:1.6rem;font-weight:700;line-height:1;margin-bottom:.2rem;}
-.week-card .wc-week{font-size:.72rem;color:var(--muted-foreground);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.3rem;}
-.week-card .wc-title{font-size:.9rem;font-weight:600;}
-.week-card .wc-days{font-size:.75rem;color:var(--muted-foreground);margin-top:.25rem;}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.5rem 0;}
+/* ── FOOTER ── */
+footer{background:#f5f5f7;border-top:1px solid var(--border);padding:44px 22px 28px;}
+.foot-inner{max-width:1100px;margin:0 auto;}
+.foot-top{display:grid;grid-template-columns:1fr repeat(3,auto);gap:48px;margin-bottom:36px;align-items:start;}
+.foot-brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ob);}
+.foot-brand i[data-lucide]{width:20px;height:20px;color:var(--green);}
+.foot-tagline{font-size:13px;color:var(--tt);margin-top:8px;line-height:1.6;max-width:220px;}
+.foot-col h5{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tt);margin-bottom:14px;}
+.foot-col a{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ts);margin-bottom:9px;transition:color .15s;}
+.foot-col a i[data-lucide]{width:13px;height:13px;opacity:.6;}
+.foot-col a:hover{color:var(--ob);}
+.foot-bottom{border-top:1px solid var(--border);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.foot-copy{font-size:12px;color:var(--tt);}
+.foot-made{font-size:12px;color:var(--tt);display:flex;align-items:center;gap:5px;}
+.foot-made i[data-lucide]{width:13px;height:13px;color:#ef4444;}
+.foot-risk{font-size:11px;color:var(--tt);line-height:1.7;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
 
-/* ── mobile sidebar overlay ── */
-#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:49;}
-#sidebar-overlay.show{display:block;}
-@media(max-width:768px){
-  :root{--sidebar-w:256px;}
-  #sidebar{position:fixed;left:-100%;top:var(--header-h);height:calc(100vh - var(--header-h));z-index:50;transition:left .25s ease;box-shadow:4px 0 16px rgba(0,0,0,.1);}
-  #sidebar.open{left:0;}
-  #content-area{padding:1.25rem 1rem 3rem;}
-  .stats-row{grid-template-columns:1fr 1fr;}
-  .stat-grid-3,.stat-grid-4{grid-template-columns:1fr 1fr;}
-  #menu-btn{display:flex!important;}
-  .week-cards{grid-template-columns:1fr 1fr;}
-  .lesson-title{font-size:1.3rem;}
-  h1{font-size:1.3rem;}
-}
-@media(max-width:480px){
-  .stat-grid-2,.stat-grid-3,.stat-grid-4{grid-template-columns:1fr 1fr;}
-  .stats-row{grid-template-columns:1fr 1fr;}
-}
-#menu-btn{display:none;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.fade-up{animation:fadeUp .35s ease forwards;}
+/* ── SCROLL REVEAL ── */
+.sr{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+.sr.on{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}
 
-/* ── ticker ── */
-.ticker-bar{background:var(--muted);border-bottom:1px solid var(--border);padding:.3rem 1rem;display:flex;gap:1.5rem;overflow-x:auto;font-family:'Geist Mono',monospace;font-size:.75rem;}
-.ticker-bar::-webkit-scrollbar{display:none;}
-.tk-item{display:flex;align-items:center;gap:.35rem;white-space:nowrap;}
-.tk-pair{color:var(--muted-foreground);font-size:.72rem;}
-.tk-up{color:var(--success);}
-.tk-dn{color:var(--danger);}
-.tk-neu{color:var(--warning);}
+/* ── DARK MODE ── */
+body.dark-mode{--border:rgba(255,255,255,.1);--page-bg:#111;background:#0a0a0a;}
+body.dark-mode .fbc{background:#1c1c1e;}
+body.dark-mode .fbc:hover{background:#222;}
+body.dark-mode .feat-big-grid{background:rgba(255,255,255,.07);}
+body.dark-mode .fbc h3{color:#f5f5f7;}
+body.dark-mode .how-step h4{color:#f5f5f7;}
+body.dark-mode .tc-t{background:#1c1c1e;}
+body.dark-mode .tc-text{color:rgba(255,255,255,.7);}
+body.dark-mode .tc-name{color:#f5f5f7;}
+body.dark-mode .trust-chip{border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4);}
+body.dark-mode .sec-h2{color:#f5f5f7;}
+body.dark-mode footer{background:#0a0a0a;border-color:rgba(255,255,255,.07);}
+body.dark-mode .foot-brand{color:#f5f5f7;}
+body.dark-mode .foot-bottom,.dark-mode .foot-risk{border-color:rgba(255,255,255,.07);}
+body.dark-mode .risk-banner{background:rgba(245,158,11,.04);border-color:rgba(245,158,11,.12);}
+body.dark-mode .risk-text h4{color:#f5f5f7;}
+body.dark-mode .tools-showcase .tc2 .tool-card-top{background:linear-gradient(135deg,#1c1c1e 0%,#111 100%);}
+body.dark-mode .tc2 h3{color:#f5f5f7;}
+body.dark-mode .tc2 p{color:rgba(255,255,255,.5);}
+body.dark-mode .tc2 .tc-pill{background:rgba(255,255,255,.07);color:rgba(255,255,255,.45);}
+body.dark-mode .tc2 .tool-card-preview{background:#111;}
+body.dark-mode .tool-card{background:#1c1c1e;border-color:rgba(255,255,255,.08);}
+body.dark-mode .how-step p{color:rgba(255,255,255,.45);}
 
-/* ── candle anatomy svg ── */
-.anatomy-wrap{display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;justify-content:center;padding:1rem;}
+@keyframes fup{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fin{from{opacity:0;}to{opacity:1;}}
+@keyframes mqani{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes tickani{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
-/* ── RSI slider ── */
-.rsi-slider-wrap{padding:.75rem 0;}
-.rsi-track{height:12px;background:linear-gradient(to right,var(--danger-bg),var(--warning-bg) 30%,var(--success-bg));border:1px solid var(--border);border-radius:9999px;position:relative;margin:.5rem 0;}
-.rsi-tick{position:absolute;top:50%;transform:translateY(-50%) translateX(-50%);font-family:'Geist Mono',monospace;font-size:.68rem;color:var(--muted-foreground);}
-
-/* ── OCO / SL chart controls ── */
-.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:.75rem 0;}
-.calc-field label{font-size:.75rem;color:var(--muted-foreground);display:block;margin-bottom:.25rem;}
-.calc-field input{width:100%;background:var(--background);border:1px solid var(--input);border-radius:var(--radius);padding:.5rem .75rem;font-size:.85rem;font-family:'Geist',sans-serif;color:var(--foreground);}
-.calc-field input:focus{outline:2px solid var(--ring);outline-offset:1px;}
-.calc-field input[type=range]{padding:0;margin-top:.35rem;}
-.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.6rem 0;}
-
-/* shadcn input */
-input[type=number],input[type=text]{background:var(--background);border:1px solid var(--input);border-radius:var(--radius);padding:.45rem .75rem;font-size:.85rem;font-family:'Geist',sans-serif;color:var(--foreground);}
-input:focus{outline:2px solid var(--ring);outline-offset:1px;}
-
-/* ── celebration ── */
-.celebration{text-align:center;background:linear-gradient(135deg,var(--success-bg),var(--info-bg));border:1px solid var(--success-border);border-radius:calc(var(--radius)+4px);padding:2rem;margin:.75rem 0;}
-.celebration h2{font-size:1.4rem;font-weight:700;color:var(--success);margin-bottom:.4rem;}
+@media(max-width:1024px){.foot-top{grid-template-columns:1fr 1fr;}.how-grid{grid-template-columns:repeat(2,1fr);gap:32px;}.how-step::after{display:none;}}
+@media(max-width:768px){.nlinks{display:none;}.hstats{gap:32px;}.sec{padding:64px 18px;}.testi-grid{grid-template-columns:1fr;}.tools-showcase{grid-template-columns:1fr;}.donate-cards{grid-template-columns:1fr;}.tools-coming{grid-template-columns:1fr 1fr;}.feat-big-grid{grid-template-columns:1fr;}.foot-top{grid-template-columns:1fr;}.how-grid{grid-template-columns:1fr;}.cta-btns{flex-direction:column;align-items:center;}.cta-btns .btn{width:100%;max-width:320px;justify-content:center;}.hfeats{grid-template-columns:1fr;}.hfc:not(:last-child){border-right:none;border-bottom:1px solid rgba(255,255,255,.08);}}
+@media(max-width:480px){.hh1{font-size:clamp(32px,10vw,48px);}.tools-coming{grid-template-columns:1fr;}.hbtns{flex-direction:column;align-items:center;}.hbtns .btn{width:100%;max-width:300px;justify-content:center;}}
 </style>
 </head>
 <body>
 
-<!-- ── SIDEBAR OVERLAY (mobile) ── -->
-<div id="sidebar-overlay" onclick="closeSidebar()"></div>
-
-<!-- ── HEADER ── -->
-<header id="app-header">
-  <button class="btn btn-ghost btn-sm" id="menu-btn" onclick="toggleSidebar()" aria-label="Menu">
-    <i data-lucide="menu" style="width:16px;height:16px"></i>
-  </button>
-  <div class="header-logo">
-    <div class="logo-dot"></div>
-    TradeSeekho
-    <span style="font-size:.75rem;font-weight:400;color:var(--muted-foreground)">30 Din Plan</span>
-  </div>
-
-  <div class="header-right">
-    <div class="xp-chip">
-      <i data-lucide="zap" style="width:12px;height:12px"></i>
-      <span id="hdr-xp">0 XP</span>
-    </div>
-    <div class="streak-chip">
-      <i data-lucide="flame" style="width:12px;height:12px"></i>
-      <span id="hdr-streak">0</span>
-    </div>
-    <div class="header-prog" id="hdr-prog-wrap">
-      <div class="header-prog-label"><span id="hdr-done">0</span>/30 din</div>
-      <div class="progress" style="width:90px"><div class="progress-fill" id="hdr-prog-fill" style="width:0%"></div></div>
-    </div>
-    <button class="btn btn-ghost btn-sm" onclick="showHome()" title="Home">
-      <i data-lucide="home" style="width:15px;height:15px"></i>
-    </button>
-  </div>
-</header>
-
-<!-- ── TICKER ── -->
-<div class="ticker-bar" id="ticker-bar">
-  <div class="tk-item"><span class="tk-pair">BTC/USDT</span><span class="tk-up" id="tb">$83,420</span></div>
-  <div class="tk-item"><span class="tk-pair">ETH/USDT</span><span class="tk-up" id="te">$3,180</span></div>
-  <div class="tk-item"><span class="tk-pair">BNB/USDT</span><span class="tk-dn" id="tn">$412</span></div>
-  <div class="tk-item"><span class="tk-pair">SOL/USDT</span><span class="tk-up" id="ts">$178</span></div>
-  <div class="tk-item"><span class="tk-pair">XRP/USDT</span><span class="tk-neu" id="tx">$0.62</span></div>
-  <div class="tk-item"><div class="live-dot"></div><span style="color:var(--muted-foreground);font-size:.68rem;margin-left:2px">LIVE</span></div>
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo"><i data-lucide="trending-up"></i> TradeSeekho</div>
+  <div class="ld-bw"><div class="ld-b" id="lb"></div></div>
+  <div class="ld-p" id="lp">0%</div>
 </div>
 
-<!-- ── APP BODY ── -->
-<div id="app-body">
-
-  <!-- SIDEBAR -->
-  <nav id="sidebar" aria-label="Course navigation">
-
-    <div style="padding:.75rem .5rem .3rem">
-      <div id="sidebar-prog-label" style="font-size:.75rem;color:var(--muted-foreground);padding:0 .4rem .3rem"></div>
-      <div class="progress" style="margin:0 .4rem"><div class="progress-fill progress-fill-success" id="sidebar-prog" style="width:0%"></div></div>
+<!-- NAV -->
+<nav id="nav">
+  <div class="ni">
+    <a class="nl" href="index.html">
+      <i data-lucide="trending-up"></i> TradeSeekho
+    </a>
+    <ul class="nlinks">
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it Works</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#donate">Donate</a></li>
+    </ul>
+    <div class="nr">
+      <button class="dmt" onclick="toggleDark()" title="Dark mode">
+        <i data-lucide="moon" id="dm-moon"></i>
+        <i data-lucide="sun" id="dm-sun" style="display:none"></i>
+      </button>
+      <a href="#donate" class="nbtn nbtn-ghost"><i data-lucide="heart"></i> Support</a>
+      <a href="tradeseekho.html" class="nbtn nbtn-green"><i data-lucide="zap"></i> Start Learning Free</a>
     </div>
+  </div>
+</nav>
 
-    <!-- Week 1 -->
-    <div class="sidebar-section-label">
-      <i data-lucide="book-open" style="width:11px;height:11px"></i> Hafte 1 — Bunyad
+<!-- HERO -->
+<section id="hero">
+  <div class="hglow"></div>
+  <div class="hglow2"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Live ticker inside hero -->
+  <div class="live-ticker" style="position:absolute;top:52px;left:0;right:0;">
+    <div class="ticker-track" id="ticker-track">
+      <div class="tick-item"><span class="tick-sym">BTC/USDT</span><span class="tick-price" id="tb">$83,420</span><span class="tick-up" id="tb-c">+1.24%</span></div>
+      <div class="tick-item"><span class="tick-sym">ETH/USDT</span><span class="tick-price" id="te">$3,180</span><span class="tick-up" id="te-c">+0.87%</span></div>
+      <div class="tick-item"><span class="tick-sym">BNB/USDT</span><span class="tick-price" id="tn">$412</span><span class="tick-dn" id="tn-c">-0.43%</span></div>
+      <div class="tick-item"><span class="tick-sym">SOL/USDT</span><span class="tick-price" id="ts">$178</span><span class="tick-up" id="ts-c">+2.11%</span></div>
+      <div class="tick-item"><span class="tick-sym">XRP/USDT</span><span class="tick-price" id="tx">$0.6240</span><span class="tick-neu" id="tx-c">+0.02%</span></div>
+      <!-- duplicate for seamless loop -->
+      <div class="tick-item"><span class="tick-sym">BTC/USDT</span><span class="tick-price">$83,420</span><span class="tick-up">+1.24%</span></div>
+      <div class="tick-item"><span class="tick-sym">ETH/USDT</span><span class="tick-price">$3,180</span><span class="tick-up">+0.87%</span></div>
+      <div class="tick-item"><span class="tick-sym">BNB/USDT</span><span class="tick-price">$412</span><span class="tick-dn">-0.43%</span></div>
+      <div class="tick-item"><span class="tick-sym">SOL/USDT</span><span class="tick-price">$178</span><span class="tick-up">+2.11%</span></div>
+      <div class="tick-item"><span class="tick-sym">XRP/USDT</span><span class="tick-price">$0.6240</span><span class="tick-neu">+0.02%</span></div>
     </div>
-    <div id="day-list-1"></div>
+  </div>
 
-    <div class="week-divider"></div>
-    <div class="sidebar-section-label">
-      <i data-lucide="bar-chart-2" style="width:11px;height:11px"></i> Hafte 2 — Chart
+  <div class="h-badge"><i data-lucide="shield-check"></i> Free for Pakistani Students — Hamesha</div>
+  <h1 class="hh1">Trading Seekho.<br/><em>Smart Bano.</em> Free.</h1>
+  <p class="hsub">33 chart patterns ka encyclopedia + 30 din ka Binance course — Urdu mein, animated demos ke saath, live charts ke saath. Zero fees.</p>
+
+  <div class="hbtns">
+    <a href="tradeseekho.html" class="btn btn-green" style="font-size:18px;padding:16px 34px;">
+      <i data-lucide="zap"></i> 30-Din Course — Free
+    </a>
+    <a href="chartatlas.html" class="btn btn-ow">
+      <i data-lucide="book-open"></i> Patterns Encyclopedia
+    </a>
+  </div>
+
+  <div class="hstats">
+    <div class="hstat"><div class="hstat-n">33</div><div class="hstat-l">Chart Patterns</div></div>
+    <div class="hstat"><div class="hstat-n">30</div><div class="hstat-l">Din Ka Course</div></div>
+    <div class="hstat"><div class="hstat-n">2</div><div class="hstat-l">Free Tools</div></div>
+    <div class="hstat"><div class="hstat-n">100%</div><div class="hstat-l">Free Forever</div></div>
+  </div>
+
+  <div class="hfeats">
+    <div class="hfc">
+      <div class="hfc-ico"><i data-lucide="book-open"></i></div>
+      <div class="hfc-t">33 Patterns</div>
+      <div class="hfc-s">Animated · Urdu Explanation · Quiz</div>
     </div>
-    <div id="day-list-2"></div>
-
-    <div class="week-divider"></div>
-    <div class="sidebar-section-label">
-      <i data-lucide="trending-up" style="width:11px;height:11px"></i> Hafte 3 — Trading
+    <div class="hfc">
+      <div class="hfc-ico"><i data-lucide="calendar-days"></i></div>
+      <div class="hfc-t">30 Din Plan</div>
+      <div class="hfc-s">Zero se Binance Master tak</div>
     </div>
-    <div id="day-list-3"></div>
-
-    <div class="week-divider"></div>
-    <div class="sidebar-section-label">
-      <i data-lucide="award" style="width:11px;height:11px"></i> Hafte 4 — Pro
+    <div class="hfc">
+      <div class="hfc-ico"><i data-lucide="bar-chart-2"></i></div>
+      <div class="hfc-t">Live Practice Charts</div>
+      <div class="hfc-s">RSI, MACD, Candlesticks — sab</div>
     </div>
-    <div id="day-list-4"></div>
+  </div>
+</section>
 
-    <div style="height:1.5rem"></div>
-  </nav>
-
-  <!-- MAIN -->
-  <main id="main-area">
-    <div id="content-area"></div>
-  </main>
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mqt">
+    <span><i data-lucide="bar-chart-2"></i> Hammer Pattern <span class="mdot"></span></span>
+    <span><i data-lucide="trending-up"></i> Bull Flag <span class="mdot"></span></span>
+    <span><i data-lucide="layers"></i> Head & Shoulders <span class="mdot"></span></span>
+    <span><i data-lucide="sliders"></i> RSI Strategy <span class="mdot"></span></span>
+    <span><i data-lucide="shield"></i> Stop-Loss Setup <span class="mdot"></span></span>
+    <span><i data-lucide="target"></i> OCO Orders <span class="mdot"></span></span>
+    <span><i data-lucide="zap"></i> MACD Signals <span class="mdot"></span></span>
+    <span><i data-lucide="eye"></i> Live Charts <span class="mdot"></span></span>
+    <span><i data-lucide="bar-chart-2"></i> Hammer Pattern <span class="mdot"></span></span>
+    <span><i data-lucide="trending-up"></i> Bull Flag <span class="mdot"></span></span>
+    <span><i data-lucide="layers"></i> Head & Shoulders <span class="mdot"></span></span>
+    <span><i data-lucide="sliders"></i> RSI Strategy <span class="mdot"></span></span>
+    <span><i data-lucide="shield"></i> Stop-Loss Setup <span class="mdot"></span></span>
+    <span><i data-lucide="target"></i> OCO Orders <span class="mdot"></span></span>
+    <span><i data-lucide="zap"></i> MACD Signals <span class="mdot"></span></span>
+    <span><i data-lucide="eye"></i> Live Charts <span class="mdot"></span></span>
+  </div>
 </div>
+
+<!-- RISK WARNING -->
+<div class="sec sec--white" style="padding:36px 22px 0;">
+  <div class="sec-inner">
+    <div class="risk-banner sr">
+      <div class="risk-ico"><i data-lucide="alert-triangle"></i></div>
+      <div class="risk-text">
+        <h4>Risk Warning — Zaroor Parho</h4>
+        <p>Trading mein nuksaan ka risk hota hai. Hum sirf education dete hain — financial advice nahi. Sirf woh paisa lagao jo aap khone ki saamarthya rakhte hain. Futures aur Margin pehle saal bilkul avoid karo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLS SHOWCASE -->
+<section id="tools" class="sec sec--white">
+  <div class="sec-inner">
+    <div class="sec-hdr sr">
+      <span class="eyebrow">Hamare Free Tools</span>
+      <h2 class="sec-h2">Do powerful tools.<br/>Zero cost.</h2>
+      <p class="sec-p">Ek complete trading education — patterns seekho, course karo, live charts par practice karo.</p>
+    </div>
+    <div class="tools-showcase sr">
+
+      <!-- ChartAtlas -->
+      <div class="tool-card tc1" onclick="window.location='chartatlas.html'">
+        <div class="tool-card-top">
+          <div class="tc-badge"><i data-lucide="book-open" style="width:12px;height:12px"></i> Encyclopedia</div>
+          <div class="tc-icon"><i data-lucide="layers"></i></div>
+          <h3>ChartAtlas</h3>
+          <p>33 candlestick aur chart patterns — animated demo, Urdu explanation, live practice chart (RSI/MACD ke saath), aur mini quiz.</p>
+          <div class="tc-pills">
+            <span class="tc-pill">33 Patterns</span>
+            <span class="tc-pill">Animated Demos</span>
+            <span class="tc-pill">Urdu Mein</span>
+            <span class="tc-pill">Live Charts</span>
+            <span class="tc-pill">Quiz System</span>
+            <span class="tc-pill">Progress Track</span>
+          </div>
+          <span class="tc-cta"><i data-lucide="arrow-right"></i> Patterns Explore Karo</span>
+        </div>
+        <div class="tool-card-preview">
+          <!-- Mini animated chart preview -->
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:.9">
+            <!-- Grid -->
+            <line x1="0" y1="40" x2="400" y2="40" stroke="#1e2a3a" stroke-width="0.8"/>
+            <line x1="0" y1="80" x2="400" y2="80" stroke="#1e2a3a" stroke-width="0.8"/>
+            <line x1="0" y1="120" x2="400" y2="120" stroke="#1e2a3a" stroke-width="0.8"/>
+            <!-- Candles -->
+            <g>
+              <!-- Red candles (downtrend) -->
+              <line x1="30" y1="38" x2="30" y2="95" stroke="#f6465d" stroke-width="1.5"/>
+              <rect x="24" y="52" width="12" height="28" fill="#f6465d" rx="1"/>
+              <line x1="55" y1="52" x2="55" y2="105" stroke="#f6465d" stroke-width="1.5"/>
+              <rect x="49" y="62" width="12" height="30" fill="#f6465d" rx="1"/>
+              <line x1="80" y1="62" x2="80" y2="115" stroke="#f6465d" stroke-width="1.5"/>
+              <rect x="74" y="72" width="12" height="28" fill="#f6465d" rx="1"/>
+              <!-- Hammer -->
+              <line x1="108" y1="82" x2="108" y2="145" stroke="#0ecb81" stroke-width="1.5"/>
+              <rect x="102" y="82" width="12" height="10" fill="#0ecb81" rx="1"/>
+              <!-- Gold dotted support line -->
+              <line x1="0" y1="130" x2="400" y2="130" stroke="#f0b90b" stroke-width="1.2" stroke-dasharray="5,4" opacity="0.6"/>
+              <text x="310" y="127" fill="#f0b90b" font-size="9" font-family="monospace">Support</text>
+              <!-- Green candles (reversal) -->
+              <line x1="133" y1="78" x2="133" y2="100" stroke="#0ecb81" stroke-width="1.5"/>
+              <rect x="127" y="65" width="12" height="32" fill="#0ecb81" rx="1"/>
+              <line x1="158" y1="55" x2="158" y2="80" stroke="#0ecb81" stroke-width="1.5"/>
+              <rect x="152" y="42" width="12" height="30" fill="#0ecb81" rx="1"/>
+              <line x1="183" y1="38" x2="183" y2="60" stroke="#0ecb81" stroke-width="1.5"/>
+              <rect x="177" y="28" width="12" height="26" fill="#0ecb81" rx="1"/>
+              <line x1="208" y1="22" x2="208" y2="48" stroke="#0ecb81" stroke-width="1.5"/>
+              <rect x="202" y="14" width="12" height="24" fill="#0ecb81" rx="1"/>
+              <!-- Labels -->
+              <rect x="90" y="6" width="76" height="18" fill="rgba(240,185,11,0.15)" rx="4" stroke="#f0b90b" stroke-width="0.8"/>
+              <text x="95" y="18" fill="#f0b90b" font-size="9" font-family="monospace" font-weight="700">★ 78% Reliable</text>
+              <rect x="310" y="6" width="76" height="18" fill="rgba(14,203,129,0.12)" rx="4" stroke="#0ecb81" stroke-width="0.8"/>
+              <text x="316" y="18" fill="#0ecb81" font-size="9" font-family="monospace" font-weight="700">↑ BULLISH</text>
+              <!-- RSI line at bottom -->
+              <text x="8" y="155" fill="#637394" font-size="8" font-family="monospace">RSI(14)</text>
+              <path d="M 40,155 Q 80,148 120,152 Q 160,148 200,145 Q 240,142 280,145" stroke="#9b6ff0" stroke-width="1.4" fill="none" opacity="0.7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- TradeSeekho -->
+      <div class="tool-card tc2" onclick="window.location='tradeseekho.html'">
+        <div class="tool-card-top">
+          <div class="tc-badge"><i data-lucide="graduation-cap" style="width:12px;height:12px"></i> 30 Din Course</div>
+          <div class="tc-icon"><i data-lucide="trending-up"></i></div>
+          <h3>TradeSeekho</h3>
+          <p>Zero se Binance master tak — 30 structured lessons, interactive quizzes, live calculators, stop-loss aur OCO practice.</p>
+          <div class="tc-pills">
+            <span class="tc-pill">30 Lessons</span>
+            <span class="tc-pill">Urdu Mein</span>
+            <span class="tc-pill">Progress Save</span>
+            <span class="tc-pill">SL Calculator</span>
+            <span class="tc-pill">OCO Calculator</span>
+            <span class="tc-pill">Daily Quizzes</span>
+          </div>
+          <span class="tc-cta"><i data-lucide="play"></i> Course Shuru Karo</span>
+        </div>
+        <div class="tool-card-preview">
+          <!-- Course progress preview -->
+          <div style="width:100%;padding:20px 28px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span style="font-size:12px;font-weight:700;color:var(--ob)">Week 1 — Bunyad</span>
+              <span style="font-size:11px;color:var(--green);font-weight:600;">7/7 ✓</span>
+            </div>
+            <div style="height:5px;background:rgba(0,0,0,.07);border-radius:9px;overflow:hidden;"><div style="height:100%;width:100%;background:var(--green);border-radius:9px;"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:700;color:var(--ob)">Week 2 — Chart Padhna</span>
+              <span style="font-size:11px;color:var(--blue);font-weight:600;">3/7</span>
+            </div>
+            <div style="height:5px;background:rgba(0,0,0,.07);border-radius:9px;overflow:hidden;"><div style="height:100%;width:43%;background:var(--blue);border-radius:9px;"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:600;color:var(--ts)">Week 3 — Trading Karna</span>
+              <span style="font-size:11px;color:var(--ts);">Locked</span>
+            </div>
+            <div style="height:5px;background:rgba(0,0,0,.07);border-radius:9px;overflow:hidden;"><div style="height:100%;width:0%;border-radius:9px;"></div></div>
+            <div style="display:flex;gap:12px;margin-top:4px;">
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--gold);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:980px;padding:3px 10px;"><i data-lucide="zap" style="width:10px;height:10px"></i>1,100 XP</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--red);background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:980px;padding:3px 10px;"><i data-lucide="flame" style="width:10px;height:10px"></i>10 Streak</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- FEATURES -->
+<section id="features" class="sec sec--light">
+  <div class="sec-inner">
+    <div class="sec-hdr sr">
+      <span class="eyebrow">Sab ek jagah</span>
+      <h2 class="sec-h2">Powerful features.<br/>Zero cost.</h2>
+      <p class="sec-p">Jo elsewhere hazar rupay mein milta hai — hamare paas bilkul free hai, hamesha ke liye.</p>
+    </div>
+    <div class="feat-big-grid sr">
+      <div class="fbc">
+        <div class="fbc-ico"><i data-lucide="play-circle"></i></div>
+        <h3>Animated Pattern Demos</h3>
+        <p>Har pattern animated canvas par draw hota hai — sirf text nahi, aankhon se dekho ke pattern kaise banta hai, replay karo jab chaaho.</p>
+        <span class="fbc-tag"><i data-lucide="eye"></i> Visual Learning</span>
+      </div>
+      <div class="fbc">
+        <div class="fbc-ico"><i data-lucide="languages"></i></div>
+        <h3>Puri Urdu Mein</h3>
+        <p>Har pattern ki explanation simple Urdu mein — complicated English trading terms nahi. Pakistani students ke liye specially likha gaya hai.</p>
+        <span class="fbc-tag"><i data-lucide="heart"></i> Pakistan First</span>
+      </div>
+      <div class="fbc">
+        <div class="fbc-ico"><i data-lucide="bar-chart-2"></i></div>
+        <h3>Live Practice Charts</h3>
+        <p>Har pattern ke saath interactive chart — RSI, MACD, Bollinger Bands, MA. Drag karo, zoom karo, crosshair se OHLC padho.</p>
+        <span class="fbc-tag"><i data-lucide="zap"></i> Real-time Sim</span>
+      </div>
+      <div class="fbc">
+        <div class="fbc-ico"><i data-lucide="brain"></i></div>
+        <h3>Quiz After Every Lesson</h3>
+        <p>Har pattern aur har din ke baad quiz — galat ho toh explanation milti hai. 60%+ score karo tab complete hota hai. XP aur streak bhi milta hai.</p>
+        <span class="fbc-tag"><i data-lucide="award"></i> Gamified</span>
+      </div>
+      <div class="fbc">
+        <div class="fbc-ico"><i data-lucide="calculator"></i></div>
+        <h3>Stop-Loss & OCO Calculator</h3>
+        <p>Entry price daalo, SL percentage choose karo — instantly nuksaan ka amount PKR mein nikalega. OCO risk:reward calculator bhi built-in.</p>
+        <span class="fbc-tag"><i data-lucide="shield"></i> Risk Tools</span>
+      </div>
+      <div class="fbc">
+        <div class="fbc-ico"><i data-lucide="save"></i></div>
+        <h3>Progress Hamesha Save</h3>
+        <p>Koi account nahi, koi sign-up nahi — aapka progress browser mein save hota hai. Kal se jahan chhoдa wahan se shuru karo.</p>
+        <span class="fbc-tag"><i data-lucide="lock"></i> 100% Private</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="sec sec--white">
+  <div class="sec-inner">
+    <div class="sec-hdr sr">
+      <span class="eyebrow">Simple Raasta</span>
+      <h2 class="sec-h2">4 steps mein trader bano.</h2>
+      <p class="sec-p">Complicated tutorials nahi — seedha seekho, practice karo, aur market mein utaro.</p>
+    </div>
+    <div class="how-grid sr">
+      <div class="how-step">
+        <div class="how-num"><i data-lucide="book-open"></i></div>
+        <h4>Patterns Seekho</h4>
+        <p>ChartAtlas mein 33 patterns — animated demo dekho, Urdu mein samjho, quiz do.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num"><i data-lucide="calendar-days"></i></div>
+        <h4>30 Din Course</h4>
+        <p>TradeSeekho mein har din ek lesson — zero se Binance master tak structured plan.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num"><i data-lucide="bar-chart-2"></i></div>
+        <h4>Live Practice</h4>
+        <p>Built-in charts par practice karo — support/resistance dhundho, RSI dekho, patterns identify karo.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num"><i data-lucide="trending-up"></i></div>
+        <h4>Real Trading</h4>
+        <p>$10–$20 se Binance Spot par shuru karo. Journal rakho. Discipline ke saath grow karo.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:52px;" class="sr d2">
+      <a href="tradeseekho.html" class="btn btn-green"><i data-lucide="play"></i> Aaj Se Shuru Karo — Free</a>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec sec--light">
+  <div class="sec-inner">
+    <div class="sec-hdr sr">
+      <span class="eyebrow">Student Success Stories</span>
+      <h2 class="sec-h2">Unhon ne seekha.<br/>Aap bhi seekh sakte hain.</h2>
+      <p class="sec-p">Pakistan bhar ke students ne in tools se trading seekhi — aur ab consistently profit kar rahe hain.</p>
+    </div>
+    <div class="trust-row sr">
+      <div class="trust-chip"><i data-lucide="graduation-cap"></i> Students</div>
+      <div class="trust-chip"><i data-lucide="briefcase"></i> Fresh Graduates</div>
+      <div class="trust-chip"><i data-lucide="smartphone"></i> Freelancers</div>
+      <div class="trust-chip"><i data-lucide="users"></i> Job Seekers</div>
+      <div class="trust-chip"><i data-lucide="home"></i> Ghar Se Seekhne Wale</div>
+    </div>
+    <div class="testi-grid sr">
+      <div class="tc-t">
+        <div class="tc-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="tc-text">"ChartAtlas ne meri trading bilkul badal di. Pehle patterns YouTube par English mein dekhta tha — kuch samajh nahi aata tha. Yahan Urdu mein animated demo dekh ke pehli baar sach mein samjha!"</p>
+        <div class="tc-auth">
+          <div class="tc-av" style="background:linear-gradient(135deg,#16a34a,#0071e3);">A</div>
+          <div><div class="tc-name">Ahmad Raza</div><div class="tc-role">CS Student, Lahore</div></div>
+        </div>
+      </div>
+      <div class="tc-t">
+        <div class="tc-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="tc-text">"TradeSeekho ka 30 din ka course complete kiya — Hafte 3 mein pehli real trade ki BTC/USDT spot mein. Stop-loss set kiya, OCO lagayi. Sab kuch course mein seekha tha — bilkul exactly kaam kiya!"</p>
+        <div class="tc-auth">
+          <div class="tc-av" style="background:linear-gradient(135deg,#7c3aed,#ec4899);">S</div>
+          <div><div class="tc-name">Sara Malik</div><div class="tc-role">BBA Graduate, Karachi</div></div>
+        </div>
+      </div>
+      <div class="tc-t">
+        <div class="tc-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="tc-text">"Pehle YouTube par paid courses dekhta tha — 5000 rupay mein bhi itna clear nahi tha. Yeh free tools dono mila ke pehle 6 mahine ki sab se best education hai. Live chart practice feature amazing hai!"</p>
+        <div class="tc-auth">
+          <div class="tc-av" style="background:linear-gradient(135deg,#f59e0b,#16a34a);">U</div>
+          <div><div class="tc-name">Usman Khan</div><div class="tc-role">Engineer, Islamabad</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- DONATE -->
+<section id="donate" class="donate-sec">
+  <div class="donate-glow"></div>
+  <div class="donate-inner">
+    <div class="donate-badge"><i data-lucide="heart"></i> Students Ki Madad Karo</div>
+    <h2 class="donate-h">Aur Tools Banane<br/>Mein Hamaari Madad Karo.</h2>
+    <p class="donate-sub">Yeh dono tools 100% free hain — koi ads nahi, koi subscription nahi, koi hidden fees nahi. Agar in se faida hua toh hamaari madad karo taake hum Pakistan ke aur students ke liye aur tools bana sakein.</p>
+
+    <div class="donate-progress sr">
+      <div class="dp-label"><span>Goal: Server aur AI costs cover karna</span><span>38% reached</span></div>
+      <div class="dp-bar-w"><div class="dp-bar"></div></div>
+      <div class="dp-raised">PKR 38,000 raised of PKR 100,000 goal · 52 supporters</div>
+    </div>
+
+    <div class="donate-cards sr">
+      <div class="dc" onclick="selDonate(this)">
+        <div class="dc-ico"><i data-lucide="coffee"></i></div>
+        <div class="dc-amt">PKR 100</div>
+        <div class="dc-label">Chai pilao</div>
+        <div class="dc-uses">
+          <div class="dc-use"><i data-lucide="check"></i> 1 din server chalata hai</div>
+          <div class="dc-use"><i data-lucide="check"></i> Supporters list mein naam</div>
+        </div>
+      </div>
+      <div class="dc active" onclick="selDonate(this)">
+        <div class="dc-ico"><i data-lucide="star"></i></div>
+        <div class="dc-amt">PKR 500</div>
+        <div class="dc-label">Feature Support</div>
+        <div class="dc-uses">
+          <div class="dc-use"><i data-lucide="check"></i> Naya pattern fund karo</div>
+          <div class="dc-use"><i data-lucide="check"></i> Priority feature request</div>
+          <div class="dc-use"><i data-lucide="check"></i> Special supporter badge</div>
+        </div>
+      </div>
+      <div class="dc" onclick="selDonate(this)">
+        <div class="dc-ico"><i data-lucide="rocket"></i></div>
+        <div class="dc-amt">PKR 1000+</div>
+        <div class="dc-label">Champion</div>
+        <div class="dc-uses">
+          <div class="dc-use"><i data-lucide="check"></i> Poora naya free tool fund</div>
+          <div class="dc-use"><i data-lucide="check"></i> About page par naam hamesha</div>
+          <div class="dc-use"><i data-lucide="check"></i> Direct feedback channel</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:36px;" class="sr d1">
+      <div style="font-size:16px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:16px;display:flex;align-items:center;gap:8px;justify-content:center;"><i data-lucide="hammer" style="width:18px;height:18px;color:#4ade80;"></i> Aapki donation se kya banega:</div>
+      <div class="tools-coming">
+        <div class="tg-item"><div class="tg-ico"><i data-lucide="file-text"></i></div><div class="tg-name">Cover Letter Generator</div><div class="tg-desc">AI se har job ke liye alag cover letter</div></div>
+        <div class="tg-item"><div class="tg-ico"><i data-lucide="banknote"></i></div><div class="tg-name">Salary Calculator</div><div class="tg-desc">Pakistan job market ka salary data</div></div>
+        <div class="tg-item"><div class="tg-ico"><i data-lucide="globe"></i></div><div class="tg-name">Portfolio Builder</div><div class="tg-desc">Free personal website generator</div></div>
+        <div class="tg-item"><div class="tg-ico"><i data-lucide="message-circle"></i></div><div class="tg-name">Interview Prep</div><div class="tg-desc">Common questions with model answers</div></div>
+        <div class="tg-item"><div class="tg-ico"><i data-lucide="book-open"></i></div><div class="tg-name">Advanced Trading Course</div><div class="tg-desc">Futures, options ka proper course</div></div>
+        <div class="tg-item"><div class="tg-ico"><i data-lucide="cpu"></i></div><div class="tg-name">AI Trade Analyzer</div><div class="tg-desc">Chart upload karo, AI signal dega</div></div>
+      </div>
+    </div>
+
+    <div class="donate-btns sr d2">
+      <a href="https://easypaisa.com.pk" target="_blank" rel="noopener" class="btn btn-green">
+        <i data-lucide="smartphone"></i> Easypaisa Se Donate
+      </a>
+      <a href="https://jazzcash.com.pk" target="_blank" rel="noopener" class="btn btn-orange">
+        <i data-lucide="credit-card"></i> JazzCash Se Donate
+      </a>
+      <a href="https://paypal.com" target="_blank" rel="noopener" class="btn btn-ow">
+        <i data-lucide="globe"></i> PayPal Se Donate
+      </a>
+    </div>
+    <div class="donate-note sr d3">
+      <i data-lucide="shield-check"></i>
+      Har rupaya directly development mein jaata hai. Koi middleman nahi. Koi overhead nahi.
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec sr">
+  <div style="max-width:900px;margin:0 auto;">
+    <h2>Trading seekhna<br/>aaj se shuru karo.</h2>
+    <p>Do powerful tools — charts, patterns, calculators, live practice. Sab free. Sab Urdu mein.</p>
+    <div class="cta-btns">
+      <a href="tradeseekho.html" class="btn btn-green" style="font-size:18px;padding:16px 34px;">
+        <i data-lucide="zap"></i> 30-Din Course — Free
+      </a>
+      <a href="chartatlas.html" class="btn btn-ow" style="font-size:16px;padding:15px 26px;">
+        <i data-lucide="book-open"></i> Patterns Encyclopedia
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand"><i data-lucide="trending-up"></i> TradeSeekho</div>
+        <div class="foot-tagline">Free trading education for Pakistani students. No ads, no sign-up, no cost — hamesha.</div>
+      </div>
+      <div class="foot-col">
+        <h5>Tools</h5>
+        <a href="tradeseekho.html"><i data-lucide="zap"></i> 30-Din Course</a>
+        <a href="chartatlas.html"><i data-lucide="book-open"></i> ChartAtlas Patterns</a>
+        <a href="#features"><i data-lucide="star"></i> Features</a>
+        <a href="#how"><i data-lucide="list-ordered"></i> How it Works</a>
+      </div>
+      <div class="foot-col">
+        <h5>Aur Tools</h5>
+        <a href="index.html"><i data-lucide="layout-template"></i> CV Generator</a>
+        <a href="roadmap.html"><i data-lucide="map"></i> Roadmap Generator</a>
+        <a href="#donate"><i data-lucide="file-text"></i> Cover Letter (Soon)</a>
+        <a href="#donate"><i data-lucide="globe"></i> Portfolio (Soon)</a>
+      </div>
+      <div class="foot-col">
+        <h5>Support</h5>
+        <a href="#donate"><i data-lucide="heart"></i> Donate</a>
+        <a href="#reviews"><i data-lucide="message-square"></i> Reviews</a>
+        <a href="#donate"><i data-lucide="coffee"></i> Buy us Chai</a>
+      </div>
+    </div>
+    <div class="foot-risk">
+      <strong>Risk Disclaimer:</strong> Yeh website sirf educational purposes ke liye hai. Hum koi financial advice nahi dete. Trading mein nuksaan ka risk hota hai — sirf woh paisa lagao jo aap khone ki saamarthya rakhte hain. Past performance future results ki guarantee nahi. Futures aur Margin trading beginners ke liye extremely risky hai.
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2025 TradeSeekho. Free for Pakistani students, forever.</span>
+      <div class="foot-made">Made with <i data-lucide="heart"></i> for Pakistani Students</div>
+    </div>
+  </div>
+</footer>
 
 <script>
-// ═══════════════════════════════════════
-// STATE — persisted in localStorage
-// ═══════════════════════════════════════
-const LS_KEY = 'ts_v3';
-function loadState() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }
-  catch { return {}; }
-}
-function saveState() {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(ST)); }
-  catch {}
-}
-let ST = loadState();
-if (!ST.completed) ST.completed = [];
-if (!ST.xp)        ST.xp = 0;
-if (!ST.streak)    ST.streak = 0;
-if (!ST.day)       ST.day = 1;
-if (!ST.scores)    ST.scores = {};
-if (!ST.tasks)     ST.tasks = {};
+// ── LOADER ──
+(function(){
+  const b=document.getElementById('lb'),p=document.getElementById('lp'),l=document.getElementById('loader');
+  let n=0;const iv=setInterval(()=>{n+=Math.random()*18+5;if(n>=100){n=100;clearInterval(iv);setTimeout(()=>l.classList.add('hide'),220);}b.style.width=n+'%';p.textContent=Math.floor(n)+'%';},80);
+})();
 
-// ═══════════════════════════════════════
-// COURSE DATA
-// ═══════════════════════════════════════
-const WEEKS = [
-  { days: [
-    { n:1,  title:'Trading Kya Hai?',      sub:'Concepts zero se',         icon:'package' },
-    { n:2,  title:'Candlestick Basics',     sub:'Candle ki kahani',         icon:'bar-chart' },
-    { n:3,  title:'Hari vs Laal Candle',    sub:'Bullish vs Bearish',       icon:'trending-up' },
-    { n:4,  title:'Timeframes',             sub:'1M se 1D tak',             icon:'clock' },
-    { n:5,  title:'Binance Setup',          sub:'Account, KYC, P2P',        icon:'settings' },
-    { n:6,  title:'Trading Pairs',          sub:'BTC/USDT kya hai',         icon:'refresh-cw' },
-    { n:7,  title:'Hafte 1 Test',           sub:'Review + Quiz',            icon:'check-circle', test:true }
-  ]},
-  { days: [
-    { n:8,  title:'Support & Resistance',   sub:'Price ke levels',          icon:'layers' },
-    { n:9,  title:'Trend Kya Hai?',         sub:'Up/Down/Sideways',         icon:'activity' },
-    { n:10, title:'Volume Padhna',          sub:'Move confirm karo',        icon:'volume-2' },
-    { n:11, title:'Doji & Hammer',          sub:'Key patterns',             icon:'minus-square' },
-    { n:12, title:'Engulfing Pattern',      sub:'Strong reversal',          icon:'maximize-2' },
-    { n:13, title:'RSI Indicator',          sub:'30 vs 70 rule',            icon:'sliders' },
-    { n:14, title:'Hafte 2 Test',           sub:'Chart quiz',               icon:'check-circle', test:true }
-  ]},
-  { days: [
-    { n:15, title:'Moving Average',         sub:'Golden Cross',             icon:'git-merge' },
-    { n:16, title:'MACD Basics',            sub:'Signal lines',             icon:'radio' },
-    { n:17, title:'Pehli Trade Karna',      sub:'Market order step-by-step',icon:'shopping-cart' },
-    { n:18, title:'Stop-Loss',              sub:'Nuksaan rokna',            icon:'shield' },
-    { n:19, title:'Take-Profit & OCO',      sub:'Faida lock karo',          icon:'target' },
-    { n:20, title:'Risk Management',        sub:'1% rule',                  icon:'percent' },
-    { n:21, title:'Hafte 3 Test',           sub:'Live practice quiz',       icon:'check-circle', test:true }
-  ]},
-  { days: [
-    { n:22, title:'Trading Psychology',     sub:'FOMO vs Discipline',       icon:'brain' },
-    { n:23, title:'Trading Journal',        sub:'Track every trade',        icon:'book' },
-    { n:24, title:'Common Mistakes',        sub:'Galtiyon se bachna',       icon:'alert-triangle' },
-    { n:25, title:'Bollinger Bands',        sub:'Volatility tool',          icon:'maximize' },
-    { n:26, title:'Trade Setup System',     sub:'3-signal method',          icon:'crosshair' },
-    { n:27, title:'Altcoins Guide',         sub:'BTC ke elawa',             icon:'coins' },
-    { n:28, title:'Position Sizing',        sub:'Kitna lagaen',             icon:'calculator' },
-    { n:29, title:'Final Review',           sub:'Sab ek baar',              icon:'refresh-ccw' },
-    { n:30, title:'🏆 Graduation Day',      sub:'Final Test',               icon:'award', test:true }
-  ]}
-];
-
-// ═══════════════════════════════════════
-// LESSON CONTENT
-// ═══════════════════════════════════════
-function lessonHTML(n) {
-  const mp = {
-1: `
-<div class="lesson-body fade-up">
-<h2>Trading Ka Matlab — Ek Line Mein</h2>
-<p><strong style="color:var(--foreground)">Sasta khareedna, mehnga bechna.</strong> Yahi trading hai — sabzi mandi se le kar Bitcoin tak. Binance par hum crypto ke saath yahi karte hain.</p>
-<div class="alert alert-info"><i data-lucide="lightbulb" class="alert-icon" style="width:15px;height:15px"></i><div class="alert-body"><strong>Simple Misaal</strong><span>BTC kharida $80,000 mein. Price $84,000 ho gayi. Bech diya. Faida $4,000 ✓</span></div></div>
-<h2>Teeno Types — Sirf Ek Seekhna Hai</h2>
-<div class="stat-grid stat-grid-3">
-  <div class="stat-box" style="border-top:3px solid var(--success)"><div class="sv" style="color:var(--success)">Spot</div><div class="sl">Apna paisa<br>Safest<br><strong>← Yahi Karo</strong></div></div>
-  <div class="stat-box" style="border-top:3px solid var(--warning)"><div class="sv" style="color:var(--warning)">Margin</div><div class="sl">Udhaar lekar<br>Khatarnak<br>6 maah baad</div></div>
-  <div class="stat-box" style="border-top:3px solid var(--danger)"><div class="sv" style="color:var(--danger)">Futures</div><div class="sl">Contracts<br>Bahut khatarnak<br>1 saal baad</div></div>
-</div>
-<div class="alert alert-danger"><i data-lucide="alert-octagon" class="alert-icon" style="width:15px;height:15px"></i><div class="alert-body"><strong>Rule #1</strong><span>Futures aur Margin bilkul nahi — jab tak 6–12 mahine ka tajurba na ho. 80% beginners wahan sab kuch kho dete hain.</span></div></div>
-<h2>Spot Mein Paisa Kaise Banta Hai?</h2>
-<div class="chart-box"><div class="chart-box-hdr"><div class="live-dot"></div><span class="ch-title">BTC/USDT — Simple Buy & Sell Example</span></div><canvas id="cv1" height="180"></canvas></div>
-<h2>Kab Khareedna — Kab Bechna?</h2>
-<table class="tbl"><tr><th>Signal</th><th>Matlab</th><th>Action</th></tr>
-<tr><td>Support se bounce</td><td>Buyers strong hain</td><td><span class="badge badge-success">Buy</span></td></tr>
-<tr><td>Uptrend chal raha hai</td><td>Momentum positive</td><td><span class="badge badge-info">Hold</span></td></tr>
-<tr><td>Target level aayi price</td><td>Faida lock karo</td><td><span class="badge badge-warning">Sell</span></td></tr>
-<tr><td>Stop-loss hit hua</td><td>Plan tha — theek hai</td><td><span class="badge badge-danger">Exit</span></td></tr></table>
-</div>`,
-
-2: `
-<div class="lesson-body fade-up">
-<h2>Candle — Char Cheezein Ek Nazar Mein</h2>
-<div class="stat-grid stat-grid-4">
-  <div class="stat-box"><div class="sv" style="color:var(--warning);font-size:.95rem">OPEN</div><div class="sl">Period ki shuruat</div></div>
-  <div class="stat-box"><div class="sv" style="color:var(--info);font-size:.95rem">CLOSE</div><div class="sl">Period ka khatam</div></div>
-  <div class="stat-box"><div class="sv" style="color:var(--success);font-size:.95rem">HIGH</div><div class="sl">Sabse upar</div></div>
-  <div class="stat-box"><div class="sv" style="color:var(--danger);font-size:.95rem">LOW</div><div class="sl">Sabse neeche</div></div>
-</div>
-<h2>Ek Candle Ka Anatomy</h2>
-<div class="chart-box"><div class="chart-box-hdr"><i data-lucide="mouse-pointer-2" style="width:13px;height:13px"></i><span class="ch-title">Candle parts — dekhو aur samjho</span></div>
-<div class="anatomy-wrap" id="anatomy-area"></div></div>
-<h2>Wick Kya Batata Hai?</h2>
-<div class="stat-grid stat-grid-2">
-  <div class="alert alert-success" style="margin:0"><i data-lucide="arrow-up" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Lower Wick (Neeche)</strong><span>Price neeche gayi lekin buyers ne wapas upar khincha — bullish rejection!</span></div></div>
-  <div class="alert alert-danger" style="margin:0"><i data-lucide="arrow-down" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Upper Wick (Upar)</strong><span>Price upar gayi lekin sellers ne wapas neeche dha diya — bearish rejection!</span></div></div>
-</div>
-<div class="alert alert-warning" style="margin-top:.75rem"><i data-lucide="zap" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Lamba Wick = Important Signal</strong><span>Jis level par bahut lamba wick ho — wahan strong buyers ya sellers hain. Yeh support/resistance confirm karta hai.</span></div></div>
-<h2>Body Size = Momentum</h2>
-<div class="chart-box"><div class="chart-box-hdr"><span class="ch-title">Different body sizes ka matlab</span></div><canvas id="cv2" height="150"></canvas></div>
-</div>`,
-
-3: `
-<div class="lesson-body fade-up">
-<h2>Do Rang — Do Kahaniyan</h2>
-<div class="stat-grid stat-grid-2">
-  <div class="stat-box" style="border:2px solid var(--success-border);background:var(--success-bg)"><div class="sv" style="color:var(--success);font-size:1.3rem">HARI ↑</div><div class="sl" style="margin-top:.5rem">Close &gt; Open<br>Price barhi<br>Buyers jeet gaye<br><strong style="color:var(--success)">= Bullish</strong></div></div>
-  <div class="stat-box" style="border:2px solid var(--danger-border);background:var(--danger-bg)"><div class="sv" style="color:var(--danger);font-size:1.3rem">LAAL ↓</div><div class="sl" style="margin-top:.5rem">Close &lt; Open<br>Price giri<br>Sellers jeet gaye<br><strong style="color:var(--danger)">= Bearish</strong></div></div>
-</div>
-<div class="chart-box"><div class="chart-box-hdr"><div class="live-dot"></div><span class="ch-title">Live Candles — Har 2 second mein update</span></div><canvas id="cv3" height="200"></canvas></div>
-<h2>Uptrend vs Downtrend</h2>
-<table class="tbl"><tr><th>Type</th><th>Kaisa Lagta Hai</th><th>Action</th></tr>
-<tr><td><span class="badge badge-success">Uptrend</span></td><td>Zyada hari candles — price badhti jaa rahi</td><td>Buy consider karo</td></tr>
-<tr><td><span class="badge badge-danger">Downtrend</span></td><td>Zyada laal candles — price girti jaa rahi</td><td>Wait karo — mat khareedо</td></tr>
-<tr><td><span class="badge badge-secondary">Sideways</span></td><td>Mix — koi clear direction nahi</td><td>Range trading ya avoid</td></tr></table>
-<div class="alert alert-success"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Golden Rule</strong><span>Hamesha trend ke SAATH jao. Uptrend mein khareedо. Downtrend mein wait karo ya short sochو (baad mein).</span></div></div>
-<div class="chart-box"><div class="chart-box-hdr"><span class="ch-title">Trend Identify Karo</span><button class="btn btn-outline btn-sm" onclick="showTrendLines()"><i data-lucide="eye" style="width:12px;height:12px"></i> Trend Dikhaao</button></div><canvas id="cv3b" height="180"></canvas></div>
-</div>`,
-
-4: `
-<div class="lesson-body fade-up">
-<h2>Timeframe = Ek Candle Kitne Waqt Ki?</h2>
-<p>Agar aap 1H (1 hour) choose karo — har candle ek ghante ka data dikhayegi. Simple!</p>
-<div class="chart-box"><div class="chart-box-hdr"><span class="ch-title">Same price — alag timeframes par kaisa dikhta hai</span></div><canvas id="cv4" height="190"></canvas></div>
-<table class="tbl"><tr><th>Timeframe</th><th>1 Candle</th><th>Kaun Use Kare</th><th>Stress</th><th>Best?</th></tr>
-<tr><td style="font-family:'Geist Mono',monospace">1M/5M</td><td>1–5 min</td><td>Pro scalpers</td><td style="color:var(--danger)">Extreme</td><td><span class="badge badge-danger">Nahi</span></td></tr>
-<tr><td style="font-family:'Geist Mono',monospace">15M</td><td>15 min</td><td>Active traders</td><td style="color:var(--warning)">High</td><td><span class="badge badge-warning">Maybe</span></td></tr>
-<tr><td style="font-family:'Geist Mono',monospace;font-weight:700">1H</td><td>1 Ghanta</td><td><strong>Beginners</strong></td><td style="color:var(--success)">Low</td><td><span class="badge badge-success">✓ Best</span></td></tr>
-<tr><td style="font-family:'Geist Mono',monospace">4H</td><td>4 Ghante</td><td>Relaxed traders</td><td style="color:var(--success)">Very Low</td><td><span class="badge badge-info">Acha</span></td></tr>
-<tr><td style="font-family:'Geist Mono',monospace">1D</td><td>1 Din</td><td>Long term</td><td style="color:var(--success)">Minimal</td><td><span class="badge badge-secondary">Long Term</span></td></tr></table>
-<div class="alert alert-success"><i data-lucide="star" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>1H se shuru karo</strong><span>Na zyada fast ke confusion ho, na zyada slow ke bor ho. Perfect balance for beginners.</span></div></div>
-<h2>Multi-Timeframe — Pro Trick</h2>
-<div class="stat-grid stat-grid-3">
-  <div class="stat-box" style="border-top:3px solid var(--info)"><div class="sv" style="color:var(--info)">4H</div><div class="sl">Badi picture<br>Overall trend kya?</div></div>
-  <div class="stat-box" style="border-top:3px solid var(--success)"><div class="sv" style="color:var(--success)">1H</div><div class="sl">Entry dhundo<br>Kab khareedna?</div></div>
-  <div class="stat-box" style="border-top:3px solid var(--warning)"><div class="sv" style="color:var(--warning)">15M</div><div class="sl">Perfect moment<br>Exact entry confirm</div></div>
-</div>
-</div>`,
-
-5: `
-<div class="lesson-body fade-up">
-<h2>Binance — Pakistan Ka Best Option</h2>
-<ul><li>Duniya ka #1 crypto exchange</li><li>Pakistan mein Easypaisa + JazzCash support karta hai</li><li>Mobile app excellent hai</li><li>300+ coins available</li><li>P2P se direct PKR se USDT</li></ul>
-<div class="alert alert-warning"><i data-lucide="alert-triangle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>KYC Zaroor Karo</strong><span>Bina KYC ke P2P nahi chalega. CNIC front + back + selfie. 30 min – 24 ghante mein approve.</span></div></div>
-<h2>P2P — PKR se USDT Khareedna</h2>
-<p>P2P matlab directly kisi Pakistani se USDT khareedna. Binance escrow (guarantee) deta hai.</p>
-<div class="card">
-${['Buy Crypto → P2P Trading kholو','USDT select karo → Buy tab','Payment filter: Easypaisa / JazzCash / Bank','Seller chunو: 95%+ completion, 100+ trades','PKR amount daal ke Buy dabao','Seller ka account nazar aayega screen par','Apni app se exact amount bhejo','Binance mein wapas aa ke "Transferred" dabao','Screenshot upload karo','USDT aapki wallet mein aa jaayega ✓'].map((s,i)=>`<div style="display:flex;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--border)"><div style="width:22px;height:22px;background:var(--primary);color:var(--primary-foreground);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;font-family:'Geist Mono',monospace">${i+1}</div><div style="font-size:.85rem;color:var(--muted-foreground)">${s}</div></div>`).join('')}
-</div>
-<div class="alert alert-danger" style="margin-top:.75rem"><i data-lucide="shield-alert" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>P2P Safety Rules</strong><span>"Transferred" sirf tab dabao jab actually paisa bheja ho · Sirf Binance chat mein raho · Exact amount bhejo · Seller cancel kare to Appeal karo</span></div></div>
-</div>`,
-
-6: `
-<div class="lesson-body fade-up">
-<h2>BTC/USDT Ka Matlab</h2>
-<div class="stat-grid stat-grid-2">
-  <div class="stat-box" style="border-top:3px solid var(--info)"><div class="sv" style="color:var(--info)">BTC</div><div class="sl">Base Currency<br><strong>Jo khareed rahe ho</strong><br>Bitcoin</div></div>
-  <div class="stat-box" style="border-top:3px solid var(--success)"><div class="sv" style="color:var(--success)">USDT</div><div class="sl">Quote Currency<br><strong>Jo de rahe ho</strong><br>Digital Dollar</div></div>
-</div>
-<div class="alert alert-info"><i data-lucide="info" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Simple</strong><span>BTC/USDT = "Main apne USDT deke Bitcoin khareed raha hoon"</span></div></div>
-<h2>Beginner Pairs</h2>
-<table class="tbl"><tr><th>Pair</th><th>Risk</th><th>Kyun?</th></tr>
-<tr><td style="font-family:'Geist Mono',monospace;font-weight:600">BTC/USDT</td><td><span class="badge badge-success">Low</span></td><td>Sabse stable, liquid, asaan</td></tr>
-<tr><td style="font-family:'Geist Mono',monospace;font-weight:600">ETH/USDT</td><td><span class="badge badge-success">Low-Mid</span></td><td>Popular, good volume</td></tr>
-<tr><td style="font-family:'Geist Mono',monospace;font-weight:600">BNB/USDT</td><td><span class="badge badge-warning">Mid</span></td><td>Fee discount bhi milti</td></tr>
-<tr><td style="font-family:'Geist Mono',monospace">Unknown Coins</td><td><span class="badge badge-danger">Very High</span></td><td>Pehle 6 mahine avoid karo</td></tr></table>
-<div class="alert alert-danger"><i data-lucide="x-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Unknown Altcoins Se Bachو</strong><span>Koi "10x ho jaayega" kahe — mat suno. Pehle BTC/ETH seekho. Stable hain, samajhna asaan.</span></div></div>
-<h2>USDT Kya Hai?</h2>
-<p>USDT = hamesha $1 ke barabar. Yeh aapka "paisa" hai Binance par. PKR → USDT → koi bhi coin.</p>
-<div class="chart-box"><div class="chart-box-hdr"><div class="live-dot"></div><span class="ch-title">BTC/USDT Live Chart</span></div><canvas id="cv6" height="170"></canvas></div>
-</div>`,
-
-7: `
-<div class="lesson-body fade-up">
-<div class="celebration"><h2>🎯 Hafte 1 Complete!</h2><p style="color:var(--muted-foreground)">Mubarak ho! Bunyad tayaar ho gayi. Ab test do aur Week 2 unlock karo.</p></div>
-<div class="stat-grid stat-grid-2">
-  <div class="alert alert-success" style="margin:0"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Day 1–2</strong><span>Trading types, Candlestick anatomy</span></div></div>
-  <div class="alert alert-info" style="margin:0"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Day 3–4</strong><span>Hari/Laal, Uptrend/Downtrend, Timeframes</span></div></div>
-  <div class="alert alert-warning" style="margin:0"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Day 5–6</strong><span>Binance, P2P Pakistan, Trading Pairs</span></div></div>
-</div>
-</div>`,
-
-8: `
-<div class="lesson-body fade-up">
-<h2>Support — Price Ka "Zameen"</h2>
-<p>Support woh price hai jahan se price <strong style="color:var(--foreground)">baar baar bounce</strong> hokar upar aayi. Jaise zameen — girti hai, uchhalti hai.</p>
-<div class="chart-box"><div class="chart-box-hdr"><span class="ch-title">Support Level</span><button class="btn btn-outline btn-sm" onclick="drawSupportDemo()"><i data-lucide="eye" style="width:12px;height:12px"></i> Show</button></div><canvas id="cv8" height="190"></canvas></div>
-<div class="alert alert-success"><i data-lucide="arrow-up-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Support Use Karna</strong><span>Price support ke paas aaye + RSI low + green candle confirm = kharidne ka mauka. Stop-loss support ke 1% neeche.</span></div></div>
-<h2>Resistance — Price Ki "Chhat"</h2>
-<p>Resistance woh price hai jahan se price <strong style="color:var(--foreground)">baar baar ruk</strong> kar neeche aayi. Jaise chhat — wahan jaati hai aur gir jaati hai.</p>
-<div class="chart-box"><div class="chart-box-hdr"><span class="ch-title">Resistance Level</span><button class="btn btn-outline btn-sm" onclick="drawResistanceDemo()"><i data-lucide="eye" style="width:12px;height:12px"></i> Show</button></div><canvas id="cv8b" height="190"></canvas></div>
-<div class="alert alert-warning"><i data-lucide="info" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Level Jitna Test Hua — Utna Strong</strong><span>3–4 baar touch = very strong level. Zyada tests = zyada trustworthy signal.</span></div></div>
-</div>`,
-
-13: `
-<div class="lesson-body fade-up">
-<h2>RSI — Price Ka Thakaan Meter</h2>
-<p>RSI 0 se 100 ke beech ek number hai. Batata hai ke price <em>kitni tezi</em> se chal rahi hai — "overbought" ya "oversold" hai?</p>
-<div class="stat-grid stat-grid-3">
-  <div class="stat-box" style="border-top:3px solid var(--danger)"><div class="sv" style="color:var(--danger)">0–30</div><div class="sl">Oversold<br><strong>Buy signal</strong></div></div>
-  <div class="stat-box" style="border-top:3px solid var(--warning)"><div class="sv" style="color:var(--warning)">30–70</div><div class="sl">Neutral<br>Wait karo</div></div>
-  <div class="stat-box" style="border-top:3px solid var(--success)"><div class="sv" style="color:var(--success)">70–100</div><div class="sl">Overbought<br><strong>Sell signal</strong></div></div>
-</div>
-<h2>Interactive RSI Simulator</h2>
-<div class="card">
-  <label style="font-size:.82rem;color:var(--muted-foreground)">RSI Value: <strong id="rsi-val" style="font-family:'Geist Mono',monospace;font-size:1.1rem">50</strong></label>
-  <input type="range" min="1" max="99" value="50" style="width:100%;margin:.6rem 0;accent-color:var(--primary)" oninput="updateRSISim(this.value)">
-  <div id="rsi-sim-alert" class="alert alert-info"><i data-lucide="info" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>RSI 50 — Neutral</strong><span>Koi clear signal nahi. Trend confirm karo pehle.</span></div></div>
-</div>
-<div class="chart-box"><div class="chart-box-hdr"><span class="ch-title">RSI Chart — Price ke saath</span></div><canvas id="cv13" height="200"></canvas></div>
-<div class="alert alert-warning"><i data-lucide="alert-triangle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>RSI Akela Kaafi Nahi</strong><span>RSI ko support/resistance aur trend ke saath milao. Sirf RSI 30 par buy karna downtrend mein risky hai.</span></div></div>
-<h2>Binance Par RSI Lagaana</h2>
-<ul><li>Spot chart kholو → neeche Indicators button</li><li>"RSI" search karo → add karo</li><li>Default 14 period theek hai — change mat karo</li><li>Chart ke neeche ek line aa jaayegi</li></ul>
-</div>`,
-
-18: `
-<div class="lesson-body fade-up">
-<h2>Stop-Loss — Automatic Safety Net</h2>
-<p>Stop-Loss ek <strong style="color:var(--foreground)">automatic sell order</strong> hai. Price aapke khilaf gayi toh Binance khud sell kar deta hai — screen dekhne ki zaroorat nahi!</p>
-<div class="alert alert-info"><i data-lucide="lightbulb" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Misaal</strong><span>BTC $80,000 par kharida. Stop-loss $77,600 (3% neeche). Price $77,600 gayi → Binance sells. Max nuksaan: $2,400.</span></div></div>
-<div class="chart-box"><div class="chart-box-hdr"><span class="ch-title">Stop-Loss Visual</span></div><canvas id="cv18" height="220"></canvas></div>
-<h2>Stop-Loss Calculator</h2>
-<div class="card">
-  <div class="calc-grid">
-    <div class="calc-field"><label>Entry Price ($)</label><input type="number" id="sl-e" value="80000" oninput="calcSL()"></div>
-    <div class="calc-field"><label>Stop-Loss: <span id="sl-pct-lbl" style="font-family:'Geist Mono',monospace">3%</span></label><input type="range" min="1" max="10" value="3" id="sl-pct" oninput="calcSL()"></div>
-    <div class="calc-field"><label>Trade Amount ($)</label><input type="number" id="sl-amt" value="100" oninput="calcSL()"></div>
-  </div>
-  <div class="result-grid" id="sl-res">
-    <div class="stat-box" style="border-top:3px solid var(--danger)"><div class="sv" style="color:var(--danger)" id="sl-level">$77,600</div><div class="sl">Stop-Loss Level</div></div>
-    <div class="stat-box"><div class="sv" style="color:var(--danger)" id="sl-loss">-$3.00</div><div class="sl">Max Nuksaan ($)</div></div>
-    <div class="stat-box"><div class="sv" style="color:var(--warning)" id="sl-pkr">~840 PKR</div><div class="sl">PKR Mein</div></div>
-  </div>
-</div>
-<div class="alert alert-danger"><i data-lucide="alert-octagon" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Sabse Buri Aadat</strong><span>Stop-loss hit hone wala ho — aur use aur neeche kar do. "Wapas aayega" soch ke. Kabhi mat karo. Yahi sab se zyada nuksaan karta hai.</span></div></div>
-</div>`,
-
-19: `
-<div class="lesson-body fade-up">
-<h2>OCO = One Cancels Other</h2>
-<p><strong style="color:var(--foreground)">Take-Profit (upar) + Stop-Loss (neeche)</strong> ek saath. Jo pehle hit ho — doosra automatically cancel. Ek baar lagao, phone rakh do!</p>
-<div class="chart-box"><div class="chart-box-hdr"><span class="ch-title">OCO Order Visual — Entry, TP, SL</span></div><canvas id="cv19" height="240"></canvas></div>
-<h2>OCO Lagane Ke Steps</h2>
-<div class="card">
-${['Spot page → Sell tab kholو','Order type: OCO select karo','Price field: Take-Profit level (+5% ya +6%)','Stop field: Stop-Loss trigger (-3%)','Limit field: Stop se 0.5% aur neeche (-3.5%)','Quantity: poori amount daalo','Sell BTC → Done!'].map((s,i)=>`<div style="display:flex;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--border)"><div style="width:20px;height:20px;background:var(--primary);color:var(--primary-foreground);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;font-family:'Geist Mono',monospace;flex-shrink:0">${i+1}</div><div style="font-size:.84rem;color:var(--muted-foreground)">${s}</div></div>`).join('')}
-</div>
-<h2>Risk:Reward Calculator</h2>
-<div class="card">
-  <div class="calc-grid">
-    <div class="calc-field"><label>Entry ($)</label><input type="number" id="oco-e" value="80000" oninput="calcOCO()"></div>
-    <div class="calc-field"><label>Stop-Loss %</label><input type="number" id="oco-sl" value="3" oninput="calcOCO()"></div>
-    <div class="calc-field"><label>Take-Profit %</label><input type="number" id="oco-tp" value="6" oninput="calcOCO()"></div>
-    <div class="calc-field"><label>Amount ($)</label><input type="number" id="oco-a" value="100" oninput="calcOCO()"></div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.5rem;margin-top:.5rem" id="oco-res">
-    <div class="stat-box" style="border-top:3px solid var(--success)"><div class="sv" style="color:var(--success);font-size:.95rem" id="oco-tp-v">$84,800</div><div class="sl">Take-Profit</div></div>
-    <div class="stat-box" style="border-top:3px solid var(--danger)"><div class="sv" style="color:var(--danger);font-size:.95rem" id="oco-sl-v">$77,600</div><div class="sl">Stop-Loss</div></div>
-    <div class="stat-box"><div class="sv" style="font-family:'Geist Mono',monospace" id="oco-rr">1 : 2.0</div><div class="sl">Risk:Reward</div></div>
-    <div class="stat-box"><div class="sv" id="oco-rat" style="font-size:.9rem">Acha ✓</div><div class="sl">Rating</div></div>
-  </div>
-</div>
-</div>`,
-
-22: `
-<div class="lesson-body fade-up">
-<h2>Sabse Bada Dushman — Aap Khud</h2>
-<p>Chart samajhna asaan hai. Lekin <strong style="color:var(--foreground)">apne emotions ko control karna</strong> — yahi asli challenge hai aur yahi winner aur loser mein fark karta hai.</p>
-<div class="stat-grid stat-grid-2">
-  <div class="stat-box" style="border:1px solid var(--danger-border);background:var(--danger-bg)"><div class="sv" style="font-size:1rem;color:var(--danger)">FOMO 😰</div><div class="sl" style="margin-top:.4rem;text-align:left"><em>"Miss ho jaayega!"</em><br>Price barh rahi — jaldi khareed lo. Yeh galat waqt par khareedne par majboor karta hai.</div></div>
-  <div class="stat-box" style="border:1px solid var(--danger-border);background:var(--danger-bg)"><div class="sv" style="font-size:1rem;color:var(--danger)">PANIC 😱</div><div class="sl" style="margin-top:.4rem;text-align:left"><em>"Sab bech do!"</em><br>Price thodi si giri — ghabra ke becho. Phir price wapas aa gayi — dard!</div></div>
-</div>
-<div class="alert alert-danger"><i data-lucide="alert-octagon" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Revenge Trading — Sabse Khatarnak</strong><span>Nuksaan ke baad foran dobara trade — "paisa wapas chahiye!" — hamesha aur bada nuksaan deta hai. Stop-loss hit ho → phone band → bahar jao → kal fresh mind se aao.</span></div></div>
-<h2>Professional Soch vs Galat Soch</h2>
-<div class="stat-grid stat-grid-2">
-  <div class="alert alert-success" style="margin:0"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Sahi ✓</strong><span>"Har trade jeetnا zaroori nahi. Stop-loss hit hua — plan tha. Agli opportunity dhundho."</span></div></div>
-  <div class="alert alert-danger" style="margin:0"><i data-lucide="x-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Galat ✗</strong><span>"Main hamesha sahi hoon. Stop-loss neeche kar do — wapas aayega."</span></div></div>
-</div>
-<h2>Kab Trading Bilkul Nahi Karni?</h2>
-<ul><li>Gusse mein — kisi se jhagra hua ho</li><li>Bahut excited ho — baar baar jeeta ho</li><li>Neend poori na ho ya thake ho</li><li>Woh paisa lagao jo afford nahi kar sakte</li><li>Kisi YouTube/Telegram "tip" par</li><li>Jab confirm na ho kya kar rahe hain</li></ul>
-</div>`,
-
-30: `
-<div class="lesson-body fade-up">
-<div class="celebration">
-  <h2>🏆 30 Din Complete!</h2>
-  <p style="color:var(--muted-foreground);margin-bottom:.5rem">Mubarak ho! Aap ab ek informed, disciplined trader hain.</p>
-  <div class="badge badge-success" style="font-size:.85rem;padding:4px 14px">Certified TradeSeekho Graduate</div>
-</div>
-<div class="stat-grid stat-grid-2" style="margin:1rem 0">
-  <div class="alert alert-success" style="margin:0"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Hafte 1 — Bunyad</strong><span>Spot, Candlesticks, Timeframes, Binance, Pairs</span></div></div>
-  <div class="alert alert-info" style="margin:0"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Hafte 2 — Chart</strong><span>Support/Resistance, Trend, Volume, Patterns, RSI</span></div></div>
-  <div class="alert alert-warning" style="margin:0"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Hafte 3 — Trading</strong><span>MA, MACD, Stop-Loss, OCO, Risk Management</span></div></div>
-  <div class="alert alert-danger" style="margin:0"><i data-lucide="check-circle" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Hafte 4 — Pro</strong><span>Psychology, Journal, Mistakes, Strategy</span></div></div>
-</div>
-<div class="alert alert-success"><i data-lucide="rocket" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Aage Ka Raasta</strong><span>$10–$20 se real trading shuru karo. Har trade journal mein likhو. 3 mahine consistent raho phir amount barhao. Futures tab tak nahi jab tak 1 saal profitable nahi ho.</span></div></div>
-</div>`,
-  };
-  return mp[n] || `<div class="lesson-body fade-up"><div class="alert alert-info"><i data-lucide="clock" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Yeh lesson jald aa raha hai!</strong><span>Meantime, pichle din ka review karo ya Binance par chart practice karo — BTC/USDT 1H kholو aur support/resistance dhundho.</span></div></div></div>`;
-}
-
-// QUIZ DATA
-const QUIZZES = {
-1:[
-  {q:'Spot Trading mein kya hota hai?',opts:['Udhaar lekar trade','Apne paise se crypto khareedna','Futures contracts','100x leverage'],a:1,e:'Spot mein apna khud ka USDT lagata hai. Sirf utna nuksaan ho sakta hai jo lagaya.'},
-  {q:'BTC $80k par kharida, $85k par becha — faida?',opts:['$5,000','$80,000','$85,000','$3,000'],a:0,e:'$85,000 – $80,000 = $5,000 faida. Simple!'},
-  {q:'Beginners ko kaunsi trading karni chahiye?',opts:['Futures','Margin','Spot','Teeno ek saath'],a:2,e:'Sirf Spot! Futures/Margin mein experience chahiye — warna account khaali ho jaata hai.'}
-],
-2:[
-  {q:'Candle ki "Body" kya dikhati hai?',opts:['High aur Low','Open aur Close ke beech','Volume','Timeframe'],a:1,e:'Body = Open se Close tak. Hari body = price barhi. Laal = giri.'},
-  {q:'Lower wick kya signal deta hai?',opts:['Sellers strong hain','Buyers ne neeche se reject kiya','Market band thi','Koi signal nahi'],a:1,e:'Lower wick = price neeche gayi lekin buyers ne wapas upar khincha. Bullish sign!'},
-  {q:'"Wick" kya hoti hai?',opts:['Candle ka rang','High/Low dikhane wali patli line','Volume bar','Indicator'],a:1,e:'Wick = patli line candle ke upar/neeche. High aur Low show karti hai.'}
-],
-3:[
-  {q:'Hari candle ka matlab?',opts:['Price giri','Price barhi — close > open','Volume high tha','RSI 70 se upar'],a:1,e:'Green candle = Close > Open. Buyers ka control tha.'},
-  {q:'Lagatar laal candles kya batati hain?',opts:['Uptrend','Downtrend — sellers control','Kharidne ka waqt','Support level'],a:1,e:'Laal candles = Downtrend. Sellers strong. Is waqt khareedna risky.'},
-  {q:'Trend ke KHILAF trade karna kya hai?',opts:['Best strategy','Downtrend mein khareedna — risky','Normal practice','Pro technique'],a:1,e:'Trend ke khilaf jana sabse common beginner mistake hai. Hamesha trend ke SAATH jao!'}
-],
-4:[
-  {q:'Beginners ke liye best timeframe?',opts:['1 Minute','5 Minute','1 Hour','1 Week'],a:2,e:'1H = perfect balance. Na zyada fast, na zyada slow.'},
-  {q:'4H timeframe mein 1 candle kitne waqt ki?',opts:['4 minute','4 ghante','4 din','4 hafte'],a:1,e:'4H = 4 Ghante per candle.'},
-  {q:'Multi-timeframe mein 4H kya karta hai?',opts:['Fast scalping','Overall big picture trend','Stop-loss level','Volume check'],a:1,e:'4H ya 1D badi picture dikhata hai — overall trend kya hai.'}
-],
-5:[
-  {q:'Safe P2P seller ka criterion?',opts:['Sasta price','95%+ completion + 100+ trades','Naya user','Zyada online'],a:1,e:'95%+ completion + 100+ trades = experienced trusted seller.'},
-  {q:'"Transferred" kab dabana chahiye?',opts:['Order hone par foran','Sirf tab jab actually paisa bheja ho','Seller ke poochne par','Kisi bhi waqt'],a:1,e:'Sirf tab jab actually bank app se paisa bheja ho. Pehle dabana fraud hai.'},
-  {q:'KYC ke liye kya chahiye?',opts:['Email only','CNIC front + back + selfie','Passport','Phone number'],a:1,e:'CNIC front, back, aur selfie. Saaf dikhen — blur reject ho jaati hain.'}
-],
-6:[
-  {q:'BTC/USDT mein USDT kya hai?',opts:['Jo khareed rahe ho','Jo de rahe ho khareedne ke liye','Ek random coin','Fee'],a:1,e:'USDT = Quote currency. Yeh woh paisa hai jo dete ho BTC khareedne ke liye.'},
-  {q:'Beginners ke liye best pair?',opts:['DOGE/USDT','Unknown altcoin','BTC/USDT','SHIB/USDT'],a:2,e:'BTC/USDT — stable, liquid, asaan. Beginners ka best choice.'},
-  {q:'USDT ki khasiyat?',opts:['Zyada profit','Hamesha $1 = 1 USDT','Sirf Binance par','Daily double'],a:1,e:'USDT stablecoin hai — $1 hamesha. Trading ka "base money" hai.'}
-],
-7:[
-  {q:'Spot Trading kya hai?',opts:['Udhaar lekar trade','Apne USDT se crypto khareedna','Futures contracts','Leverage trading'],a:1,e:'Spot = apna paisa. Sirf utna nuksaan jo lagaya.'},
-  {q:'Hari candle?',opts:['Price giri','Price barhi — close > open','Volume high','RSI 70'],a:1,e:'Green = Close > Open = price barhi.'},
-  {q:'Lower wick kya?',opts:['High price','Buyers ne neeche se reject kiya','Volume','Candle rang'],a:1,e:'Lower wick = buyers ne price wapas upar khincha. Bullish signal.'},
-  {q:'1H timeframe ka 1 candle?',opts:['1 minute','1 din','1 ghanta','1 hafte'],a:2,e:'1H = 1 Ghanta per candle.'},
-  {q:'USDT kya hai?',opts:['Bitcoin type','Stablecoin = $1 hamesha','Binance ki currency','Payment app'],a:1,e:'USDT = stable, hamesha $1. Trading ka paisa.'},
-  {q:'P2P mein safe seller?',opts:['Sasta','95%+ completion + 100+ trades','Naya user','Kam price'],a:1,e:'95%+ + 100+ trades = trusted seller.'},
-  {q:'Downtrend mein kya karna chahiye?',opts:['Sab khareedو','Wait ya becho — mat khareedو','Leverage','Stop-loss hatao'],a:1,e:'Downtrend mein khareedna risky. Wait karo.'}
-],
-8:[
-  {q:'Support level kya?',opts:['Price baar baar giri','Price baar baar bounce ho ke upar aayi','High point','RSI level'],a:1,e:'Support = zameen. Price wahan se bounce karti hai.'},
-  {q:'Resistance toot jaaye toh?',opts:['Trading band','Woh ab support ban jaata hai','Kuch nahi','Price wapas aati'],a:1,e:'Role reversal! Support ↔ Resistance. Important concept!'},
-  {q:'Support ke paas trade?',opts:['Sirf support dekh ke buy','Support + RSI low + green candle = buy','Random time','Support neeche ho toh buy'],a:1,e:'Teen cheezein milni chahiye: support, RSI low, green candle confirmation.'}
-],
-13:[
-  {q:'RSI 25 — signal kya hai?',opts:['Sell','Overbought','Oversold — buy potential','Koi signal nahi'],a:2,e:'RSI 30 se neeche = Oversold. Bounce ho sakta hai. Support ke saath strong buy.'},
-  {q:'RSI 78 par kya?',opts:['Aur khareedو','Overbought — sell/avoid','Stop-loss hatao','Leverage'],a:1,e:'RSI 70+ = Overbought. Price bahut barhi — girne ka chance.'},
-  {q:'RSI Binance par kahan?',opts:['Wallet','Trade history','Chart → Indicators','Settings'],a:2,e:'Chart → Indicators → RSI search → add.'}
-],
-18:[
-  {q:'Stop-loss kya karta hai?',opts:['Price barh deta hai','Ek price par auto sell karta hai','Fees maaf','Account lock'],a:1,e:'Stop-loss = automatic sell. Price stop level aaye → Binance sells.'},
-  {q:'Best stop-loss jagah?',opts:['Random $100 neeche','Support ke 0.5–1% neeche','Entry se 50%','Koi bhi'],a:1,e:'Support ke neeche — kyunke support toot gaya = trend change.'},
-  {q:'Stop-loss hit hone se pehle?',opts:['Aur neeche kar do','Position double karo','Kuch mat karo — plan tha yehi','Contact Binance'],a:2,e:'Stop-loss apni jagah rehne do. Plan tha yahi. Hatana sabse buri aadat.'}
-],
-19:[
-  {q:'OCO mein kya?',opts:['Sirf stop-loss','Sirf take-profit','TP + SL dono — jo hit ho doosra cancel','Ek din expire'],a:2,e:'OCO = One Cancels Other. Dono orders ek saath. Automation!'},
-  {q:'1:2 Risk:Reward?',opts:['$2 risk $1 reward','$1 risk $2 reward','Barabar','Koi risk nahi'],a:1,e:'1:2 = $1 risk par $2 reward. 5/10 trades jeeto — phir bhi profit!'},
-  {q:'OCO kab lagaen?',opts:['1 din baad','Alag alag manually','Trade ke foran baad — 2 min mein','Market close par'],a:2,e:'Trade ke turant baad OCO lagao. Der karna risk hai.'}
-],
-22:[
-  {q:'FOMO kya?',opts:['Indicator','"Miss ho jaayega" — galat waqt par buy','Stop-loss type','Coin naam'],a:1,e:'FOMO = Fear of Missing Out. Already barhi price par khareedna — classic mistake.'},
-  {q:'Stop-loss hit ke baad?',opts:['Foran dobara trade','Leverage','Phone band, break lo, kal fresh aao','Complain karo'],a:2,e:'Break lo. Revenge trading = aur bada nuksaan. Fresh mind se aao.'},
-  {q:'Kab trading nahi karni?',opts:['Subah','Gusse mein ya thake hone par','Weekend','BTC upar ho'],a:1,e:'Emotions = worst decisions. Gusse ya thake hone par bilkul nahi.'}
-],
-30:[
-  {q:'Sahi buy signal?',opts:['Sirf RSI 30','Sirf green candle','Uptrend + Support + RSI low + volume','Koi bhi waqt'],a:2,e:'3+ cheezein milni chahiye: trend, support, RSI, volume. Tab strong signal.'},
-  {q:'1% Rule?',opts:['Sirf 1% lagao','Max 1–2% account risk per trade','1% fee','Roz 1% trade'],a:1,e:'Max 1–2% per trade. 50 galat trades bhi account khaali nahi karengi.'},
-  {q:'Futures kab?',opts:['Pehle din','Ek hafte baad','Koi kahe toh','1 saal consistent spot ke baad'],a:3,e:'Futures sirf 1 saal baad. 80% beginners pehle saal sab dooba dete hain.'},
-  {q:'OCO kya?',opts:['Sirf SL','Sirf TP','TP + SL ek saath — jo hit ho doosra cancel','Expire hota'],a:2,e:'OCO = automation. Dono orders, jo pehle hit ho doosra cancel.'},
-  {q:'Support toot jaaye toh?',opts:['Aur khareedو','Kuch nahi','Ab resistance ban jaata hai','Stop trading'],a:2,e:'Role reversal! Support toot gaya = ab resistance. Important concept.'}
-]
-};
-
-const TASKS = {
-1:['Trading = buy low sell high — concept clear','Spot vs Futures vs Margin ka farq yaad kiya','Ek simple misaal apne dimagh mein banaya'],
-2:['4 candle parts samjhe: O/C/H/L','Wick ka matlab samjha','Body size aur momentum ka link samjha'],
-3:['Hari = bullish, Laal = bearish yaad kiya','Uptrend aur Downtrend identify karna seekha','Trend ke saath jane ka rule yaad kiya'],
-4:['Timeframe concept samjha','1H ko best beginner TF samjha','Multi-TF analysis ka idea liya'],
-5:['Binance app download ya check kiya','KYC plan banaya (CNIC ready kiya)','P2P process ka flow samjha'],
-6:['Base vs Quote currency samjha','USDT = stablecoin = $1 yaad kiya','Best beginner pairs list yaad ki'],
-7:['Hafte 1 review kiya','Test dene ke liye tayyar hun'],
-8:['Support level chart par dhundha','Resistance level chart par dhundha','Support/Resistance strategy samjhi'],
-13:['RSI Binance par add kiya','30 aur 70 levels yaad kiye','RSI + Support combination samjhi'],
-18:['Stop-loss ka concept clear hua','Calculator se apna SL nikala','SL hit pe neeche karna galat aadat yaad ki'],
-19:['Take-profit concept samjha','OCO order kya hai samjha','Calculator se RR ratio nikala'],
-22:['FOMO aur Panic ka concept samjha','Revenge trading se bachne ka rule','Journal banana shuru kiya'],
-30:['30 din ki journey complete ki','Final test dene ke liye tayyar hun']
-};
-
-// ═══════════════════════════════════════
-// CANVAS HELPERS
-// ═══════════════════════════════════════
-function getCtx(id) {
-  const c = document.getElementById(id);
-  if (!c) return null;
-  c.width = c.parentElement.offsetWidth || 680;
-  return c.getContext('2d');
-}
-function genCandles(n, start, vol) {
-  let p = start;
-  return Array.from({length:n}, () => {
-    const ch = (Math.random()-.46)*vol;
-    const o=p, c=+(p+ch).toFixed(0);
-    const h=Math.max(o,c)+(Math.random()*vol*.35);
-    const l=Math.min(o,c)-(Math.random()*vol*.35);
-    p=c;
-    return {o,c,h,l,v:Math.random()*900+300};
-  });
-}
-function paintCandles(ctx, candles, w, h, opts={}) {
-  if (!ctx) return;
-  ctx.clearRect(0,0,w,h);
-  const pad=48, top=14, bot=opts.vol?38:14;
-  const cw = Math.floor((w-pad-16)/candles.length);
-  const ps = [...candles.map(c=>c.h), ...candles.map(c=>c.l)];
-  const mn=Math.min(...ps), mx=Math.max(...ps), rng=mx-mn||1;
-  const ch = h-top-bot;
-  function py(p){return top+(mx-p)/rng*ch;}
-
-  // grid
-  for(let i=0;i<=4;i++){
-    const y=top+i*(ch/4);
-    ctx.strokeStyle='#e4e4e7'; ctx.lineWidth=.6;
-    ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(w-8,y); ctx.stroke();
-    const pv=mx-i*(rng/4);
-    ctx.fillStyle='#a1a1aa'; ctx.font='9px Geist Mono, monospace';
-    ctx.fillText('$'+Math.round(pv).toLocaleString(), 2, y+3.5);
-  }
-
-  // overlays
-  if(opts.support){
-    const sy=py(opts.support);
-    ctx.strokeStyle='#16a34a99'; ctx.lineWidth=1.5; ctx.setLineDash([5,3]);
-    ctx.beginPath(); ctx.moveTo(pad,sy); ctx.lineTo(w-8,sy); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle='#16a34a'; ctx.font='bold 10px Geist, sans-serif';
-    ctx.fillText('Support $'+Math.round(opts.support).toLocaleString(), pad+4, sy-5);
-  }
-  if(opts.resistance){
-    const ry=py(opts.resistance);
-    ctx.strokeStyle='#dc262699'; ctx.lineWidth=1.5; ctx.setLineDash([5,3]);
-    ctx.beginPath(); ctx.moveTo(pad,ry); ctx.lineTo(w-8,ry); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle='#dc2626'; ctx.font='bold 10px Geist, sans-serif';
-    ctx.fillText('Resistance $'+Math.round(opts.resistance).toLocaleString(), pad+4, ry-5);
-  }
-  if(opts.entry){
-    const ey=py(opts.entry);
-    ctx.strokeStyle='#d97706'; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.moveTo(pad,ey); ctx.lineTo(w-8,ey); ctx.stroke();
-    ctx.fillStyle='#d97706'; ctx.font='bold 10px Geist, sans-serif';
-    ctx.fillText('Entry $'+Math.round(opts.entry).toLocaleString(), pad+4, ey-5);
-  }
-  if(opts.tp){
-    const ty=py(opts.tp);
-    ctx.strokeStyle='#16a34a'; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.moveTo(pad,ty); ctx.lineTo(w-8,ty); ctx.stroke();
-    ctx.fillStyle='#16a34a'; ctx.font='bold 10px Geist, sans-serif';
-    ctx.fillText('Take-Profit $'+Math.round(opts.tp).toLocaleString(), pad+4, ty-5);
-  }
-  if(opts.sl){
-    const sy=py(opts.sl);
-    ctx.strokeStyle='#dc2626'; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.moveTo(pad,sy); ctx.lineTo(w-8,sy); ctx.stroke();
-    ctx.fillStyle='#dc2626'; ctx.font='bold 10px Geist, sans-serif';
-    ctx.fillText('Stop-Loss $'+Math.round(opts.sl).toLocaleString(), pad+4, sy-5);
-  }
-  if(opts.trend) {
-    ctx.strokeStyle='#2563eb44'; ctx.lineWidth=1.5;
-    const tail = candles.slice(-14);
-    ctx.beginPath();
-    tail.forEach((c,i)=>{
-      const x=pad+(candles.length-14+i)*cw+cw/2, y=py(c.l)-4;
-      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-    });
-    ctx.stroke();
-  }
-
-  // MA20
-  if(opts.ma20){
-    const closes=candles.map(c=>c.c);
-    ctx.strokeStyle='#2563eb'; ctx.lineWidth=1.4;
-    ctx.beginPath();
-    for(let i=20;i<closes.length;i++){
-      const avg=closes.slice(i-20,i).reduce((a,b)=>a+b)/20;
-      const x=pad+i*cw+cw/2, y=py(avg);
-      i===20?ctx.moveTo(x,y):ctx.lineTo(x,y);
-    }
-    ctx.stroke();
-  }
-
-  // candles
-  candles.forEach((c,i)=>{
-    const x=pad+i*cw+Math.floor(cw*.1);
-    const bw=Math.max(Math.floor(cw*.8),2);
-    const bull = c.c >= c.o;
-    const col = bull ? '#16a34a' : '#dc2626';
-    const colFill = bull ? '#dcfce7' : '#fee2e2';
-    const oy=py(c.o), cy_=py(c.c), hy=py(c.h), ly=py(c.l);
-    ctx.strokeStyle=col; ctx.lineWidth=1.2;
-    ctx.beginPath(); ctx.moveTo(x+bw/2,hy); ctx.lineTo(x+bw/2,ly); ctx.stroke();
-    const bt=Math.min(oy,cy_), bh_=Math.max(Math.abs(oy-cy_),2);
-    ctx.fillStyle=bull?col:col;
-    ctx.fillRect(x, bt, bw, bh_);
-    if(opts.vol){
-      const vh=(c.v/1200)*(bot*.85);
-      ctx.fillStyle=bull?'#16a34a33':'#dc262633';
-      ctx.fillRect(x, h-bot+2, bw, vh);
-    }
-  });
-}
-function drawRSIPanel(ctx, candles, w, h){
-  if (!ctx) return;
-  const ch_=h*.58, rh=h*.34, ry=h*.63, pad=48;
-  paintCandles(ctx,candles,w,ch_,{});
-  const rsiVals=candles.map((_,i)=>Math.max(8,Math.min(92,32+Math.sin(i*.38)*28+Math.random()*12)));
-  const cw=Math.floor((w-pad-16)/candles.length);
-  // zones
-  ctx.fillStyle='#fee2e222';ctx.fillRect(pad,ry+rh*.62,w-pad-8,rh*.38);
-  ctx.fillStyle='#dcfce722';ctx.fillRect(pad,ry,w-pad-8,rh*.22);
-  [30,70].forEach((lvl,i)=>{
-    const y=ry+rh*(1-lvl/100);
-    ctx.strokeStyle=i===0?'#dc262644':'#16a34a44';ctx.setLineDash([3,3]);ctx.lineWidth=.8;
-    ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-8,y);ctx.stroke();
-    ctx.setLineDash([]);ctx.fillStyle=i===0?'#dc2626':'#16a34a';ctx.font='9px Geist Mono, monospace';
-    ctx.fillText(lvl,2,y+3.5);
-  });
-  ctx.strokeStyle='#7c3aed';ctx.lineWidth=1.4;ctx.beginPath();
-  rsiVals.forEach((v,i)=>{
-    const x=pad+i*cw+cw/2,y=ry+rh*(1-v/100);
-    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-  });ctx.stroke();
-  ctx.fillStyle='#71717a';ctx.font='9px Geist, sans-serif';ctx.fillText('RSI',2,ry+rh/2);
-}
-
-// ═══════════════════════════════════════
-// INTERACTIVE FUNCS
-// ═══════════════════════════════════════
-let _c3b=null;
-function showTrendLines(){
-  const ctx=getCtx('cv3b');if(!ctx)return;
-  const w=ctx.canvas.width,h=ctx.canvas.height;
-  if(!_c3b)_c3b=genCandles(30,80000,500);
-  paintCandles(ctx,_c3b,w,h,{support:79200,resistance:82800,trend:true});
-}
-let _c8=null,_c8b=null;
-function drawSupportDemo(){
-  const ctx=getCtx('cv8');if(!ctx)return;
-  const w=ctx.canvas.width,h=ctx.canvas.height;
-  if(!_c8)_c8=genCandles(32,80000,700);
-  [8,18,27].forEach(i=>{if(_c8[i]){_c8[i].l=79700;_c8[i].c=Math.max(_c8[i].c,80100);}});
-  paintCandles(ctx,_c8,w,h,{support:79800});
-}
-function drawResistanceDemo(){
-  const ctx=getCtx('cv8b');if(!ctx)return;
-  const w=ctx.canvas.width,h=ctx.canvas.height;
-  if(!_c8b)_c8b=genCandles(32,80000,700);
-  [7,17,26].forEach(i=>{if(_c8b[i]){_c8b[i].h=85300;_c8b[i].c=Math.min(_c8b[i].c,84800);}});
-  paintCandles(ctx,_c8b,w,h,{resistance:85200});
-}
-function updateRSISim(v){
-  document.getElementById('rsi-val').textContent=v;
-  const box=document.getElementById('rsi-sim-alert');
-  if(!box)return;
-  if(v<=30){box.className='alert alert-danger';box.innerHTML='<i data-lucide="trending-down" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>RSI '+v+' — OVERSOLD 🟢</strong><span>Price bahut neeche — bounce potential. Support + green candle ke saath strong buy signal.</span></div>';}
-  else if(v<=50){box.className='alert alert-warning';box.innerHTML='<i data-lucide="minus" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>RSI '+v+' — Weak Zone</strong><span>Bearish territory. Savdhani se trade karo — trend confirm karo pehle.</span></div>';}
-  else if(v<=70){box.className='alert alert-info';box.innerHTML='<i data-lucide="trending-up" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>RSI '+v+' — Healthy Zone ✓</strong><span>Bullish momentum. Uptrend mein yeh normal hai. Hold ya buy consider karo.</span></div>';}
-  else{box.className='alert alert-success';box.innerHTML='<i data-lucide="arrow-up" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>RSI '+v+' — OVERBOUGHT 🔴</strong><span>Price bahut barhi — girne ka chance. Take-profit sochو. Naya buy avoid karo.</span></div>';}
-  lucide.createIcons();
-}
-function calcSL(){
-  const e=parseFloat(document.getElementById('sl-e')?.value)||80000;
-  const p=parseFloat(document.getElementById('sl-pct')?.value)||3;
-  const a=parseFloat(document.getElementById('sl-amt')?.value)||100;
-  const el=document.getElementById('sl-pct-lbl');if(el)el.textContent=p+'%';
-  const sl=e*(1-p/100), loss=a*(p/100);
-  const lvl=document.getElementById('sl-level'),lv=document.getElementById('sl-loss'),pk=document.getElementById('sl-pkr');
-  if(lvl)lvl.textContent='$'+Math.round(sl).toLocaleString();
-  if(lv)lv.textContent='-$'+loss.toFixed(2);
-  if(pk)pk.textContent='~'+Math.round(loss*280)+' PKR';
-}
-function calcOCO(){
-  const e=parseFloat(document.getElementById('oco-e')?.value)||80000;
-  const sl=parseFloat(document.getElementById('oco-sl')?.value)||3;
-  const tp=parseFloat(document.getElementById('oco-tp')?.value)||6;
-  const a=parseFloat(document.getElementById('oco-a')?.value)||100;
-  const rr=(tp/sl).toFixed(1);
-  const tv=document.getElementById('oco-tp-v'),sv=document.getElementById('oco-sl-v'),rv=document.getElementById('oco-rr'),rat=document.getElementById('oco-rat');
-  if(tv)tv.textContent='$'+Math.round(e*(1+tp/100)).toLocaleString();
-  if(sv)sv.textContent='$'+Math.round(e*(1-sl/100)).toLocaleString();
-  if(rv)rv.textContent='1 : '+rr;
-  if(rat){if(rr>=2){rat.textContent='Bahut Acha ✓';rat.style.color='var(--success)';}else if(rr>=1.5){rat.textContent='Acha ✓';rat.style.color='var(--info)';}else{rat.textContent='Theek Hai';rat.style.color='var(--warning)';}}
-}
-function drawAnatomy(){
-  const el=document.getElementById('anatomy-area');if(!el)return;
-  const g=(color,bgColor,openY,closeY,highY,lowY,label,sublabel)=>`
-  <div style="text-align:center">
-    <div style="font-size:.75rem;color:${color};font-weight:600;margin-bottom:6px">${label}</div>
-    <svg width="110" height="220" viewBox="0 0 110 220" style="overflow:visible">
-      <line x1="55" y1="${highY}" x2="55" y2="${Math.min(openY,closeY)}" stroke="${color}" stroke-width="2"/>
-      <rect x="30" y="${Math.min(openY,closeY)}" width="50" height="${Math.max(Math.abs(openY-closeY),3)}" fill="${color}" rx="2"/>
-      <line x1="55" y1="${Math.max(openY,closeY)}" x2="55" y2="${lowY}" stroke="${color}" stroke-width="2"/>
-      <text x="82" y="${highY+4}" fill="#a1a1aa" font-size="9.5" font-family="Geist Mono">HIGH</text>
-      <text x="82" y="${Math.min(openY,closeY)+4}" fill="${color}" font-size="9.5" font-family="Geist Mono" font-weight="600">${closeY<openY?'OPEN':'CLOSE'}</text>
-      <text x="82" y="${Math.max(openY,closeY)+4}" fill="${color}" font-size="9.5" font-family="Geist Mono" font-weight="600">${closeY<openY?'CLOSE':'OPEN'}</text>
-      <text x="82" y="${lowY+4}" fill="#a1a1aa" font-size="9.5" font-family="Geist Mono">LOW</text>
-      ${[highY,Math.min(openY,closeY),Math.max(openY,closeY),lowY].map(y=>`<line x1="78" y1="${y}" x2="82" y2="${y}" stroke="#d4d4d8" stroke-width="1"/>`).join('')}
-    </svg>
-    <div style="font-size:.72rem;color:var(--muted-foreground)">${sublabel}</div>
-  </div>`;
-  el.innerHTML=
-    g('#16a34a','#dcfce7',135,60,18,185,'HARI CANDLE','$81,600 → $83,200 (Barhi)')+
-    g('#dc2626','#fee2e2',60,135,18,185,'LAAL CANDLE','$83,000 → $81,400 (Giri)')+
-    `<div class="card" style="max-width:180px;text-align:left;font-size:.82rem"><div style="font-weight:600;margin-bottom:.4rem;font-size:.85rem">Key Points</div>
-    <div style="color:var(--muted-foreground);line-height:2.2;font-size:.8rem">🟢 Hari = Price Barhi<br>🔴 Laal = Price Giri<br>📏 Wick = Extreme levels<br>📦 Body = Main move<br>⚡ Lamba wick = Rejection</div></div>`;
-}
-
-// ═══════════════════════════════════════
-// DRAW ALL CHARTS FOR CURRENT DAY
-// ═══════════════════════════════════════
-function drawCharts(n){
-  setTimeout(()=>{
-    const fns={
-      1:()=>{const ctx=getCtx('cv1');if(ctx)paintCandles(ctx,genCandles(30,80000,600),ctx.canvas.width,ctx.canvas.height,{support:79200,vol:true});},
-      2:()=>{drawAnatomy();const ctx=getCtx('cv2');if(ctx)paintCandles(ctx,genCandles(20,80000,600),ctx.canvas.width,ctx.canvas.height,{});},
-      3:()=>{const c=genCandles(30,80000,500);[getCtx('cv3'),getCtx('cv3b')].forEach(x=>{if(x)paintCandles(x,genCandles(30,80000,500),x.canvas.width,x.canvas.height,{vol:true});});},
-      4:()=>{const ctx=getCtx('cv4');if(ctx)paintCandles(ctx,genCandles(40,80000,700),ctx.canvas.width,ctx.canvas.height,{ma20:true});},
-      6:()=>{const ctx=getCtx('cv6');if(ctx)paintCandles(ctx,genCandles(32,80000,600),ctx.canvas.width,ctx.canvas.height,{vol:true});},
-      8:()=>{[getCtx('cv8'),getCtx('cv8b')].forEach(x=>{if(x)paintCandles(x,genCandles(32,80000,700),x.canvas.width,x.canvas.height,{});});},
-      13:()=>{const ctx=getCtx('cv13');if(ctx)drawRSIPanel(ctx,genCandles(38,80000,600),ctx.canvas.width,ctx.canvas.height);},
-      18:()=>{const ctx=getCtx('cv18');if(ctx){const e=80000;paintCandles(ctx,genCandles(28,e,e*.007),ctx.canvas.width,ctx.canvas.height,{entry:e,sl:e*.97,tp:e*1.06});} calcSL();},
-      19:()=>{const ctx=getCtx('cv19');if(ctx){const e=80000;paintCandles(ctx,genCandles(28,e,e*.007),ctx.canvas.width,ctx.canvas.height,{entry:e,tp:e*1.06,sl:e*.97});} calcOCO();},
-    };
-    if(fns[n]) fns[n]();
-    lucide.createIcons();
-  }, 120);
-}
-
-// ═══════════════════════════════════════
-// QUIZ ENGINE
-// ═══════════════════════════════════════
-let _qState={};
-function renderQuiz(n){
-  const qs=QUIZZES[n];if(!qs)return;
-  const saved=ST.scores[n];
-  _qState={n,answers:{},qs};
-  const el=document.getElementById('quiz-qs');if(!el)return;
-  el.innerHTML=qs.map((q,i)=>`
-    <div class="q-block" id="qb-${i}">
-      <div class="q-text">${i+1}. ${q.q}</div>
-      <div class="q-opts">${q.opts.map((o,j)=>`<button class="q-opt" onclick="answerQ(${i},${j})">${o}</button>`).join('')}</div>
-      <div class="q-exp" id="qe-${i}"></div>
-    </div>`).join('');
-  if(saved!=null){
-    document.getElementById('quiz-res-box').innerHTML=`<div style="font-size:.85rem;color:var(--muted-foreground)">Previous score: <strong style="font-family:'Geist Mono',monospace">${saved}%</strong>. Quiz dobara de sakte hain.</div>`;
-    document.getElementById('quiz-res-box').classList.add('show');
-  }
-}
-function answerQ(qi,ai){
-  if(_qState.answers[qi]!=null)return;
-  _qState.answers[qi]=ai;
-  const q=_qState.qs[qi];
-  document.querySelectorAll(`#qb-${qi} .q-opt`).forEach((b,j)=>{
-    b.disabled=true;
-    if(j===q.a)b.classList.add('correct');
-    else if(j===ai)b.classList.add('wrong');
-  });
-  const exp=document.getElementById('qe-'+qi);
-  exp.className='q-exp show '+(ai===q.a?'ok':'bad');
-  exp.textContent=(ai===q.a?'✅ Sahi! ':'❌ Galat. ')+q.e;
-  if(Object.keys(_qState.answers).length===_qState.qs.length) setTimeout(finishQuiz,500);
-}
-function finishQuiz(){
-  const n=_qState.n, qs=_qState.qs;
-  const correct=Object.keys(_qState.answers).filter(i=>_qState.answers[i]===qs[i].a).length;
-  const pct=Math.round(correct/qs.length*100);
-  ST.scores[n]=pct;
-  const xpGain=Math.round(pct/100*60);
-  ST.xp+=xpGain;
-  saveState(); updateHeader(); updateSidebar();
-  const rb=document.getElementById('quiz-res-box');
-  rb.innerHTML=`
-    <div style="font-size:1.1rem;font-weight:700;font-family:'Geist Mono',monospace;margin-bottom:.3rem">${correct}/${qs.length} — ${pct}%</div>
-    <div style="font-size:.85rem;color:var(--muted-foreground);margin-bottom:.6rem">${pct>=80?'Shabaash! Bahut acha!':pct>=60?'Acha! Ek baar aur review karo.':'Dobara parho phir quiz do.'}</div>
-    <div class="badge badge-warning" style="margin-bottom:.75rem">+${xpGain} XP</div><br>
-    ${pct>=60?`<button class="btn btn-success" onclick="completeDay(${n})"><i data-lucide="check-circle" style="width:14px;height:14px"></i> Din Complete Karo</button>`:'<div class="badge badge-danger">60% se upar score karo phir complete hoga</div>'}`;
-  rb.classList.add('show');
-  rb.scrollIntoView({behavior:'smooth',block:'nearest'});
-  lucide.createIcons();
-}
-
-// ═══════════════════════════════════════
-// COMPLETE DAY
-// ═══════════════════════════════════════
-function completeDay(n){
-  if(!ST.completed.includes(n)){
-    ST.completed.push(n);
-    ST.xp+=100;
-    ST.streak++;
-    saveState(); updateHeader(); updateSidebar();
-  }
-  const rb=document.getElementById('quiz-res-box');
-  if(rb){
-    rb.innerHTML+=`<div class="alert alert-success" style="margin-top:.75rem;text-align:left"><i data-lucide="party-popper" class="alert-icon" style="width:14px;height:14px"></i><div class="alert-body"><strong>Din ${n} Complete! 🎉</strong><span>+100 XP mile. ${n<30?'Agla din unlock ho gaya!':'🏆 30 din poore — Mubarak!'}</span></div></div>`;
-    lucide.createIcons();
-    rb.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }
-  if(n<30) setTimeout(()=>loadDay(n+1),1600);
-}
-
-// ═══════════════════════════════════════
-// LOAD DAY
-// ═══════════════════════════════════════
-function loadDay(n){
-  ST.day=n; saveState();
-  closeSidebar();
-  const content=document.getElementById('content-area');
-  const dayInfo=WEEKS.flatMap(w=>w.days).find(d=>d.n===n)||{title:'Din '+n,sub:'',icon:'book'};
-  const done=ST.completed.includes(n);
-  const prevScore=ST.scores[n];
-  const savedTasks=ST.tasks[n]||[];
-
-  content.innerHTML=`
-  <div class="lesson-tag" id="lt-top">
-    <i data-lucide="${dayInfo.icon||'book'}" style="width:12px;height:12px"></i>
-    Din ${n} / 30
-  </div>
-  <div class="lesson-title">${dayInfo.title}</div>
-  <div class="lesson-meta">
-    <span class="badge badge-secondary"><i data-lucide="clock" style="width:10px;height:10px"></i> ~20 min</span>
-    ${dayInfo.test?'<span class="badge badge-warning"><i data-lucide="file-text" style="width:10px;height:10px"></i> Test Day</span>':'<span class="badge badge-info">Lesson</span>'}
-    ${done?'<span class="badge badge-success"><i data-lucide="check-circle" style="width:10px;height:10px"></i> Complete</span>':''}
-    ${prevScore!=null?`<span class="badge badge-secondary">Quiz: <code>${prevScore}%</code></span>`:''}
-  </div>
-  <div class="lesson-sub">${dayInfo.sub||''}</div>
-  <div class="sep"></div>
-
-  ${lessonHTML(n)}
-
-  <div class="sep"></div>
-
-  <!-- TASKS -->
-  <div class="task-wrap">
-    <div class="task-hdr"><i data-lucide="list-checks" style="width:14px;height:14px"></i> Aaj Ke Tasks</div>
-    ${(TASKS[n]||['Lesson complete karo','Quiz do']).map((t,i)=>`
-    <div class="task-item">
-      <input type="checkbox" id="tk-${i}" ${savedTasks.includes(i)?'checked':''} onchange="saveTask(${n},${i},this.checked)">
-      <label for="tk-${i}">${t}</label>
-    </div>`).join('')}
-  </div>
-
-  <!-- QUIZ -->
-  <div class="quiz-wrap">
-    <div class="qw-title"><i data-lucide="brain" style="width:15px;height:15px;vertical-align:middle;margin-right:4px"></i>Mini Test — ${(QUIZZES[n]||[]).length} Sawal</div>
-    <div class="qw-sub">Jawab do — phir din complete karo</div>
-    <div id="quiz-qs"></div>
-    <div class="quiz-result-box" id="quiz-res-box"></div>
-  </div>
-
-  <div class="lesson-nav">
-    ${n>1?`<button class="btn btn-outline" onclick="loadDay(${n-1})"><i data-lucide="arrow-left" style="width:14px;height:14px"></i> Pichla</button>`:''}
-    ${n<30?`<button class="btn btn-outline" onclick="loadDay(${n+1})">Agla <i data-lucide="arrow-right" style="width:14px;height:14px"></i></button>`:''}
-  </div>
-  `;
-
-  updateSidebar();
-  renderQuiz(n);
-  drawCharts(n);
-  document.getElementById('main-area').scrollTop=0;
-}
-
-// ═══════════════════════════════════════
-// TASKS (persistent per day)
-// ═══════════════════════════════════════
-function saveTask(n, i, checked){
-  if(!ST.tasks[n]) ST.tasks[n]=[];
-  if(checked && !ST.tasks[n].includes(i)) ST.tasks[n].push(i);
-  if(!checked) ST.tasks[n]=ST.tasks[n].filter(x=>x!==i);
-  saveState();
-}
-
-// ═══════════════════════════════════════
-// HOME PAGE
-// ═══════════════════════════════════════
-function showHome(){
-  ST.day=0; saveState();
-  closeSidebar();
-  const done=ST.completed.length;
-  const content=document.getElementById('content-area');
-  content.innerHTML=`
-  <div class="welcome fade-up">
-    <div class="lesson-tag"><i data-lucide="home" style="width:12px;height:12px"></i> Home</div>
-    <h1 class="welcome-title">Binance Trading<br>30 Din Mein Seekho</h1>
-    <p class="welcome-sub">Zero se shuru karo — 30 din baad ek confident, disciplined trader bano. Har din ek lesson, ek chart, ek test.</p>
-    <div class="stats-row">
-      <div class="stat-box"><div class="sv" style="color:var(--success)">${done}</div><div class="sl">Din Complete</div></div>
-      <div class="stat-box"><div class="sv" style="color:var(--warning);font-family:'Geist Mono',monospace">${ST.xp}</div><div class="sl">Total XP</div></div>
-      <div class="stat-box"><div class="sv" style="color:var(--danger)">${ST.streak}</div><div class="sl">Din Streak</div></div>
-      <div class="stat-box"><div class="sv" style="font-family:'Geist Mono',monospace">${Math.round(done/30*100)}%</div><div class="sl">Progress</div></div>
-    </div>
-    <div style="margin:.75rem 0">
-      <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted-foreground);margin-bottom:.35rem"><span>Overall Progress</span><span>${done}/30 din</span></div>
-      <div class="progress"><div class="progress-fill progress-fill-success" style="width:${Math.round(done/30*100)}%"></div></div>
-    </div>
-    <div class="week-cards">
-      <div class="week-card" onclick="loadDay(1)"><div class="wc-num" style="color:var(--success)">W1</div><div class="wc-week">Hafte 1</div><div class="wc-title">Bunyad</div><div class="wc-days">Din 1–7 · Trading basics</div></div>
-      <div class="week-card" onclick="loadDay(8)"><div class="wc-num" style="color:var(--info)">W2</div><div class="wc-week">Hafte 2</div><div class="wc-title">Chart Padhna</div><div class="wc-days">Din 8–14 · Patterns</div></div>
-      <div class="week-card" onclick="loadDay(15)"><div class="wc-num" style="color:var(--warning)">W3</div><div class="wc-week">Hafte 3</div><div class="wc-title">Trading Karna</div><div class="wc-days">Din 15–21 · Real trades</div></div>
-      <div class="week-card" onclick="loadDay(22)"><div class="wc-num" style="color:var(--danger)">W4</div><div class="wc-week">Hafte 4</div><div class="wc-title">Pro Banna</div><div class="wc-days">Din 22–30 · Mastery</div></div>
-    </div>
-    <button class="btn btn-default" style="padding:11px 24px;font-size:.9rem" onclick="loadDay(${done>0?Math.min(done+1,30):1})">
-      <i data-lucide="${done>0?'play':'rocket'}" style="width:15px;height:15px"></i>
-      ${done>0?'Jahan Chhoдa Wahan Se':'Aaj Se Shuru Karo'}
-    </button>
-  </div>`;
-  updateSidebar();
-  lucide.createIcons();
-  document.getElementById('main-area').scrollTop=0;
-}
-
-// ═══════════════════════════════════════
-// SIDEBAR & HEADER
-// ═══════════════════════════════════════
-function buildSidebar(){
-  WEEKS.forEach((week, wi)=>{
-    const el=document.getElementById('day-list-'+(wi+1));
-    if(!el) return;
-    el.innerHTML=week.days.map(d=>`
-      <div class="day-row ${ST.day===d.n?'active':''} ${ST.completed.includes(d.n)?'done':''}"
-           id="dr-${d.n}" onclick="loadDay(${d.n})">
-        <div class="day-num-box" id="dnb-${d.n}">${ST.completed.includes(d.n)?'<i data-lucide="check" style="width:12px;height:12px"></i>':d.n}</div>
-        <div class="day-row-info">
-          <div class="day-row-title">${d.title}</div>
-          <div class="day-row-sub">${d.sub}</div>
-        </div>
-        ${ST.completed.includes(d.n)?'<div class="day-row-check"><i data-lucide="check-circle" style="width:14px;height:14px"></i></div>':''}
-      </div>`).join('');
-  });
-}
-function updateSidebar(){
-  const done=ST.completed.length;
-  const prog=document.getElementById('sidebar-prog');
-  if(prog) prog.style.width=Math.round(done/30*100)+'%';
-  const lbl=document.getElementById('sidebar-prog-label');
-  if(lbl) lbl.textContent=done+'/30 din complete';
-  // update active
-  document.querySelectorAll('.day-row').forEach(r=>r.classList.remove('active'));
-  const active=document.getElementById('dr-'+ST.day);
-  if(active) active.classList.add('active');
-  // update completed
-  WEEKS.flatMap(w=>w.days).forEach(d=>{
-    const row=document.getElementById('dr-'+d.n);
-    if(!row) return;
-    if(ST.completed.includes(d.n)) row.classList.add('done');
-    else row.classList.remove('done');
-  });
-}
-function updateHeader(){
-  const done=ST.completed.length;
-  document.getElementById('hdr-xp').textContent=ST.xp+' XP';
-  document.getElementById('hdr-streak').textContent=ST.streak;
-  document.getElementById('hdr-done').textContent=done;
-  document.getElementById('hdr-prog-fill').style.width=Math.round(done/30*100)+'%';
-}
-function toggleSidebar(){
-  const sb=document.getElementById('sidebar');
-  const ov=document.getElementById('sidebar-overlay');
-  sb.classList.toggle('open');
-  ov.classList.toggle('show');
-}
-function closeSidebar(){
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('sidebar-overlay').classList.remove('show');
-}
-
-// ═══════════════════════════════════════
-// TICKER
-// ═══════════════════════════════════════
-const tp={b:83420,e:3180,n:412,s:178,x:.62};
-function tickTicker(){
-  Object.entries(tp).forEach(([k,v])=>{
-    const d=(Math.random()-.48)*v*.002;
-    tp[k]=+(v+d).toFixed(k==='x'?4:0);
-    const el=document.getElementById('t'+k);
-    if(el){
-      el.textContent='$'+tp[k].toLocaleString();
-      el.className=d>=0?'tk-up':'tk-dn';
-    }
-  });
-}
-setInterval(tickTicker,2500);
-
-// ═══════════════════════════════════════
-// INIT
-// ═══════════════════════════════════════
-buildSidebar();
-updateHeader();
 lucide.createIcons();
-if(ST.day && ST.day>0) loadDay(ST.day);
-else showHome();
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('light',window.scrollY>600);
+},{passive:true});
+
+// ── DARK MODE ──
+let dark=localStorage.getItem('tsd')==='1';
+function applyD(d){
+  document.body.classList.toggle('dark-mode',d);
+  document.getElementById('dm-moon').style.display=d?'none':'flex';
+  document.getElementById('dm-sun').style.display=d?'flex':'none';
+}
+function toggleDark(){dark=!dark;localStorage.setItem('tsd',dark?'1':'0');applyD(dark);}
+applyD(dark);
+
+// ── SCROLL REVEAL ──
+const sro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');sro.unobserve(x.target);}});},{threshold:0.08});
+document.querySelectorAll('.sr').forEach(el=>sro.observe(el));
+
+// ── DONATE SELECT ──
+function selDonate(el){document.querySelectorAll('.dc').forEach(c=>c.classList.remove('active'));el.classList.add('active');}
+
+// ── LIVE TICKER ──
+const prices={b:83420,e:3180,n:412,s:178,x:.624};
+const changes={b:1.24,e:.87,n:-.43,s:2.11,x:.02};
+
+setInterval(()=>{
+  Object.entries(prices).forEach(([k,v])=>{
+    const d=(Math.random()-.48)*v*.003;
+    prices[k]=+(v+d).toFixed(k==='x'?4:0);
+    changes[k]=+(changes[k]+(Math.random()-.5)*.05).toFixed(2);
+    const pe=document.getElementById('t'+k);
+    const ce=document.getElementById('t'+k+'-c');
+    if(pe){
+      pe.textContent='$'+prices[k].toLocaleString();
+    }
+    if(ce){
+      const chg=changes[k];
+      ce.textContent=(chg>=0?'+':'')+chg+'%';
+      ce.className=chg>=0?'tick-up':'tick-dn';
+    }
+  });
+},2500);
 </script>
 </body>
 </html>
+
+
+
+
